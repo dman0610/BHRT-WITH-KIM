@@ -30,17 +30,17 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="bg-stone pt-32 pb-20 md:pt-40 md:pb-28">
+    <section className="bg-cream pt-32 pb-20 md:pt-40 md:pb-28">
       <div className="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
-        <p className="font-heading text-6xl font-semibold text-sage sm:text-7xl">
+        <p className="font-heading text-6xl font-semibold text-forest sm:text-7xl">
           404
         </p>
 
-        <h1 className="mt-4 font-heading text-3xl font-semibold text-bark sm:text-4xl">
+        <h1 className="mt-4 font-heading text-3xl font-semibold text-forest sm:text-4xl">
           We couldn&apos;t find that page
         </h1>
 
-        <p className="mx-auto mt-4 max-w-lg leading-relaxed text-clay-text">
+        <p className="mx-auto mt-4 max-w-lg leading-relaxed text-ink">
           The link may be out of date, or the address may have a typo. Here are
           the pages people are usually looking for.
         </p>
@@ -68,17 +68,17 @@ export default function NotFound() {
               href={card.href}
               className="rounded-2xl bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
             >
-              <h2 className="font-heading text-lg font-medium text-bark">
+              <h2 className="font-heading text-lg font-medium text-forest">
                 {card.title}
               </h2>
-              <p className="mt-1 leading-relaxed text-clay-text">{card.blurb}</p>
+              <p className="mt-1 leading-relaxed text-ink">{card.blurb}</p>
             </Link>
           ))}
         </div>
 
         <div className="mt-10">
           <Link href="/book" className="inline-block">
-            <Button className="rounded-full bg-moss px-8 py-3 text-base font-medium text-white shadow-md transition-colors hover:bg-forest">
+            <Button className="rounded-full bg-forest px-8 py-3 text-base font-medium text-white shadow-md transition-colors hover:bg-forest">
               Book a Free {OFFERINGS.freeConsult.durationMinutes}-Minute Call
             </Button>
           </Link>
@@ -87,7 +87,7 @@ export default function NotFound() {
         <p className="mt-8">
           <Link
             href="/"
-            className="text-forest underline underline-offset-4 transition-colors hover:text-moss"
+            className="text-forest underline underline-offset-4 transition-colors hover:text-forest"
           >
             Return to the homepage
           </Link>

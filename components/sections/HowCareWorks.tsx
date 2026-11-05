@@ -19,14 +19,14 @@ export default function HowCareWorks({
 
   return (
     <div className="rounded-3xl bg-white p-6 md:p-10 shadow-sm">
-      <h2 className="font-heading text-2xl font-semibold text-bark mb-6">
+      <h2 className="font-heading text-2xl font-semibold text-forest mb-6">
         {heading}
       </h2>
 
       <dl className="space-y-6">
         <div>
-          <dt className="font-medium text-bark mb-1">Lab work</dt>
-          <dd className="text-clay-text leading-relaxed">
+          <dt className="font-medium text-ink mb-1">Lab work</dt>
+          <dd className="text-ink leading-relaxed">
             Testing runs through {process.labProvider}, so you can use a
             location near you rather than travelling to an office.
             <ol className="mt-3 space-y-1.5 list-decimal list-inside marker:text-forest marker:font-semibold">
@@ -41,16 +41,16 @@ export default function HowCareWorks({
         </div>
 
         <div>
-          <dt className="font-medium text-bark mb-1">Prescriptions</dt>
-          <dd className="text-clay-text leading-relaxed">
+          <dt className="font-medium text-ink mb-1">Prescriptions</dt>
+          <dd className="text-ink leading-relaxed">
             If a prescription is part of your plan, it can be filled at{" "}
             {process.pharmacy} — you aren&apos;t tied to a specific pharmacy.
           </dd>
         </div>
 
         <div>
-          <dt className="font-medium text-bark mb-1">Follow-up</dt>
-          <dd className="text-clay-text leading-relaxed">
+          <dt className="font-medium text-ink mb-1">Follow-up</dt>
+          <dd className="text-ink leading-relaxed">
             Follow-up visits are typically {process.followUpCadence}.
           </dd>
         </div>

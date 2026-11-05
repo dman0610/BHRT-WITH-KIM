@@ -118,7 +118,7 @@ export default function PromoBanner({ active }: { active: boolean }) {
 
           <Link
             href="/services"
-            className="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-forest transition-colors hover:bg-stone focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+            className="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-forest transition-colors hover:bg-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
           >
             View packages
           </Link>

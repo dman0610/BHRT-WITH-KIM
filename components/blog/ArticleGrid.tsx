@@ -61,7 +61,7 @@ export default function ArticleGrid({ posts }: { posts: ArticleSummary[] }) {
 
       {filteredPosts.length === 0 && (
         <div className="text-center py-16">
-          <p className="text-clay-text text-lg">
+          <p className="text-ink text-lg">
             No articles in this category yet. Check back soon!
           </p>
         </div>

@@ -56,16 +56,16 @@ export default function BookPage() {
       </section>
 
       {/* What the free call covers */}
-      <section className="bg-stone py-12 md:py-16">
+      <section className="bg-cream py-12 md:py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="animate-on-scroll rounded-3xl bg-white p-6 md:p-10 shadow-sm">
-            <h2 className="font-heading text-2xl font-semibold text-bark mb-2">
+            <h2 className="font-heading text-2xl font-semibold text-forest mb-2">
               What the free call covers
             </h2>
-            <p className="text-sm text-clay-text mb-5">
+            <p className="text-sm text-ink mb-5">
               About {OFFERINGS.freeConsult.durationMinutes} minutes.
             </p>
-            <ul className="space-y-3 text-clay-text leading-relaxed">
+            <ul className="space-y-3 text-ink leading-relaxed">
               <li className="flex gap-3">
                 <span className="text-forest font-bold shrink-0">✓</span>
                 A chance to ask questions about bioidentical hormone therapy and
@@ -86,14 +86,14 @@ export default function BookPage() {
               Sets the expectation honestly. The free call is a short intro, not
               a condensed version of the paid visit.
             */}
-            <p className="mt-6 rounded-xl bg-mist px-4 py-3 text-sm text-clay-text leading-relaxed">
-              <span className="font-medium text-bark">Good to know:</span> this
+            <p className="mt-6 rounded-xl bg-mint px-4 py-3 text-sm text-ink leading-relaxed">
+              <span className="font-medium text-ink">Good to know:</span> this
               is a short introductory call, not a full appointment. The full
               evaluation of history, symptoms and a care plan happens in the{" "}
               {OFFERINGS.newPatient.durationMinutes}-minute first visit of the{" "}
               <Link
                 href={`/book/${OFFERINGS.newPatient.slug}`}
-                className="text-forest underline underline-offset-4 hover:text-moss transition-colors font-medium"
+                className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium"
               >
                 {OFFERINGS.newPatient.label}
               </Link>{" "}
@@ -105,7 +105,7 @@ export default function BookPage() {
       </section>
 
       {/* How care works */}
-      <section className="bg-stone pb-12 md:pb-16">
+      <section className="bg-cream pb-12 md:pb-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="animate-on-scroll">
             <HowCareWorks heading="If you decide to move forward" />
@@ -114,7 +114,7 @@ export default function BookPage() {
       </section>
 
       {/* Booking */}
-      <section id="booking" className="bg-mist py-16 md:py-20">
+      <section id="booking" className="bg-mint py-16 md:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <BookingEmbed
             offering="freeConsult"
@@ -125,12 +125,12 @@ export default function BookPage() {
       </section>
 
       {/* Already know what you need */}
-      <section className="bg-stone py-14 md:py-16">
+      <section className="bg-cream py-14 md:py-16">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-semibold text-bark">
+          <h2 className="font-heading text-2xl font-semibold text-forest">
             Already know what you need?
           </h2>
-          <p className="mt-3 text-clay-text">
+          <p className="mt-3 text-ink">
             Book a specific visit or package directly.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -144,11 +144,11 @@ export default function BookPage() {
               </Link>
             ))}
           </div>
-          <p className="mt-6 text-sm text-clay-text">
+          <p className="mt-6 text-sm text-ink">
             Not sure which is right for you?{" "}
             <Link
               href="/services"
-              className="text-forest underline underline-offset-4 hover:text-moss transition-colors font-medium"
+              className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium"
             >
               Compare packages and pricing
             </Link>

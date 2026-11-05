@@ -2,58 +2,84 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/*
+  Type scale, raised 2026-11-05 for an audience of women 40–65 reading on
+  phones. Overriding the scale itself, rather than editing class names page
+  by page, is what makes the floors hold sitewide:
+
+    body paragraphs  ≥ 18px   (text-base, and the <body> default)
+    labels/captions  ≥ 14px   (text-xs is now 14px — nothing renders smaller)
+
+  Tailwind's defaults were 12 / 14 / 16 / 18 / 20. Every `text-xs` label on
+  the site was 12px, and every unclassed paragraph inherited 16px.
+*/
+@theme {
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.7;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.45;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-source-sans);
   --font-heading: var(--font-cormorant);
 
-  /* Brand Colors */
-  --color-forest: #2D5A3D;
-  --color-sage: #7A9E7E;
-  --color-moss: #4A7C59;
-  --color-stone: #F5F2ED;
-  --color-bark: #3B3228;
-  /* Decorative only — 3.6:1 on stone, below the WCAG AA 4.5:1 threshold. */
-  --color-clay: #8B7D6B;
   /*
-    Body copy. Darkened from #7A6C5C on 2026-09-21.
+    Brand palette — seven tokens, one job each. Unified 2026-11-05.
 
-    #7A6C5C was chosen against `stone` alone, where it measured 4.56:1 — a
-    12-hundredths margin over the AA threshold. It is used on every light
-    surface, not just stone, and on the tinted panels it fell through:
-    4.29:1 on `mist`, 4.35:1 on the lavender tint, 4.36:1 on the peach tint.
-    That meant seven of seventeen audited pages failed WCAG AA on their body
-    text, including the contact details on /contact and the lab-cost note.
+    Before this there were eleven brand colours with overlapping jobs: two
+    greens (`forest` and `moss`) both used for buttons, a sage, a lavender, a
+    peach and a blush tint on the testimonial panel, a brown footer, and a
+    yellow that appeared on one button. None of them consistently meant
+    "click here". Now exactly one does:
 
-    #6D5F51 is measured against every background it actually appears on:
-    white 6.17:1, stone 5.52:1, mist 5.20:1, peach tint 5.29:1, lavender tint
-    5.28:1. Worst case 5.20:1 — headroom rather than a pass by a hair, which
-    matters for an audience where reduced contrast sensitivity is the norm.
+      gold  — primary BOOKING buttons, and nothing else. If it is gold, it books.
+
+    Measured (WCAG 2.x relative luminance; scripts/verify.mjs re-checks these):
+      ink on cream 11.24 · ink on mint 10.59 · ink on white 12.55
+      forest on cream 7.12 · forest on mint 6.71 · forest on white 7.95
+      on-gold on gold 6.13 · on-gold on gold-hover 5.12
+      cream on forest 7.12 · cream on forest-deep 11.11
+
+    Do NOT use gold as a text colour on forest: 4.09:1, which fails body
+    text. On forest-deep it passes (6.38:1), which is why the footer link
+    hover is gold and nothing on a forest band is.
+
+    The gold fill itself is 1.74:1 against cream. That is permitted — the
+    label (6.13:1 against the fill) is what identifies the button, WCAG
+    1.4.11 — but it is why primary buttons carry a thin on-gold border.
   */
-  --color-clay-text: #6D5F51;
-  --color-sunlight: #E8C547;
-  --color-lavender: #E6DFF1;
-  --color-peach: #FADADD;
-  --color-bloom: #D4A0A0;
-  --color-mist: #E8EDE9;
-  --color-success: #4A7C59;
-  --color-warning: #E8C547;
+  --color-cream: #F5F2ED;       /* main background, ~60% of the page */
+  --color-mint: #E8EDE9;        /* alternate section background — alternate cream and mint only */
+  --color-forest: #2D5A3D;      /* structure: headings, accents, bands, outlines, focus ring */
+  --color-forest-deep: #1E3A29; /* footer */
+  --color-ink: #3B3228;         /* body text */
+  --color-gold: #E3B341;        /* primary booking buttons ONLY */
+  --color-gold-hover: #D4A22F;
+  --color-on-gold: #1F3D2A;     /* text on gold */
+
   /*
-    Was #C45B5B, which measured 4.2:1 on white and 3.8:1 on stone — failing
-    WCAG AA for normal text on both, and 3.4:1 against its own /10 tint, which
-    is how the contact form renders its submit error. An error message the
-    reader cannot comfortably read is the worst possible one to under-serve.
-    #A63D3D is 6.3:1 on white, 5.6:1 on stone, 4.9:1 on the tint.
+    Status colours. Not brand colours — they carry meaning, so they are kept
+    separate from the palette above.
+
+    `error` was #C45B5B, which measured 4.2:1 on white and 3.8:1 on cream —
+    failing AA — and 3.4:1 against its own /10 tint, which is how the contact
+    form renders its submit error. #A63D3D is 6.3:1 on white, 5.6:1 on cream,
+    4.9:1 on the tint.
+
+    The on-dark variants are for the newsletter form in the footer, measured
+    against forest-deep: success 5.06:1, error 5.02:1. Do not use them on a
+    light background.
   */
   --color-error: #A63D3D;
-
-  /*
-    On-dark status variants. The newsletter form sits on `bark` in the footer,
-    where the light-background tokens above invert into failures: `success`
-    measured 4.2:1 there and `error` 3.0:1. Measured against #3B3228 —
-    5.1:1 both. Do not use these on a light background.
-  */
   --color-success-on-dark: #8CAE90;
   --color-error-on-dark: #E08F8F;
 
@@ -97,6 +123,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* shadcn's semantic variables, pointed at the palette above. */
 :root {
   --background: #F5F2ED;
   --foreground: #3B3228;
@@ -105,31 +132,31 @@
   --popover: #ffffff;
   --popover-foreground: #3B3228;
   --primary: #2D5A3D;
-  --primary-foreground: #ffffff;
+  --primary-foreground: #F5F2ED;
   --secondary: #E8EDE9;
   --secondary-foreground: #3B3228;
   --muted: #E8EDE9;
-  --muted-foreground: #8B7D6B;
-  --accent: #E6DFF1;
+  --muted-foreground: #3B3228;
+  --accent: #E8EDE9;
   --accent-foreground: #3B3228;
-  --destructive: #C45B5B;
+  --destructive: #A63D3D;
   --border: #d6d0c8;
   --input: #d6d0c8;
-  --ring: #7A9E7E;
+  --ring: #2D5A3D;
   --radius: 0.75rem;
   --chart-1: #2D5A3D;
-  --chart-2: #7A9E7E;
-  --chart-3: #4A7C59;
-  --chart-4: #E8C547;
-  --chart-5: #D4A0A0;
+  --chart-2: #1E3A29;
+  --chart-3: #E3B341;
+  --chart-4: #E8EDE9;
+  --chart-5: #3B3228;
   --sidebar: #F5F2ED;
   --sidebar-foreground: #3B3228;
   --sidebar-primary: #2D5A3D;
-  --sidebar-primary-foreground: #ffffff;
+  --sidebar-primary-foreground: #F5F2ED;
   --sidebar-accent: #E8EDE9;
   --sidebar-accent-foreground: #3B3228;
   --sidebar-border: #d6d0c8;
-  --sidebar-ring: #7A9E7E;
+  --sidebar-ring: #2D5A3D;
 }
 
 @layer base {
@@ -137,14 +164,51 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    /*
+      text-base is 18px with a 1.7 line height (see the scale above), so any
+      paragraph without a size class inherits the floor rather than 16px.
+      The side padding keeps content out of a notch in landscape; it is zero
+      everywhere else. It only takes effect because the viewport sets
+      viewport-fit=cover, which the sticky CTA bar needs for the bottom inset.
+    */
+    @apply bg-background text-foreground text-base;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
   }
   html {
     @apply font-sans scroll-smooth;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+    text-wrap: balance;
   }
+
+  /*
+    One focus ring for every interactive element: forest, 3px, offset so it
+    reads against a gold or white fill as well as the page. On forest and
+    forest-deep surfaces (`.surface-dark`) it switches to cream, because
+    forest on forest is invisible. 7.12:1 and 11.11:1 respectively.
+  */
+  :focus-visible {
+    outline: 3px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+  .surface-dark :focus-visible {
+    outline-color: var(--color-cream);
+  }
+}
+
+/*
+  Eyebrow / kicker label: 14px, tracked caps, full-strength forest. The old
+  eyebrows were 12px at 70% opacity — the least legible text in the hero.
+  On a dark surface pair it with `text-cream`; never drop below /85.
+*/
+@utility eyebrow {
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 /* Scroll-triggered animation base */

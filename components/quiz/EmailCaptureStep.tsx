@@ -65,7 +65,7 @@ export default function EmailCaptureStep({
   return (
     <div className="mx-auto max-w-md py-12">
       <div className="text-center mb-8">
-        <h2 className="font-heading text-3xl font-semibold text-bark sm:text-4xl">
+        <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl">
           Where should we send your results?
         </h2>
         {/*
@@ -86,7 +86,7 @@ export default function EmailCaptureStep({
 
           Replace this when the sequence goes live — and only then.
         */}
-        <p className="mt-3 text-clay-text leading-relaxed">
+        <p className="mt-3 text-ink leading-relaxed">
           Kim reviews every completed assessment personally and will follow up
           by email.
         </p>
@@ -94,7 +94,7 @@ export default function EmailCaptureStep({
 
       <form onSubmit={submit} className="space-y-4">
         <div>
-          <Label htmlFor="quiz-name" className="text-bark">
+          <Label htmlFor="quiz-name" className="text-ink">
             First name
           </Label>
           <Input
@@ -107,7 +107,7 @@ export default function EmailCaptureStep({
         </div>
 
         <div>
-          <Label htmlFor="quiz-email" className="text-bark">
+          <Label htmlFor="quiz-email" className="text-ink">
             Email
           </Label>
           <Input
@@ -127,17 +127,17 @@ export default function EmailCaptureStep({
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            className="mt-1 size-4 shrink-0 rounded border-bark/30 accent-forest"
+            className="mt-1 size-4 shrink-0 rounded border-ink/30 accent-forest"
           />
           <Label
             htmlFor="quiz-consent"
-            className="text-sm font-normal leading-relaxed text-clay-text"
+            className="text-sm font-normal leading-relaxed text-ink"
           >
             I agree to receive emails from BHRT with Kim. Unsubscribe anytime.
             See our{" "}
             <Link
               href="/privacy"
-              className="text-forest underline underline-offset-4 hover:text-moss transition-colors"
+              className="text-forest underline underline-offset-4 hover:text-forest transition-colors"
             >
               Privacy Policy
             </Link>
@@ -148,7 +148,7 @@ export default function EmailCaptureStep({
         <Button
           type="submit"
           disabled={!email || !consent || submitting}
-          className="w-full bg-moss text-white rounded-full py-3 text-base font-medium hover:bg-forest transition-colors shadow-md disabled:opacity-50"
+          className="w-full bg-forest text-white rounded-full py-3 text-base font-medium hover:bg-forest transition-colors shadow-md disabled:opacity-50"
         >
           See My Results
         </Button>
@@ -158,7 +158,7 @@ export default function EmailCaptureStep({
         <button
           type="button"
           onClick={onDone}
-          className="text-sm text-clay-text underline underline-offset-4 hover:text-bark transition-colors"
+          className="text-sm text-ink underline underline-offset-4 hover:text-ink transition-colors"
         >
           Show my results without email
         </button>

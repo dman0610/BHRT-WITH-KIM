@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button";
  * colour at render time:
  *
  *     const isHome = pathname === "/";
- *     const textClass = backdropVisible || isHome ? "text-bark" : "text-white";
+ *     const textClass = backdropVisible || isHome ? "text-ink" : "text-white";
  *
  * That shipped white links on the cream homepage in production, where they
  * were invisible. `usePathname()` HAS NO VALUE IN VERCEL'S SERVER RENDER, so
@@ -56,7 +56,7 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   // One state, always safe. See the note above before changing this.
-  const textClass = "text-bark";
+  const textClass = "text-ink";
 
   return (
     <>
@@ -74,7 +74,7 @@ export default function Navbar() {
       */}
       <div
         aria-hidden="true"
-        className={`fixed top-0 left-0 right-0 z-[25] h-16 md:h-20 bg-stone/95 backdrop-blur-sm transition-shadow duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-[25] h-16 md:h-20 bg-cream/95 backdrop-blur-sm transition-shadow duration-300 ${
           scrolled ? "shadow-md" : "shadow-sm"
         }`}
       />
@@ -103,9 +103,9 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`relative px-3 py-2 text-sm font-medium transition-colors ${textClass} hover:text-moss ${
+                    className={`relative px-3 py-2 text-sm font-medium transition-colors ${textClass} hover:text-forest ${
                       isActive
-                        ? "after:absolute after:bottom-0 after:left-3 after:right-3 after:h-0.5 after:bg-moss after:rounded-full"
+                        ? "after:absolute after:bottom-0 after:left-3 after:right-3 after:h-0.5 after:bg-forest after:rounded-full"
                         : ""
                     }`}
                   >
@@ -114,7 +114,7 @@ export default function Navbar() {
                 );
               })}
               <Link href="/book" className="ml-3">
-                <Button className="bg-moss text-white rounded-full px-5 hover:bg-forest transition-colors">
+                <Button className="bg-forest text-white rounded-full px-5 hover:bg-forest transition-colors">
                   Book Free Consult
                 </Button>
               </Link>
@@ -141,14 +141,14 @@ export default function Navbar() {
       >
         {/* Backdrop */}
         <div
-          className="absolute inset-0 bg-bark/50 backdrop-blur-sm"
+          className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
           onClick={() => setMobileOpen(false)}
           aria-hidden="true"
         />
 
         {/* Panel */}
         <div
-          className={`absolute top-0 right-0 h-full w-72 bg-stone shadow-2xl transform transition-transform duration-300 ease-out ${
+          className={`absolute top-0 right-0 h-full w-72 bg-cream shadow-2xl transform transition-transform duration-300 ease-out ${
             mobileOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
@@ -159,8 +159,8 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`py-3 text-lg font-medium border-b border-bark/10 transition-colors ${
-                    isActive ? "text-forest" : "text-bark hover:text-moss"
+                  className={`py-3 text-lg font-medium border-b border-ink/10 transition-colors ${
+                    isActive ? "text-forest" : "text-ink hover:text-forest"
                   }`}
                   onClick={() => setMobileOpen(false)}
                 >
@@ -169,7 +169,7 @@ export default function Navbar() {
               );
             })}
             <Link href="/book" className="mt-6" onClick={() => setMobileOpen(false)}>
-              <Button className="w-full bg-moss text-white rounded-full py-3 hover:bg-forest transition-colors">
+              <Button className="w-full bg-forest text-white rounded-full py-3 hover:bg-forest transition-colors">
                 Book Free Consult
               </Button>
             </Link>

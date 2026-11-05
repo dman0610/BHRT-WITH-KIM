@@ -70,8 +70,8 @@ export default function AboutPage() {
       </section>
 
       {/* Kim's Story */}
-      <section className="relative bg-stone py-20 md:py-28 overflow-hidden">
-        <SeedMotif className="absolute bottom-8 left-4 w-16 h-24 text-sage opacity-[0.06] hidden md:block" />
+      <section className="relative bg-cream py-20 md:py-28 overflow-hidden">
+        <SeedMotif className="absolute bottom-8 left-4 w-16 h-24 text-forest opacity-[0.06] hidden md:block" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="animate-on-scroll grid gap-12 md:grid-cols-2 items-center">
             <div className="aspect-[4/5] rounded-3xl overflow-hidden">
@@ -93,10 +93,10 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-3xl font-semibold text-bark sm:text-4xl mb-6">
+              <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl mb-6">
                 My Story
               </h2>
-              <div className="space-y-4 text-clay-text text-lg leading-relaxed">
+              <div className="space-y-4 text-ink text-lg leading-relaxed">
                 <p>
                   I believe women are a powerful force for good. My purpose is to support women
                   during life&apos;s changes so they can feel good, live the life they want to
@@ -127,41 +127,41 @@ export default function AboutPage() {
       <section className="bg-white py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="animate-on-scroll max-w-3xl mx-auto text-center mb-16">
-            <h2 className="font-heading text-3xl font-semibold text-bark sm:text-4xl">
+            <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl">
               How does Kim approach care?
             </h2>
-            <p className="mt-4 text-clay-text text-lg">
+            <p className="mt-4 text-ink text-lg">
               In three steps, and hormones are the last of them.
             </p>
           </div>
 
           <div className="animate-on-scroll stagger-2 grid gap-8 md:grid-cols-3">
-            <div className="text-center p-8 rounded-2xl bg-mist">
+            <div className="text-center p-8 rounded-2xl bg-mint">
               <div className="font-heading text-5xl font-semibold text-forest mb-3">1</div>
-              <h3 className="font-heading text-xl font-medium text-bark mb-2">
+              <h3 className="font-heading text-xl font-medium text-forest mb-2">
                 Listen &amp; Test
               </h3>
-              <p className="text-clay-text text-sm leading-relaxed">
+              <p className="text-ink text-sm leading-relaxed">
                 Care starts with a full history, followed by lab testing of
                 hormones and thyroid function.
               </p>
             </div>
-            <div className="text-center p-8 rounded-2xl bg-lavender/30">
+            <div className="text-center p-8 rounded-2xl bg-mint">
               <div className="font-heading text-5xl font-semibold text-forest mb-3">2</div>
-              <h3 className="font-heading text-xl font-medium text-bark mb-2">
+              <h3 className="font-heading text-xl font-medium text-forest mb-2">
                 Lifestyle First
               </h3>
-              <p className="text-clay-text text-sm leading-relaxed">
+              <p className="text-ink text-sm leading-relaxed">
                 Before any prescription, the plan addresses the foundations:
                 sleep, nutrition, movement, stress, and detox support.
               </p>
             </div>
-            <div className="text-center p-8 rounded-2xl bg-peach/30">
+            <div className="text-center p-8 rounded-2xl bg-mint">
               <div className="font-heading text-5xl font-semibold text-forest mb-3">3</div>
-              <h3 className="font-heading text-xl font-medium text-bark mb-2">
+              <h3 className="font-heading text-xl font-medium text-forest mb-2">
                 Targeted BHRT
               </h3>
-              <p className="text-clay-text text-sm leading-relaxed">
+              <p className="text-ink text-sm leading-relaxed">
                 When hormone therapy is appropriate, Kim prescribes bioidentical
                 hormones, then monitors and adjusts the dose over time.
               </p>
@@ -180,13 +180,13 @@ export default function AboutPage() {
         Headings are questions, and each section opens with a sentence that
         answers it outright: the passage shape search and AI answers lift.
       */}
-      <section id="training" className="bg-mist py-20 md:py-24 scroll-mt-24">
+      <section id="training" className="bg-mint py-20 md:py-24 scroll-mt-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="animate-on-scroll">
-            <h2 className="font-heading text-3xl font-semibold text-bark sm:text-4xl mb-4">
+            <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl mb-4">
               What training does Kim have in hormone therapy?
             </h2>
-            <p className="text-clay-text text-lg leading-relaxed mb-8">
+            <p className="text-ink text-lg leading-relaxed mb-8">
               {SITE.provider.fullName} has completed bioidentical hormone therapy
               training through WorldLink Medical&apos;s Optimal Medicine Training
               series, along with menopause and hormone education from{" "}
@@ -194,12 +194,12 @@ export default function AboutPage() {
               completed on top of her national board certification as a family
               nurse practitioner.
             </p>
-            <ul className="divide-y divide-stone rounded-2xl bg-white px-6">
+            <ul className="divide-y divide-cream rounded-2xl bg-white px-6">
               {training.map((t) => (
                 <li key={t.title} className="py-4 sm:grid sm:grid-cols-4 sm:gap-4">
                   <span className="text-sm font-medium text-forest">{t.date}</span>
-                  <span className="mt-1 block text-clay-text sm:col-span-3 sm:mt-0">
-                    <span className="font-medium text-bark">{t.title}</span>
+                  <span className="mt-1 block text-ink sm:col-span-3 sm:mt-0">
+                    <span className="font-medium text-ink">{t.title}</span>
                     <span className="block text-sm">{t.provider}</span>
                   </span>
                 </li>
@@ -209,24 +209,24 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="education" className="bg-stone py-20 md:py-24 scroll-mt-24">
+      <section id="education" className="bg-cream py-20 md:py-24 scroll-mt-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="animate-on-scroll">
-            <h2 className="font-heading text-3xl font-semibold text-bark sm:text-4xl mb-4">
+            <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl mb-4">
               Where did Kim study nursing?
             </h2>
-            <p className="text-clay-text text-lg leading-relaxed mb-8">
+            <p className="text-ink text-lg leading-relaxed mb-8">
               Kim earned her Master of Science in Nursing as a family nurse
               practitioner from {msn.institution} in {msn.year}, after nursing
               degrees from {bsn.institution} and {adn.institution}. She has
               also held the {cdces.name} credential since {cdces.since}.
             </p>
-            <ul className="divide-y divide-bark/10 rounded-2xl bg-white px-6">
+            <ul className="divide-y divide-ink/10 rounded-2xl bg-white px-6">
               {SITE.provider.education.map((e) => (
                 <li key={e.credential} className="py-4 sm:grid sm:grid-cols-4 sm:gap-4">
                   <span className="text-sm font-medium text-forest">{e.year}</span>
-                  <span className="mt-1 block text-clay-text sm:col-span-3 sm:mt-0">
-                    <span className="font-medium text-bark">{e.credential}</span>
+                  <span className="mt-1 block text-ink sm:col-span-3 sm:mt-0">
+                    <span className="font-medium text-ink">{e.credential}</span>
                     <span className="block text-sm">{e.institution}</span>
                   </span>
                 </li>
@@ -234,8 +234,8 @@ export default function AboutPage() {
               {SITE.provider.certifications.map((c) => (
                 <li key={c.name} className="py-4 sm:grid sm:grid-cols-4 sm:gap-4">
                   <span className="text-sm font-medium text-forest">{c.since}–present</span>
-                  <span className="mt-1 block text-clay-text sm:col-span-3 sm:mt-0">
-                    <span className="font-medium text-bark">{c.name}</span>
+                  <span className="mt-1 block text-ink sm:col-span-3 sm:mt-0">
+                    <span className="font-medium text-ink">{c.name}</span>
                     <span className="block text-sm">{c.issuer}</span>
                   </span>
                 </li>
@@ -258,47 +258,47 @@ export default function AboutPage() {
       <section id="verify" className="bg-white py-20 md:py-24 scroll-mt-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="animate-on-scroll">
-            <h2 className="font-heading text-3xl font-semibold text-bark sm:text-4xl mb-4 text-center">
+            <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl mb-4 text-center">
               How can I verify Kim&apos;s license?
             </h2>
-            <p className="text-clay-text text-lg leading-relaxed text-center mb-10">
+            <p className="text-ink text-lg leading-relaxed text-center mb-10">
               Kim&apos;s license and National Provider Identifier are public
               records. Both can be checked directly with the agencies that issue
               them — no need to take this website&apos;s word for it.
             </p>
-            <dl className="divide-y divide-stone rounded-2xl bg-mist px-6">
+            <dl className="divide-y divide-cream rounded-2xl bg-mint px-6">
               <div className="py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-                <dt className="font-medium text-bark">Board certification</dt>
-                <dd className="mt-1 text-clay-text sm:col-span-2 sm:mt-0">
+                <dt className="font-medium text-ink">Board certification</dt>
+                <dd className="mt-1 text-ink sm:col-span-2 sm:mt-0">
                   Family Nurse Practitioner — Certified ({SITE.provider.postNominal})
                 </dd>
               </div>
               <div className="py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-                <dt className="font-medium text-bark">
+                <dt className="font-medium text-ink">
                   {SITE.provider.licenseState} license
                 </dt>
-                <dd className="mt-1 text-clay-text sm:col-span-2 sm:mt-0">
+                <dd className="mt-1 text-ink sm:col-span-2 sm:mt-0">
                   Advanced practice registered nurse,{" "}
                   <span className="whitespace-nowrap">#{SITE.provider.licenseNumber}</span>.{" "}
                   <a
                     href={SITE.provider.licenseLookupUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-forest underline underline-offset-4 hover:text-moss transition-colors"
+                    className="text-forest underline underline-offset-4 hover:text-forest transition-colors"
                   >
                     Search the Utah license lookup
                   </a>
                 </dd>
               </div>
               <div className="py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-                <dt className="font-medium text-bark">NPI</dt>
-                <dd className="mt-1 text-clay-text sm:col-span-2 sm:mt-0">
+                <dt className="font-medium text-ink">NPI</dt>
+                <dd className="mt-1 text-ink sm:col-span-2 sm:mt-0">
                   {SITE.provider.npi}.{" "}
                   <a
                     href={SITE.provider.npiRegistryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-forest underline underline-offset-4 hover:text-moss transition-colors"
+                    className="text-forest underline underline-offset-4 hover:text-forest transition-colors"
                   >
                     View the record in the national NPI registry
                   </a>
@@ -306,14 +306,14 @@ export default function AboutPage() {
               </div>
               {SITE.provider.certifications.map((c) => (
                 <div key={c.name} className="py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-                  <dt className="font-medium text-bark">CDCES</dt>
-                  <dd className="mt-1 text-clay-text sm:col-span-2 sm:mt-0">
+                  <dt className="font-medium text-ink">CDCES</dt>
+                  <dd className="mt-1 text-ink sm:col-span-2 sm:mt-0">
                     Certified since {c.since}.{" "}
                     <a
                       href={c.verifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-forest underline underline-offset-4 hover:text-moss transition-colors"
+                      className="text-forest underline underline-offset-4 hover:text-forest transition-colors"
                     >
                       Verify with the certification board
                     </a>
@@ -321,26 +321,26 @@ export default function AboutPage() {
                 </div>
               ))}
               <div className="py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-                <dt className="font-medium text-bark">Where Kim practices</dt>
-                <dd className="mt-1 text-clay-text sm:col-span-2 sm:mt-0">
+                <dt className="font-medium text-ink">Where Kim practices</dt>
+                <dd className="mt-1 text-ink sm:col-span-2 sm:mt-0">
                   Based in {SITE.contact.city}, {SITE.contact.state}. Every visit
                   is virtual, and the {SITE.provider.licenseState} license covers
                   patients anywhere in the state.{" "}
                   <Link
                     href="/service-areas"
-                    className="text-forest underline underline-offset-4 hover:text-moss transition-colors"
+                    className="text-forest underline underline-offset-4 hover:text-forest transition-colors"
                   >
                     Areas served
                   </Link>
                 </dd>
               </div>
               <div className="py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-                <dt className="font-medium text-bark">Payment</dt>
-                <dd className="mt-1 text-clay-text sm:col-span-2 sm:mt-0">
+                <dt className="font-medium text-ink">Payment</dt>
+                <dd className="mt-1 text-ink sm:col-span-2 sm:mt-0">
                   {SITE.contact.insurance}{" "}
                   <Link
                     href="/services#pricing"
-                    className="text-forest underline underline-offset-4 hover:text-moss transition-colors"
+                    className="text-forest underline underline-offset-4 hover:text-forest transition-colors"
                   >
                     Published pricing
                   </Link>
@@ -352,18 +352,18 @@ export default function AboutPage() {
       </section>
 
       {/* CTA at bottom */}
-      <section className="bg-lavender/30 py-16 md:py-20">
+      <section className="bg-mint py-16 md:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <div className="animate-on-scroll">
-            <h2 className="font-heading text-3xl font-semibold text-bark sm:text-4xl">
+            <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl">
               Ready to Start Your Journey?
             </h2>
-            <p className="mt-4 text-clay-text text-lg max-w-xl mx-auto">
+            <p className="mt-4 text-ink text-lg max-w-xl mx-auto">
               I&apos;d love to hear your story and explore how we can work together
               to help you feel like yourself again.
             </p>
             <Link href="/book" className="inline-block mt-8">
-              <Button className="bg-moss text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
+              <Button className="bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
                 Book a Free Consultation
               </Button>
             </Link>

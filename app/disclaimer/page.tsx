@@ -28,13 +28,13 @@ export default function DisclaimerPage() {
         </div>
       </section>
 
-      <section className="bg-stone py-16 md:py-20">
+      <section className="bg-cream py-16 md:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-white p-6 md:p-10 shadow-sm space-y-8 text-clay-text leading-relaxed">
-            <p className="text-sm text-clay-text">Last updated: August 10, 2026</p>
+          <div className="rounded-3xl bg-white p-6 md:p-10 shadow-sm space-y-8 text-ink leading-relaxed">
+            <p className="text-sm text-ink">Last updated: August 10, 2026</p>
 
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-2xl font-semibold text-forest mb-3">
                 This site is educational
               </h2>
               <p>
@@ -48,7 +48,7 @@ export default function DisclaimerPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-2xl font-semibold text-forest mb-3">
                 No physician-patient relationship is formed
               </h2>
               <p>
@@ -62,7 +62,7 @@ export default function DisclaimerPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-2xl font-semibold text-forest mb-3">
                 The assessment is not a diagnosis
               </h2>
               <p>
@@ -76,7 +76,7 @@ export default function DisclaimerPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-2xl font-semibold text-forest mb-3">
                 Individual results vary
               </h2>
               <p>
@@ -88,13 +88,13 @@ export default function DisclaimerPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-2xl font-semibold text-forest mb-3">
                 Do not delay care
               </h2>
               <p>
                 Never disregard professional medical advice or delay seeking it
                 because of something you read here.{" "}
-                <strong className="text-bark">
+                <strong className="text-ink">
                   If you think you may have a medical emergency, call 911 or go
                   to your nearest emergency department immediately.
                 </strong>
@@ -102,7 +102,7 @@ export default function DisclaimerPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-2xl font-semibold text-forest mb-3">
                 Scope of practice
               </h2>
               <p>
@@ -112,7 +112,7 @@ export default function DisclaimerPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-2xl font-semibold text-forest mb-3">
                 Outside links
               </h2>
               <p>
@@ -123,19 +123,19 @@ export default function DisclaimerPage() {
               </p>
             </div>
 
-            <div className="border-t border-bark/10 pt-8">
+            <div className="border-t border-ink/10 pt-8">
               <p>
                 Questions about this disclaimer?{" "}
                 <Link
                   href="/contact"
-                  className="text-forest underline underline-offset-4 hover:text-moss transition-colors font-medium"
+                  className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium"
                 >
                   Get in touch
                 </Link>
                 . See also our{" "}
                 <Link
                   href="/privacy"
-                  className="text-forest underline underline-offset-4 hover:text-moss transition-colors font-medium"
+                  className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium"
                 >
                   Privacy Policy
                 </Link>

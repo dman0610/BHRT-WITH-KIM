@@ -58,7 +58,7 @@ export default function ResourcesPage() {
       </section>
 
       {/* Articles */}
-      <section className="bg-stone py-16 md:py-24">
+      <section className="bg-cream py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ArticleGrid posts={ALL_POSTS} />
         </div>

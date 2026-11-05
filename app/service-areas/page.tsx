@@ -51,13 +51,13 @@ export default function ServiceAreasIndexPage() {
         </div>
       </section>
 
-      <section className="bg-stone py-14 md:py-20">
+      <section className="bg-cream py-14 md:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="animate-on-scroll">
-            <h2 className="font-heading text-2xl font-semibold text-bark sm:text-3xl mb-4">
+            <h2 className="font-heading text-2xl font-semibold text-forest sm:text-3xl mb-4">
               Does the city matter?
             </h2>
-            <div className="space-y-4 text-clay-text leading-relaxed">
+            <div className="space-y-4 text-ink leading-relaxed">
               <p>
                 For eligibility, no. Nurse practitioner licensure in Utah is
                 issued by the state rather than by a county or city, so anyone
@@ -82,11 +82,11 @@ export default function ServiceAreasIndexPage() {
                   href={`/${page.slug}`}
                   className="block rounded-2xl bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
                 >
-                  <h2 className="font-heading text-xl font-medium text-bark">
+                  <h2 className="font-heading text-xl font-medium text-forest">
                     {page.city}
                   </h2>
                   <p className="mt-1 text-sm text-forest">{page.county}</p>
-                  <p className="mt-2 text-clay-text leading-relaxed">
+                  <p className="mt-2 text-ink leading-relaxed">
                     {page.hubBlurb}
                   </p>
                   <span className="mt-3 inline-block text-sm font-medium text-forest">
@@ -98,10 +98,10 @@ export default function ServiceAreasIndexPage() {
           </ul>
 
           <div className="mt-10 animate-on-scroll">
-            <h2 className="font-heading text-2xl font-semibold text-bark sm:text-3xl mb-4">
+            <h2 className="font-heading text-2xl font-semibold text-forest sm:text-3xl mb-4">
               What about the rest of Utah?
             </h2>
-            <div className="space-y-4 text-clay-text leading-relaxed">
+            <div className="space-y-4 text-ink leading-relaxed">
               <p>
                 Also served — St. George, Ogden, Logan, Park City, Tooele, Heber
                 City, Cedar City, Vernal, Moab, and everywhere between. Virtual
@@ -113,7 +113,7 @@ export default function ServiceAreasIndexPage() {
               <p>
                 LabCorp operates patient service centers across Utah, and
                 prescriptions go to{" "}
-                <span className="font-medium text-bark">
+                <span className="font-medium text-ink">
                   {SITE.process.pharmacy}
                 </span>
                 . Follow-up visits are typically{" "}
@@ -128,18 +128,18 @@ export default function ServiceAreasIndexPage() {
             </div>
           </div>
 
-          <p className="mt-10 text-center text-clay-text">
+          <p className="mt-10 text-center text-ink">
             Not sure where to start?{" "}
             <Link
               href="/symptoms"
-              className="text-forest underline underline-offset-4 hover:text-moss transition-colors font-medium"
+              className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium"
             >
               Read about common perimenopause symptoms
             </Link>{" "}
             or{" "}
             <Link
               href="/bhrt-cost-utah"
-              className="text-forest underline underline-offset-4 hover:text-moss transition-colors font-medium"
+              className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium"
             >
               see what BHRT costs in Utah
             </Link>
@@ -150,15 +150,15 @@ export default function ServiceAreasIndexPage() {
 
       <section className="bg-white py-14 md:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-semibold text-bark sm:text-3xl">
+          <h2 className="font-heading text-2xl font-semibold text-forest sm:text-3xl">
             Want to talk it through?
           </h2>
-          <p className="mt-3 text-clay-text leading-relaxed max-w-xl mx-auto">
+          <p className="mt-3 text-ink leading-relaxed max-w-xl mx-auto">
             A free {OFFERINGS.freeConsult.durationMinutes}-minute phone call with
             Kim Yadon, FNP-C. No cost, no obligation.
           </p>
           <Link href="/book" className="inline-block mt-6">
-            <Button className="bg-moss text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
+            <Button className="bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
               Book a Free Consultation
             </Button>
           </Link>

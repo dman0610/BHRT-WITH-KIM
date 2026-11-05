@@ -5,13 +5,13 @@ import Icon from "@/components/ui/Icon";
 
 export default function SymptomBar() {
   return (
-    <section className="bg-mist py-16 md:py-20">
+    <section className="bg-mint py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10 animate-on-scroll">
-          <h2 className="font-heading text-3xl font-semibold text-bark sm:text-4xl">
+          <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl">
             Recognize Any of These?
           </h2>
-          <p className="mt-3 text-clay-text max-w-xl mx-auto">
+          <p className="mt-3 text-ink max-w-xl mx-auto">
             These symptoms aren&apos;t &ldquo;just your age&rdquo; — they&apos;re
             your body asking for support.
           </p>
@@ -27,11 +27,11 @@ export default function SymptomBar() {
             <Link
               key={symptom.label}
               href={symptom.href}
-              className="group flex items-center gap-2 px-5 py-3 rounded-full bg-white text-bark shadow-sm border border-stone hover:border-sage hover:shadow-md hover:scale-[1.03] transition-all duration-200"
+              className="group flex items-center gap-2 px-5 py-3 rounded-full bg-white text-ink shadow-sm border border-cream hover:border-forest/30 hover:shadow-md hover:scale-[1.03] transition-all duration-200"
             >
               <Icon
                 name={symptom.icon}
-                className="size-4 text-sage group-hover:text-forest transition-colors"
+                className="size-4 text-forest group-hover:text-forest transition-colors"
               />
               <span className="text-sm font-medium">{symptom.label}</span>
             </Link>
@@ -41,7 +41,7 @@ export default function SymptomBar() {
         <p className="mt-8 text-center animate-on-scroll">
           <Link
             href="/symptoms"
-            className="text-sm font-medium text-forest underline underline-offset-4 transition-colors hover:text-moss"
+            className="text-sm font-medium text-forest underline underline-offset-4 transition-colors hover:text-forest"
           >
             See all {SYMPTOM_PAGES.length} symptom topics →
           </Link>

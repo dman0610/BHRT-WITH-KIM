@@ -12,10 +12,10 @@ import CTASection from "@/components/sections/CTASection";
 import AuthorByline from "@/components/sections/AuthorByline";
 
 const CATEGORY_COLORS: Record<string, string> = {
-  Hormones: "bg-lavender text-forest",
-  Nutrition: "bg-mist text-forest",
-  Lifestyle: "bg-peach/60 text-bark",
-  Detox: "bg-sage/20 text-forest",
+  Hormones: "bg-mint text-forest",
+  Nutrition: "bg-mint text-forest",
+  Lifestyle: "bg-mint text-ink",
+  Detox: "bg-mint text-forest",
 };
 
 type Props = {
@@ -53,7 +53,7 @@ export default async function ArticlePage({ params }: Props) {
     year: "numeric",
   });
 
-  const badgeColor = CATEGORY_COLORS[article.category] ?? "bg-mist text-forest";
+  const badgeColor = CATEGORY_COLORS[article.category] ?? "bg-mint text-forest";
 
   return (
     <>
@@ -123,30 +123,30 @@ export default async function ArticlePage({ params }: Props) {
       </section>
 
       {/* Article Body */}
-      <section className="bg-stone py-14 md:py-20">
+      <section className="bg-cream py-14 md:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div
             className="
-              text-bark leading-relaxed
+              text-forest leading-relaxed
               [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-forest [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:first:mt-0
-              [&_p]:mb-5 [&_p]:text-base [&_p]:text-bark/90
+              [&_p]:mb-5 [&_p]:text-base [&_p]:text-forest/90
               [&_ul]:mb-5 [&_ul]:pl-6 [&_ul]:space-y-2
-              [&_li]:text-bark/90 [&_li]:list-disc
-              [&_strong]:text-bark [&_strong]:font-semibold
+              [&_li]:text-ink/90 [&_li]:list-disc
+              [&_strong]:text-ink [&_strong]:font-semibold
               [&_em]:italic
-              [&_blockquote]:border-l-4 [&_blockquote]:border-sage [&_blockquote]:pl-5 [&_blockquote]:py-1 [&_blockquote]:my-7 [&_blockquote]:italic [&_blockquote]:text-clay-text [&_blockquote]:text-lg
+              [&_blockquote]:border-l-4 [&_blockquote]:border-forest/30 [&_blockquote]:pl-5 [&_blockquote]:py-1 [&_blockquote]:my-7 [&_blockquote]:italic [&_blockquote]:text-ink [&_blockquote]:text-lg
             "
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
 
           {/* Sources */}
-          <div className="mt-14 pt-8 border-t border-stone-300">
+          <div className="mt-14 pt-8 border-t border-cream-300">
             <h2 className="font-heading text-xl font-semibold text-forest mb-5">
               Sources &amp; Further Reading
             </h2>
             <ol className="space-y-3">
               {article.sources.map((source, i) => (
-                <li key={i} className="flex gap-3 text-sm text-clay-text">
+                <li key={i} className="flex gap-3 text-sm text-ink">
                   <span className="font-semibold text-forest shrink-0">
                     {i + 1}.
                   </span>
@@ -155,12 +155,12 @@ export default async function ArticlePage({ params }: Props) {
                       href={source.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-forest hover:text-moss underline underline-offset-2 inline-flex items-center gap-1"
+                      className="text-forest hover:text-forest underline underline-offset-2 inline-flex items-center gap-1"
                     >
                       {source.title}
                       <ExternalLink className="size-3 shrink-0" />
                     </a>
-                    <span className="block text-clay-text mt-0.5">
+                    <span className="block text-ink mt-0.5">
                       {source.journal}
                     </span>
                   </span>
@@ -179,12 +179,12 @@ export default async function ArticlePage({ params }: Props) {
             clinician has reviewed would misrepresent how the drafts were
             produced. Both facts are true and both are stated.
           */}
-          <div className="mt-10 border-t border-stone-300 pt-8">
+          <div className="mt-10 border-t border-cream-300 pt-8">
             <AuthorByline reviewedOn={SITE.contentReviewedOn} />
           </div>
 
           {/* Disclaimer */}
-          <p className="mt-6 text-sm text-clay-text leading-relaxed">
+          <p className="mt-6 text-sm text-ink leading-relaxed">
             This article is for informational purposes only and does not
             constitute medical advice. Always consult a qualified healthcare
             provider before making changes to your health regimen. Researched

@@ -32,13 +32,13 @@ export default function Error({
   }, [error]);
 
   return (
-    <section className="bg-stone pt-32 pb-20 md:pt-40 md:pb-28">
+    <section className="bg-cream pt-32 pb-20 md:pt-40 md:pb-28">
       <div className="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
-        <h1 className="font-heading text-3xl font-semibold text-bark sm:text-4xl">
+        <h1 className="font-heading text-3xl font-semibold text-forest sm:text-4xl">
           Something went wrong on our end
         </h1>
 
-        <p className="mx-auto mt-4 max-w-lg leading-relaxed text-clay-text">
+        <p className="mx-auto mt-4 max-w-lg leading-relaxed text-ink">
           This is a problem with the website, not with anything you did. Trying
           again usually works.
         </p>
@@ -46,7 +46,7 @@ export default function Error({
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button
             onClick={reset}
-            className="rounded-full bg-moss px-8 py-3 text-base font-medium text-white shadow-md transition-colors hover:bg-forest"
+            className="rounded-full bg-forest px-8 py-3 text-base font-medium text-white shadow-md transition-colors hover:bg-forest"
           >
             Try again
           </Button>
@@ -61,21 +61,21 @@ export default function Error({
         </div>
 
         <div className="mt-10 rounded-2xl bg-white p-6 shadow-sm">
-          <h2 className="font-heading text-lg font-medium text-bark">
+          <h2 className="font-heading text-lg font-medium text-forest">
             Need to reach Kim in the meantime?
           </h2>
-          <p className="mt-2 leading-relaxed text-clay-text">
+          <p className="mt-2 leading-relaxed text-ink">
             Call{" "}
             <a
               href={`tel:${SITE.contact.phoneE164}`}
-              className="font-medium text-forest underline underline-offset-4 transition-colors hover:text-moss"
+              className="font-medium text-forest underline underline-offset-4 transition-colors hover:text-forest"
             >
               {SITE.contact.phone}
             </a>{" "}
             or email{" "}
             <a
               href={`mailto:${SITE.contact.email}`}
-              className="font-medium text-forest underline underline-offset-4 transition-colors hover:text-moss break-all"
+              className="font-medium text-forest underline underline-offset-4 transition-colors hover:text-forest break-all"
             >
               {SITE.contact.email}
             </a>
@@ -84,7 +84,7 @@ export default function Error({
         </div>
 
         {error.digest && (
-          <p className="mt-6 text-xs text-clay-text">
+          <p className="mt-6 text-xs text-ink">
             Reference: {error.digest}
           </p>
         )}

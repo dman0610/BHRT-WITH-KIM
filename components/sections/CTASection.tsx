@@ -26,14 +26,14 @@ export default function CTASection() {
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link href="/book">
-              <Button className="bg-sunlight text-bark rounded-full px-8 py-3 text-base font-semibold hover:bg-white hover:text-forest transition-all duration-300 shadow-lg">
+              <Button className="bg-gold text-ink rounded-full px-8 py-3 text-base font-semibold hover:bg-white hover:text-forest transition-all duration-300 shadow-lg">
                 Book a Free Consultation
               </Button>
             </Link>
             <Link href="/quiz">
               <Button
                 variant="outline"
-                className="rounded-full px-8 py-3 text-base font-medium border-white/30 text-moss hover:bg-white/10 transition-all duration-300"
+                className="rounded-full px-8 py-3 text-base font-medium border-white/30 text-forest hover:bg-white/10 transition-all duration-300"
               >
                 Take the Free Quiz
               </Button>

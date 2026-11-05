@@ -91,19 +91,19 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="text-center py-12 px-6 rounded-3xl bg-mist">
-        <CheckCircle2 className="mx-auto size-16 text-success mb-4" />
-        <h3 className="font-heading text-2xl font-semibold text-bark mb-2">
+      <div className="text-center py-12 px-6 rounded-3xl bg-mint">
+        <CheckCircle2 className="mx-auto size-16 text-forest mb-4" />
+        <h3 className="font-heading text-2xl font-semibold text-forest mb-2">
           Message Sent!
         </h3>
-        <p className="text-clay-text max-w-md mx-auto">
+        <p className="text-ink max-w-md mx-auto">
           Thank you for reaching out. Kim will review your message and get back to
           you within 1-2 business days. In the meantime, feel free to explore our
           resources.
         </p>
         <Button
           onClick={() => setStatus("idle")}
-          className="mt-6 bg-moss text-white rounded-full px-6 hover:bg-forest transition-colors"
+          className="mt-6 bg-forest text-white rounded-full px-6 hover:bg-forest transition-colors"
         >
           Send Another Message
         </Button>
@@ -116,7 +116,7 @@ export default function ContactForm() {
       {/* Name & Email */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <Label htmlFor="name" className="text-bark font-medium">
+          <Label htmlFor="name" className="text-ink font-medium">
             Name <span className="text-error">*</span>
           </Label>
           <Input
@@ -125,12 +125,12 @@ export default function ContactForm() {
             required
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className="mt-1.5 rounded-xl border-stone bg-white focus:border-sage"
+            className="mt-1.5 rounded-xl border-cream bg-white focus:border-forest/30"
             placeholder="Your full name"
           />
         </div>
         <div>
-          <Label htmlFor="email" className="text-bark font-medium">
+          <Label htmlFor="email" className="text-ink font-medium">
             Email <span className="text-error">*</span>
           </Label>
           <Input
@@ -139,7 +139,7 @@ export default function ContactForm() {
             required
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className="mt-1.5 rounded-xl border-stone bg-white focus:border-sage"
+            className="mt-1.5 rounded-xl border-cream bg-white focus:border-forest/30"
             placeholder="you@example.com"
           />
         </div>
@@ -147,22 +147,22 @@ export default function ContactForm() {
 
       {/* Phone */}
       <div>
-        <Label htmlFor="phone" className="text-bark font-medium">
-          Phone <span className="text-clay-text text-sm">(optional)</span>
+        <Label htmlFor="phone" className="text-ink font-medium">
+          Phone <span className="text-ink text-sm">(optional)</span>
         </Label>
         <Input
           id="phone"
           type="tel"
           value={form.phone}
           onChange={(e) => setForm({ ...form, phone: e.target.value })}
-          className="mt-1.5 rounded-xl border-stone bg-white focus:border-sage"
+          className="mt-1.5 rounded-xl border-cream bg-white focus:border-forest/30"
           placeholder="(555) 123-4567"
         />
       </div>
 
       {/* Message */}
       <div>
-        <Label htmlFor="message" className="text-bark font-medium">
+        <Label htmlFor="message" className="text-ink font-medium">
           Message <span className="text-error">*</span>
         </Label>
         <Textarea
@@ -171,15 +171,15 @@ export default function ContactForm() {
           rows={5}
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
-          className="mt-1.5 rounded-xl border-stone bg-white focus:border-sage resize-none"
+          className="mt-1.5 rounded-xl border-cream bg-white focus:border-forest/30 resize-none"
           placeholder="Tell us about what you're experiencing and how we can help..."
         />
       </div>
 
       {/* Symptom Checklist */}
       <fieldset>
-        <legend className="text-bark font-medium mb-3">
-          Are you experiencing any of these? <span className="text-clay-text text-sm">(optional)</span>
+        <legend className="text-ink font-medium mb-3">
+          Are you experiencing any of these? <span className="text-ink text-sm">(optional)</span>
         </legend>
         <div className="flex flex-wrap gap-2">
           {CONTACT_SYMPTOMS.map((symptom) => {
@@ -191,8 +191,8 @@ export default function ContactForm() {
                 onClick={() => toggleSymptom(symptom)}
                 className={`px-4 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${
                   selected
-                    ? "bg-moss text-white border-moss"
-                    : "bg-white text-bark border-stone hover:border-sage"
+                    ? "bg-forest text-white border-forest"
+                    : "bg-white text-ink border-cream hover:border-forest/30"
                 }`}
                 aria-pressed={selected}
               >
@@ -205,7 +205,7 @@ export default function ContactForm() {
 
       {/* Preferred Contact Method */}
       <fieldset>
-        <legend className="text-bark font-medium mb-3">
+        <legend className="text-ink font-medium mb-3">
           Preferred contact method
         </legend>
         <div className="flex gap-3">
@@ -217,7 +217,7 @@ export default function ContactForm() {
               className={`px-5 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${
                 form.contactMethod === method
                   ? "bg-forest text-white border-forest"
-                  : "bg-white text-bark border-stone hover:border-sage"
+                  : "bg-white text-ink border-cream hover:border-forest/30"
               }`}
               aria-pressed={form.contactMethod === method}
             >
@@ -234,9 +234,9 @@ export default function ContactForm() {
         the only signal that catches phone calls, referrals, and the flyer.
       */}
       <fieldset>
-        <legend className="text-bark font-medium mb-3">
+        <legend className="text-ink font-medium mb-3">
           How did you hear about Kim?{" "}
-          <span className="text-clay-text text-sm">(optional)</span>
+          <span className="text-ink text-sm">(optional)</span>
         </legend>
         <div className="flex flex-wrap gap-2">
           {HEAR_ABOUT_OPTIONS.map((option) => {
@@ -251,7 +251,7 @@ export default function ContactForm() {
                 className={`px-4 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${
                   selected
                     ? "bg-forest text-white border-forest"
-                    : "bg-white text-bark border-stone hover:border-sage"
+                    : "bg-white text-ink border-cream hover:border-forest/30"
                 }`}
                 aria-pressed={selected}
               >
@@ -274,7 +274,7 @@ export default function ContactForm() {
       <Button
         type="submit"
         disabled={status === "loading"}
-        className="w-full bg-moss text-white rounded-full py-3 text-base font-medium hover:bg-forest transition-colors disabled:opacity-50"
+        className="w-full bg-forest text-white rounded-full py-3 text-base font-medium hover:bg-forest transition-colors disabled:opacity-50"
       >
         {status === "loading" ? (
           <span className="flex items-center gap-2">

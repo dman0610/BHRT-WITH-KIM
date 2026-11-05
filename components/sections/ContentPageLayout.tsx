@@ -58,16 +58,16 @@ export default function ContentPageLayout({
         </div>
       </section>
 
-      <section className="bg-stone py-14 md:py-20">
+      <section className="bg-cream py-14 md:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-12">
           {page.sections.map((section) => (
             <div key={section.heading} className="animate-on-scroll">
-              <h2 className="font-heading text-2xl font-semibold text-bark sm:text-3xl mb-4">
+              <h2 className="font-heading text-2xl font-semibold text-forest sm:text-3xl mb-4">
                 {section.heading}
               </h2>
               <div className="space-y-4">
                 {section.paragraphs.map((p, i) => (
-                  <p key={i} className="text-clay-text leading-relaxed">
+                  <p key={i} className="text-ink leading-relaxed">
                     {p}
                   </p>
                 ))}
@@ -75,7 +75,7 @@ export default function ContentPageLayout({
               {section.bullets && (
                 <ul className="mt-4 space-y-2">
                   {section.bullets.map((b) => (
-                    <li key={b} className="flex gap-3 text-clay-text leading-relaxed">
+                    <li key={b} className="flex gap-3 text-ink leading-relaxed">
                       <span className="text-forest font-bold shrink-0">•</span>
                       <span>{b}</span>
                     </li>
@@ -93,7 +93,7 @@ export default function ContentPageLayout({
 
           {/* FAQ */}
           <div className="animate-on-scroll">
-            <h2 className="font-heading text-2xl font-semibold text-bark sm:text-3xl mb-5">
+            <h2 className="font-heading text-2xl font-semibold text-forest sm:text-3xl mb-5">
               Common questions
             </h2>
             <div className="space-y-3">
@@ -102,7 +102,7 @@ export default function ContentPageLayout({
                   key={faq.question}
                   className="group rounded-2xl bg-white px-5 py-4 shadow-sm open:shadow-md transition-shadow"
                 >
-                  <summary className="flex cursor-pointer items-start justify-between gap-4 font-medium text-bark marker:content-none [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer items-start justify-between gap-4 font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
                     <h3 className="text-base leading-snug">{faq.question}</h3>
                     <span
                       aria-hidden="true"
@@ -111,7 +111,7 @@ export default function ContentPageLayout({
                       +
                     </span>
                   </summary>
-                  <p className="mt-3 text-clay-text leading-relaxed">{faq.answer}</p>
+                  <p className="mt-3 text-ink leading-relaxed">{faq.answer}</p>
                 </details>
               ))}
             </div>
@@ -119,7 +119,7 @@ export default function ContentPageLayout({
 
           {page.sources && page.sources.length > 0 && (
             <div className="animate-on-scroll">
-              <h2 className="font-heading text-xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-xl font-semibold text-forest mb-3">
                 Sources
               </h2>
               <ul className="space-y-2 text-sm">
@@ -129,7 +129,7 @@ export default function ContentPageLayout({
                       href={s.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-forest underline underline-offset-4 hover:text-moss transition-colors"
+                      className="inline-flex items-center gap-1 text-forest underline underline-offset-4 hover:text-forest transition-colors"
                     >
                       {s.label}
                       <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
@@ -142,7 +142,7 @@ export default function ContentPageLayout({
 
           {page.related && page.related.length > 0 && (
             <div className="animate-on-scroll">
-              <h2 className="font-heading text-xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-xl font-semibold text-forest mb-3">
                 Related
               </h2>
               <ul className="flex flex-wrap gap-2">
@@ -163,13 +163,13 @@ export default function ContentPageLayout({
           <div className="animate-on-scroll space-y-4">
             {/* Kim read and corrected this content — see SITE.contentReviewedOn. */}
             <AuthorByline reviewedOn={SITE.contentReviewedOn} />
-            <p className="text-sm text-clay-text leading-relaxed">
+            <p className="text-sm text-ink leading-relaxed">
               This page is general education, not medical advice, and reading it
               does not create a provider-patient relationship. What is
               appropriate varies from person to person.{" "}
               <Link
                 href="/disclaimer"
-                className="text-forest underline underline-offset-4 hover:text-moss transition-colors"
+                className="text-forest underline underline-offset-4 hover:text-forest transition-colors"
               >
                 Read the full disclaimer
               </Link>
@@ -181,15 +181,15 @@ export default function ContentPageLayout({
 
       <section className="bg-white py-14 md:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-semibold text-bark sm:text-3xl">
+          <h2 className="font-heading text-2xl font-semibold text-forest sm:text-3xl">
             Want to talk it through?
           </h2>
-          <p className="mt-3 text-clay-text leading-relaxed max-w-xl mx-auto">
+          <p className="mt-3 text-ink leading-relaxed max-w-xl mx-auto">
             A free {OFFERINGS.freeConsult.durationMinutes}-minute phone call with
             Kim Yadon, FNP-C. No cost, no obligation.
           </p>
           <Link href="/book" className="inline-block mt-6">
-            <Button className="bg-moss text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
+            <Button className="bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
               Book a Free Consultation
             </Button>
           </Link>

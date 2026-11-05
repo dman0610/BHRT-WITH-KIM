@@ -21,11 +21,11 @@ export default function BookingEmbed({
   return (
     <div>
       <div className="text-center mb-8">
-        <h2 className="font-heading text-3xl font-semibold text-bark sm:text-4xl">
+        <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl">
           {title}
         </h2>
         {description && (
-          <p className="mt-4 text-clay-text text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 text-ink text-lg max-w-2xl mx-auto leading-relaxed">
             {description}
           </p>
         )}
@@ -45,21 +45,21 @@ export default function BookingEmbed({
           new patient starts anyway.
         */
         <div className="mx-auto max-w-xl rounded-3xl bg-white p-8 text-center shadow-sm">
-          <p className="text-clay-text leading-relaxed">
+          <p className="text-ink leading-relaxed">
             New patients start with the free{" "}
             {OFFERINGS.freeConsult.durationMinutes}-minute phone call, and Kim
             schedules the package with you from there.
           </p>
           <Link
             href="/book"
-            className="mt-6 inline-block rounded-full bg-moss px-8 py-3 text-base font-medium text-white shadow-md transition-colors hover:bg-forest"
+            className="mt-6 inline-block rounded-full bg-forest px-8 py-3 text-base font-medium text-white shadow-md transition-colors hover:bg-forest"
           >
             Book the free call
           </Link>
         </div>
       )}
 
-      <p className="mt-3 text-sm text-clay-text text-center">
+      <p className="mt-3 text-sm text-ink text-center">
         Booking provided by{" "}
         <a
           href="https://gethealthie.com"

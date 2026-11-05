@@ -7,7 +7,7 @@ import NewsletterForm from "@/components/layout/NewsletterForm";
 function BotanicalAccent() {
   return (
     <svg
-      className="absolute -top-12 right-0 w-48 h-48 opacity-10 text-sage"
+      className="absolute -top-12 right-0 w-48 h-48 opacity-10 text-forest"
       viewBox="0 0 200 200"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -52,7 +52,7 @@ function BotanicalAccent() {
  */
 export default function Footer() {
   return (
-    <footer className="relative bg-bark text-stone/90 overflow-hidden">
+    <footer className="relative bg-forest-deep text-cream/90 overflow-hidden">
       <BotanicalAccent />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
@@ -62,7 +62,7 @@ export default function Footer() {
             <Link href="/" className="font-heading text-2xl font-semibold text-white">
               BHRT with Kim
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-stone/70 max-w-xs">
+            <p className="mt-4 text-sm leading-relaxed text-cream/70 max-w-xs">
               Empowering women to reclaim health, vitality, and purpose through holistic
               hormone support. Your body isn&apos;t broken — it&apos;s asking for support.
             </p>
@@ -76,7 +76,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-stone/70 hover:text-sunlight transition-colors"
+                    className="text-sm text-cream/70 hover:text-gold transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -93,7 +93,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-stone/70 hover:text-sunlight transition-colors"
+                    className="text-sm text-cream/70 hover:text-gold transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -105,7 +105,7 @@ export default function Footer() {
           {/* Contact + Newsletter */}
           <div>
             <h3 className="font-heading text-lg font-medium text-white mb-4">Stay Connected</h3>
-            <div className="space-y-2 text-sm text-stone/80 mb-6">
+            <div className="space-y-2 text-sm text-cream/80 mb-6">
               <p>
                 <a
                   href={`mailto:${SITE.contact.email}`}
@@ -149,7 +149,7 @@ export default function Footer() {
         */}
         <nav
           aria-label="Service areas"
-          className="mt-12 pt-8 border-t border-stone/10"
+          className="mt-12 pt-8 border-t border-cream/10"
         >
           <h3 className="font-heading text-lg font-medium text-white mb-3">
             Serving Utah
@@ -159,7 +159,7 @@ export default function Footer() {
               <li key={area.slug}>
                 <Link
                   href={`/${area.slug}`}
-                  className="text-sm text-stone/70 hover:text-sunlight transition-colors"
+                  className="text-sm text-cream/70 hover:text-gold transition-colors"
                 >
                   {area.city}
                 </Link>
@@ -168,7 +168,7 @@ export default function Footer() {
             <li>
               <Link
                 href="/service-areas"
-                className="text-sm text-stone/70 underline underline-offset-4 hover:text-sunlight transition-colors"
+                className="text-sm text-cream/70 underline underline-offset-4 hover:text-gold transition-colors"
               >
                 All service areas
               </Link>
@@ -177,37 +177,37 @@ export default function Footer() {
         </nav>
 
         {/* Sitewide medical disclaimer — required on every page. */}
-        <div className="mt-12 pt-8 border-t border-stone/10 space-y-4">
+        <div className="mt-12 pt-8 border-t border-cream/10 space-y-4">
           {/*
-            Was text-xs at text-stone/50 — 12px at roughly 3.95:1 against bark,
+            Was text-xs at text-cream/50 — 12px at roughly 3.95:1 against bark,
             which fails WCAG AA. The sitewide medical disclaimer was the least
             readable text on every page, which is precisely backwards. See
             docs/09-DESIGN-SYSTEM.md on opacity variants.
           */}
-          <p className="text-sm leading-relaxed text-stone/75 max-w-3xl">
+          <p className="text-sm leading-relaxed text-cream/75 max-w-3xl">
             The content on this site is for educational purposes only and is not
             medical advice. Using this site does not create a provider-patient
             relationship. Always consult a qualified healthcare provider about
             your own health.{" "}
             <Link
               href="/disclaimer"
-              className="underline underline-offset-2 hover:text-stone/80 transition-colors"
+              className="underline underline-offset-2 hover:text-cream/80 transition-colors"
             >
               Read the full disclaimer
             </Link>
             .
           </p>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-sm text-stone/70">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-sm text-cream/70">
             <p>&copy; {new Date().getFullYear()} BHRT with Kim. All rights reserved.</p>
             <nav aria-label="Legal" className="flex gap-4">
-              <Link href="/privacy" className="hover:text-stone/80 transition-colors">
+              <Link href="/privacy" className="hover:text-cream/80 transition-colors">
                 Privacy Policy
               </Link>
-              <Link href="/disclaimer" className="hover:text-stone/80 transition-colors">
+              <Link href="/disclaimer" className="hover:text-cream/80 transition-colors">
                 Medical Disclaimer
               </Link>
-              <Link href="/contact" className="hover:text-stone/80 transition-colors">
+              <Link href="/contact" className="hover:text-cream/80 transition-colors">
                 Contact
               </Link>
             </nav>

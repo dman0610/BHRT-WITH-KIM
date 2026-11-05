@@ -92,7 +92,7 @@ export default function QuizPage() {
       </section>
 
       {/* Quiz */}
-      <section className="bg-stone py-12 md:py-20">
+      <section className="bg-cream py-12 md:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="animate-on-scroll">
             <QuizStepper />
@@ -104,10 +104,10 @@ export default function QuizPage() {
       <section className="bg-white py-14 md:py-20">
         <div className="mx-auto max-w-3xl space-y-12 px-4 sm:px-6 lg:px-8">
           <div className="animate-on-scroll">
-            <h2 className="mb-4 font-heading text-2xl font-semibold text-bark sm:text-3xl">
+            <h2 className="mb-4 font-heading text-2xl font-semibold text-forest sm:text-3xl">
               What does this assessment look at?
             </h2>
-            <div className="space-y-4 leading-relaxed text-clay-text">
+            <div className="space-y-4 leading-relaxed text-ink">
               <p>
                 Seven questions across the areas that most often change together
                 during the menopause transition. They are grouped this way
@@ -124,7 +124,7 @@ export default function QuizPage() {
                   "Current habits — what is already in place around movement and nutrition",
                   "Where you are in the transition — cycles, or how long since they stopped",
                 ].map((item) => (
-                  <li key={item} className="flex gap-3 leading-relaxed text-clay-text">
+                  <li key={item} className="flex gap-3 leading-relaxed text-ink">
                     <span className="shrink-0 font-bold text-forest">•</span>
                     <span>{item}</span>
                   </li>
@@ -134,10 +134,10 @@ export default function QuizPage() {
           </div>
 
           <div className="animate-on-scroll">
-            <h2 className="mb-4 font-heading text-2xl font-semibold text-bark sm:text-3xl">
+            <h2 className="mb-4 font-heading text-2xl font-semibold text-forest sm:text-3xl">
               What do the results mean?
             </h2>
-            <div className="space-y-4 leading-relaxed text-clay-text">
+            <div className="space-y-4 leading-relaxed text-ink">
               <p>
                 The results reflect the answers given and point toward the topics
                 most relevant to them — nothing more. They are a starting point
@@ -169,16 +169,16 @@ export default function QuizPage() {
 
           {/* FAQ */}
           <div className="animate-on-scroll">
-            <h2 className="mb-5 font-heading text-2xl font-semibold text-bark sm:text-3xl">
+            <h2 className="mb-5 font-heading text-2xl font-semibold text-forest sm:text-3xl">
               Common questions
             </h2>
             <div className="space-y-3">
               {QUIZ_FAQS.map((faq) => (
                 <details
                   key={faq.question}
-                  className="group rounded-2xl bg-stone px-5 py-4 shadow-sm transition-shadow open:shadow-md"
+                  className="group rounded-2xl bg-cream px-5 py-4 shadow-sm transition-shadow open:shadow-md"
                 >
-                  <summary className="flex cursor-pointer items-start justify-between gap-4 font-medium text-bark marker:content-none [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer items-start justify-between gap-4 font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
                     <h3 className="text-base leading-snug">{faq.question}</h3>
                     <span
                       aria-hidden="true"
@@ -187,13 +187,13 @@ export default function QuizPage() {
                       +
                     </span>
                   </summary>
-                  <p className="mt-3 leading-relaxed text-clay-text">{faq.answer}</p>
+                  <p className="mt-3 leading-relaxed text-ink">{faq.answer}</p>
                 </details>
               ))}
             </div>
           </div>
 
-          <p className="animate-on-scroll text-sm leading-relaxed text-clay-text">
+          <p className="animate-on-scroll text-sm leading-relaxed text-ink">
             This assessment is general education, not medical advice, and taking
             it does not create a provider-patient relationship. A free{" "}
             {OFFERINGS.freeConsult.durationMinutes}-minute call with{" "}
@@ -201,7 +201,7 @@ export default function QuizPage() {
             it through.{" "}
             <Link
               href="/disclaimer"
-              className="text-forest underline underline-offset-4 transition-colors hover:text-moss"
+              className="text-forest underline underline-offset-4 transition-colors hover:text-forest"
             >
               Read the full disclaimer
             </Link>

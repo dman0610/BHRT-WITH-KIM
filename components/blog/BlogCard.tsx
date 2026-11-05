@@ -5,10 +5,10 @@ import { Badge } from "@/components/ui/badge";
 import { Calendar, Clock } from "lucide-react";
 
 const CATEGORY_COLORS: Record<BlogCategory, string> = {
-  Hormones: "bg-lavender text-forest",
-  Nutrition: "bg-mist text-forest",
-  Lifestyle: "bg-peach/60 text-bark",
-  Detox: "bg-sage/20 text-forest",
+  Hormones: "bg-mint text-forest",
+  Nutrition: "bg-mint text-forest",
+  Lifestyle: "bg-mint text-ink",
+  Detox: "bg-mint text-forest",
 };
 
 interface BlogCardProps {
@@ -39,7 +39,7 @@ export default function BlogCard({
   return (
     <Link href={`/resources/${slug}`} className="block group">
     <article className="flex flex-col rounded-2xl bg-white shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden h-full">
-      <div className="aspect-[16/9] bg-mist relative overflow-hidden">
+      <div className="aspect-[16/9] bg-mint relative overflow-hidden">
         {image ? (
           <Image
             src={image}
@@ -49,7 +49,7 @@ export default function BlogCard({
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
         ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-sage/20 to-lavender/30 flex items-center justify-center">
+          <div className="absolute inset-0 bg-gradient-to-br from-mint to-mint flex items-center justify-center">
             <span className="font-heading text-5xl text-forest/20">{category[0]}</span>
           </div>
         )}
@@ -66,13 +66,13 @@ export default function BlogCard({
           the page h1, so h3 skipped a level. Visual size is set by the class,
           not the tag.
         */}
-        <h2 className="font-heading text-lg font-medium text-bark leading-snug group-hover:text-forest transition-colors line-clamp-2">
+        <h2 className="font-heading text-lg font-medium text-forest leading-snug group-hover:text-forest transition-colors line-clamp-2">
           {title}
         </h2>
-        <p className="mt-2 text-clay-text leading-relaxed line-clamp-3 flex-1">
+        <p className="mt-2 text-ink leading-relaxed line-clamp-3 flex-1">
           {preview}
         </p>
-        <div className="mt-4 flex items-center gap-4 text-xs text-clay-text">
+        <div className="mt-4 flex items-center gap-4 text-xs text-ink">
           <span className="flex items-center gap-1">
             <Calendar className="size-3" />
             {formattedDate}

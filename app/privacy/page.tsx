@@ -38,10 +38,10 @@ export default function PrivacyPage() {
         </div>
       </section>
 
-      <section className="bg-stone py-16 md:py-20">
+      <section className="bg-cream py-16 md:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-white p-6 md:p-10 shadow-sm space-y-8 text-clay-text leading-relaxed">
-            <p className="text-sm text-clay-text">Last updated: August 10, 2026</p>
+          <div className="rounded-3xl bg-white p-6 md:p-10 shadow-sm space-y-8 text-ink leading-relaxed">
+            <p className="text-sm text-ink">Last updated: August 10, 2026</p>
 
             <p>
               This policy explains what {SITE.name} collects through this
@@ -52,11 +52,11 @@ export default function PrivacyPage() {
             </p>
 
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-2xl font-semibold text-forest mb-3">
                 What we collect
               </h2>
 
-              <h3 className="font-medium text-bark mt-5 mb-1">Contact form</h3>
+              <h3 className="font-medium text-ink mt-5 mb-1">Contact form</h3>
               <p>
                 Your name, email address, phone number if you provide one, the
                 symptoms you check, your preferred contact method, how you heard
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
                 platform.
               </p>
 
-              <h3 className="font-medium text-bark mt-5 mb-1">
+              <h3 className="font-medium text-ink mt-5 mb-1">
                 Newsletter signup
               </h3>
               <p>
@@ -73,7 +73,7 @@ export default function PrivacyPage() {
                 can unsubscribe at any time.
               </p>
 
-              <h3 className="font-medium text-bark mt-5 mb-1">
+              <h3 className="font-medium text-ink mt-5 mb-1">
                 Hormone assessment
               </h3>
               <p>
@@ -90,14 +90,14 @@ export default function PrivacyPage() {
                 an ad or link, which one.
               </p>
               <p className="mt-3">
-                <strong className="text-bark">
+                <strong className="text-ink">
                   None of this is ever shared with advertising platforms.
                 </strong>{" "}
                 If you skip the email step, nothing about your answers leaves
                 your browser at all.
               </p>
 
-              <h3 className="font-medium text-bark mt-5 mb-1">
+              <h3 className="font-medium text-ink mt-5 mb-1">
                 Analytics and server logs
               </h3>
               <p>
@@ -108,7 +108,7 @@ export default function PrivacyPage() {
                 addresses, for security and reliability.
               </p>
 
-              <h3 className="font-medium text-bark mt-5 mb-1">
+              <h3 className="font-medium text-ink mt-5 mb-1">
                 Advertising measurement
               </h3>
               <p>
@@ -119,7 +119,7 @@ export default function PrivacyPage() {
                 results by email, or clicked toward booking.
               </p>
               <p className="mt-3">
-                <strong className="text-bark">
+                <strong className="text-ink">
                   It never receives your answers, your symptoms, or your
                   results.
                 </strong>{" "}
@@ -133,7 +133,7 @@ export default function PrivacyPage() {
                 not affect anything on this site.
               </p>
 
-              <h3 className="font-medium text-bark mt-5 mb-1">Booking</h3>
+              <h3 className="font-medium text-ink mt-5 mb-1">Booking</h3>
               <p>
                 Appointments are booked through Healthie, which is embedded on
                 our booking pages. Information you enter there is collected by
@@ -142,7 +142,7 @@ export default function PrivacyPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-2xl font-semibold text-forest mb-3">
                 What we never do
               </h2>
               <ul className="space-y-2 list-disc list-inside marker:text-forest">
@@ -156,34 +156,34 @@ export default function PrivacyPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-2xl font-semibold text-forest mb-3">
                 Who else is involved
               </h2>
               <p>We use a small number of services to run this site:</p>
               <ul className="mt-3 space-y-2 list-disc list-inside marker:text-forest">
                 <li>
-                  <strong className="text-bark">Vercel</strong> — hosting and
+                  <strong className="text-ink">Vercel</strong> — hosting and
                   cookieless, aggregate analytics
                 </li>
                 <li>
-                  <strong className="text-bark">Meta</strong> — advertising
+                  <strong className="text-ink">Meta</strong> — advertising
                   measurement, only while ads are running, and never on our
                   symptom pages
                 </li>
                 <li>
-                  <strong className="text-bark">Web3Forms</strong> — delivers
+                  <strong className="text-ink">Web3Forms</strong> — delivers
                   contact form and newsletter submissions to our inbox
                 </li>
                 <li>
-                  <strong className="text-bark">MailerLite</strong> — sends the
+                  <strong className="text-ink">MailerLite</strong> — sends the
                   assessment results and follow-up emails, if you asked for them
                 </li>
                 <li>
-                  <strong className="text-bark">Healthie</strong> — appointment
+                  <strong className="text-ink">Healthie</strong> — appointment
                   booking and scheduling
                 </li>
                 <li>
-                  <strong className="text-bark">LabCorp</strong> — laboratory
+                  <strong className="text-ink">LabCorp</strong> — laboratory
                   testing, if testing is part of your care. LabCorp collects
                   your information directly under its own policies.
                 </li>
@@ -191,7 +191,7 @@ export default function PrivacyPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-2xl font-semibold text-forest mb-3">
                 How long we keep it
               </h2>
               <p>
@@ -203,7 +203,7 @@ export default function PrivacyPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-2xl font-semibold text-forest mb-3">
                 Your choices
               </h2>
               <p>
@@ -211,7 +211,7 @@ export default function PrivacyPage() {
                 or delete it. Email{" "}
                 <a
                   href={`mailto:${SITE.contact.email}`}
-                  className="text-forest underline underline-offset-4 hover:text-moss transition-colors font-medium break-all"
+                  className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium break-all"
                 >
                   {SITE.contact.email}
                 </a>{" "}
@@ -221,7 +221,7 @@ export default function PrivacyPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-2xl font-semibold text-forest mb-3">
                 Children
               </h2>
               <p>
@@ -231,7 +231,7 @@ export default function PrivacyPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-2xl font-semibold text-bark mb-3">
+              <h2 className="font-heading text-2xl font-semibold text-forest mb-3">
                 Changes
               </h2>
               <p>
@@ -240,26 +240,26 @@ export default function PrivacyPage() {
               </p>
             </div>
 
-            <div className="border-t border-bark/10 pt-8">
+            <div className="border-t border-ink/10 pt-8">
               <p>
                 Questions? Email{" "}
                 <a
                   href={`mailto:${SITE.contact.email}`}
-                  className="text-forest underline underline-offset-4 hover:text-moss transition-colors font-medium break-all"
+                  className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium break-all"
                 >
                   {SITE.contact.email}
                 </a>{" "}
                 or call{" "}
                 <a
                   href={`tel:${SITE.contact.phoneE164}`}
-                  className="text-forest underline underline-offset-4 hover:text-moss transition-colors font-medium"
+                  className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium"
                 >
                   {SITE.contact.phone}
                 </a>
                 . See also our{" "}
                 <Link
                   href="/disclaimer"
-                  className="text-forest underline underline-offset-4 hover:text-moss transition-colors font-medium"
+                  className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium"
                 >
                   Medical Disclaimer
                 </Link>

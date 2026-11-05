@@ -46,12 +46,12 @@ export default function ContactPage() {
       </section>
 
       {/* Form + Contact Info */}
-      <section className="bg-stone py-16 md:py-24">
+      <section className="bg-cream py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="animate-on-scroll grid gap-12 lg:grid-cols-5">
             {/* Form */}
             <div className="lg:col-span-3 bg-white rounded-3xl p-6 md:p-10 shadow-sm">
-              <h2 className="font-heading text-2xl font-semibold text-bark mb-6">
+              <h2 className="font-heading text-2xl font-semibold text-forest mb-6">
                 Send a Message
               </h2>
               <ContactForm />
@@ -59,18 +59,18 @@ export default function ContactPage() {
 
             {/* Contact Info Sidebar */}
             <div className="lg:col-span-2 space-y-8">
-              <div className="bg-lavender/30 rounded-3xl p-6 md:p-8">
-                <h3 className="font-heading text-xl font-medium text-bark mb-6">
+              <div className="bg-mint rounded-3xl p-6 md:p-8">
+                <h3 className="font-heading text-xl font-medium text-forest mb-6">
                   Get in Touch
                 </h3>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
                     <Mail className="size-5 text-forest mt-0.5 shrink-0" />
                     <div>
-                      <p className="text-sm font-medium text-bark">Email</p>
+                      <p className="text-sm font-medium text-ink">Email</p>
                       <a
                         href={`mailto:${SITE.contact.email}`}
-                        className="text-clay-text underline-offset-4 hover:text-forest hover:underline transition-colors break-all"
+                        className="text-ink underline-offset-4 hover:text-forest hover:underline transition-colors break-all"
                       >
                         {SITE.contact.email}
                       </a>
@@ -79,10 +79,10 @@ export default function ContactPage() {
                   <div className="flex items-start gap-3">
                     <Phone className="size-5 text-forest mt-0.5 shrink-0" />
                     <div>
-                      <p className="text-sm font-medium text-bark">Phone</p>
+                      <p className="text-sm font-medium text-ink">Phone</p>
                       <a
                         href={`tel:${SITE.contact.phoneE164}`}
-                        className="text-clay-text underline-offset-4 hover:text-forest hover:underline transition-colors"
+                        className="text-ink underline-offset-4 hover:text-forest hover:underline transition-colors"
                       >
                         {SITE.contact.phone}
                       </a>
@@ -91,8 +91,8 @@ export default function ContactPage() {
                   <div className="flex items-start gap-3">
                     <MapPin className="size-5 text-forest mt-0.5 shrink-0" />
                     <div>
-                      <p className="text-sm font-medium text-bark">Location</p>
-                      <p className="text-clay-text">
+                      <p className="text-sm font-medium text-ink">Location</p>
+                      <p className="text-ink">
                         {SITE.contact.serviceAreaLine}
                       </p>
                     </div>
@@ -106,9 +106,9 @@ export default function ContactPage() {
                   <div className="flex items-start gap-3">
                     <Clock className="size-5 text-forest mt-0.5 shrink-0" />
                     <div>
-                      <p className="text-sm font-medium text-bark">Hours</p>
-                      <p className="text-clay-text">{SITE.contact.hours.label}</p>
-                      <p className="mt-0.5 text-sm text-clay-text">
+                      <p className="text-sm font-medium text-ink">Hours</p>
+                      <p className="text-ink">{SITE.contact.hours.label}</p>
+                      <p className="mt-0.5 text-sm text-ink">
                         {SITE.contact.hours.note}
                       </p>
                     </div>
@@ -116,11 +116,11 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="bg-peach/30 rounded-3xl p-6 md:p-8">
-                <h3 className="font-heading text-xl font-medium text-bark mb-3">
+              <div className="bg-mint rounded-3xl p-6 md:p-8">
+                <h3 className="font-heading text-xl font-medium text-forest mb-3">
                   What to Expect
                 </h3>
-                <ul className="space-y-3 text-clay-text leading-relaxed">
+                <ul className="space-y-3 text-ink leading-relaxed">
                   <li className="flex gap-2">
                     <span className="text-forest font-bold shrink-0">1.</span>
                     A free phone consultation to talk through what you&apos;ve
@@ -139,7 +139,7 @@ export default function ContactPage() {
                 </ul>
                 <Link
                   href="/book"
-                  className="mt-5 inline-block rounded-full bg-moss px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-forest"
+                  className="mt-5 inline-block rounded-full bg-forest px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-forest"
                 >
                   Book a Free Consultation
                 </Link>
@@ -155,26 +155,26 @@ export default function ContactPage() {
         older pages, print material, and search results still land somewhere
         sensible rather than 404ing mid-page.
       */}
-      <section id="booking" className="bg-mist py-16 md:py-20">
+      <section id="booking" className="bg-mint py-16 md:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <div className="animate-on-scroll">
-            <h2 className="font-heading text-3xl font-semibold text-bark sm:text-4xl">
+            <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl">
               Book Your Virtual Visit
             </h2>
-            <p className="mt-4 text-clay-text text-lg leading-relaxed">
+            <p className="mt-4 text-ink text-lg leading-relaxed">
               Start with a free phone consultation — no cost, and a chance to
               ask questions before deciding on anything.
             </p>
             <Link href="/book" className="inline-block mt-8">
-              <Button className="bg-moss text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
+              <Button className="bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
                 Book a Free Consultation
               </Button>
             </Link>
-            <p className="mt-6 text-sm text-clay-text">
+            <p className="mt-6 text-sm text-ink">
               Already know what you need?{" "}
               <Link
                 href="/services"
-                className="text-forest underline underline-offset-4 hover:text-moss transition-colors font-medium"
+                className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium"
               >
                 View packages and pricing
               </Link>

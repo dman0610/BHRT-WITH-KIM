@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import EmailCaptureStep from "@/components/quiz/EmailCaptureStep";
 
-const STEP_BGS = ["bg-mist", "bg-lavender/30", "bg-peach/20", "bg-mist", "bg-lavender/30", "bg-peach/20", "bg-mist"];
+const STEP_BGS = ["bg-mint", "bg-mint", "bg-mint", "bg-mint", "bg-mint", "bg-mint", "bg-mint"];
 
 /**
  * Read UTM parameters once, when the quiz mounts.
@@ -95,19 +95,19 @@ export default function QuizStepper() {
   if (!started) {
     return (
       <div className="text-center py-16">
-        <div className="mx-auto w-20 h-20 rounded-full bg-lavender/60 flex items-center justify-center mb-8">
+        <div className="mx-auto w-20 h-20 rounded-full bg-mint flex items-center justify-center mb-8">
           <Icon name="sparkles" className="size-9 text-forest" />
         </div>
-        <h2 className="font-heading text-3xl font-semibold text-bark sm:text-4xl md:text-5xl">
+        <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl md:text-5xl">
           Where Are You on Your Wellness Journey?
         </h2>
-        <p className="mt-4 text-clay-text text-lg max-w-xl mx-auto leading-relaxed">
+        <p className="mt-4 text-ink text-lg max-w-xl mx-auto leading-relaxed">
           Take this quick assessment to discover which services may be the best
           fit for where you are right now. It only takes 2 minutes.
         </p>
         <Button
           onClick={() => setStarted(true)}
-          className="mt-8 bg-moss text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md"
+          className="mt-8 bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md"
         >
           Start the Quiz
         </Button>
@@ -117,7 +117,7 @@ export default function QuizStepper() {
           that appears once a graded result has already been delivered is doing
           very little work. See docs/05-CONTENT-STANDARDS.md.
         */}
-        <p className="mx-auto mt-8 max-w-md rounded-2xl bg-mist px-5 py-4 text-clay-text leading-relaxed">
+        <p className="mx-auto mt-8 max-w-md rounded-2xl bg-mint px-5 py-4 text-ink leading-relaxed">
           This is an educational tool, not a medical diagnosis. It reflects the
           answers you give and is meant to help you start a conversation with a
           provider.
@@ -169,13 +169,13 @@ export default function QuizStepper() {
       <div className="max-w-2xl mx-auto">
         {/* Summary */}
         <div className="text-center mb-10">
-          <div className="mx-auto w-16 h-16 rounded-full bg-peach/50 flex items-center justify-center mb-6">
+          <div className="mx-auto w-16 h-16 rounded-full bg-mint flex items-center justify-center mb-6">
             <Icon name="heart" className="size-8 text-forest" />
           </div>
-          <h2 className="font-heading text-3xl font-semibold text-bark sm:text-4xl">
+          <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl">
             {msg.headline}
           </h2>
-          <p className="mt-4 text-clay-text text-lg leading-relaxed max-w-xl mx-auto">
+          <p className="mt-4 text-ink text-lg leading-relaxed max-w-xl mx-auto">
             {msg.body}
           </p>
         </div>
@@ -186,10 +186,10 @@ export default function QuizStepper() {
             {callouts.map((callout, i) => (
               <div
                 key={i}
-                className="flex gap-3 items-start bg-lavender/20 rounded-2xl px-5 py-4"
+                className="flex gap-3 items-start bg-mint rounded-2xl px-5 py-4"
               >
-                <Icon name="leaf" className="size-4 text-moss shrink-0 mt-0.5" />
-                <p className="text-clay-text italic leading-relaxed">{callout}</p>
+                <Icon name="leaf" className="size-4 text-forest shrink-0 mt-0.5" />
+                <p className="text-ink italic leading-relaxed">{callout}</p>
               </div>
             ))}
           </div>
@@ -197,7 +197,7 @@ export default function QuizStepper() {
 
         {/* Recommended Services */}
         <div className="mb-10">
-          <h3 className="font-heading text-xl font-medium text-bark mb-4 text-center">
+          <h3 className="font-heading text-xl font-medium text-forest mb-4 text-center">
             {isThriving
               ? "Areas Kim loves to explore — even when you're thriving:"
               : "Based on your responses, here\u2019s where we\u2019d start:"}
@@ -209,16 +209,16 @@ export default function QuizStepper() {
                 href={`/services#${service!.id}`}
                 className="group flex items-start gap-4 p-5 rounded-2xl bg-white shadow-sm hover:shadow-md transition-all duration-200"
               >
-                <div className="w-10 h-10 rounded-xl bg-lavender/50 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-mint flex items-center justify-center shrink-0">
                   <span className="font-heading text-lg font-semibold text-forest">
                     {index + 1}
                   </span>
                 </div>
                 <div>
-                  <h4 className="font-heading text-lg font-medium text-bark group-hover:text-forest transition-colors">
+                  <h4 className="font-heading text-lg font-medium text-forest group-hover:text-forest transition-colors">
                     {service!.title}
                   </h4>
-                  <p className="text-clay-text leading-relaxed mt-1 line-clamp-2">
+                  <p className="text-ink leading-relaxed mt-1 line-clamp-2">
                     {service!.description}
                   </p>
                 </div>
@@ -229,18 +229,18 @@ export default function QuizStepper() {
 
         {/* CTA */}
         <div className="text-center space-y-4">
-          <p className="text-clay-text text-sm leading-relaxed max-w-md mx-auto italic">
+          <p className="text-ink text-sm leading-relaxed max-w-md mx-auto italic">
             {msg.cta}
           </p>
           <Link href="/book">
-            <Button className="bg-moss text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
+            <Button className="bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
               Book a Free Consultation
             </Button>
           </Link>
           <div>
             <button
               onClick={restart}
-              className="inline-flex items-center gap-2 text-sm text-clay-text hover:text-bark transition-colors mt-4"
+              className="inline-flex items-center gap-2 text-sm text-ink hover:text-ink transition-colors mt-4"
             >
               <RotateCcw className="size-4" />
               Retake Quiz
@@ -249,7 +249,7 @@ export default function QuizStepper() {
         </div>
 
         {/* Disclaimer */}
-        <p className="text-sm text-clay-text text-center max-w-xl mx-auto mt-8 pt-6 border-t border-stone/40 leading-relaxed">
+        <p className="text-sm text-ink text-center max-w-xl mx-auto mt-8 pt-6 border-t border-cream/40 leading-relaxed">
           {QUIZ_DISCLAIMER}
         </p>
       </div>
@@ -264,13 +264,13 @@ export default function QuizStepper() {
     <div className="max-w-2xl mx-auto">
       {/* Progress Bar */}
       <div className="mb-8">
-        <div className="flex justify-between text-sm text-clay-text mb-2">
+        <div className="flex justify-between text-sm text-ink mb-2">
           <span>Question {step + 1} of {totalSteps}</span>
           <span>{Math.round(progress)}%</span>
         </div>
-        <div className="h-2 bg-stone rounded-full overflow-hidden">
+        <div className="h-2 bg-cream rounded-full overflow-hidden">
           <div
-            className="h-full bg-moss rounded-full transition-all duration-500 ease-out"
+            className="h-full bg-forest rounded-full transition-all duration-500 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -278,10 +278,10 @@ export default function QuizStepper() {
 
       {/* Question Card */}
       <div className={`${STEP_BGS[step % STEP_BGS.length]} rounded-3xl p-6 md:p-10`}>
-        <h2 className="font-heading text-2xl font-semibold text-bark sm:text-3xl">
+        <h2 className="font-heading text-2xl font-semibold text-forest sm:text-3xl">
           {currentQ.question}
         </h2>
-        <p className="mt-2 text-clay-text">{currentQ.description}</p>
+        <p className="mt-2 text-ink">{currentQ.description}</p>
 
         {/* Options */}
         <div className="mt-8 space-y-3">
@@ -295,12 +295,12 @@ export default function QuizStepper() {
                 className={`w-full text-left p-4 rounded-2xl border-2 transition-all duration-200 ${
                   isSelected
                     ? "border-forest bg-white shadow-sm"
-                    : "border-transparent bg-white/60 hover:bg-white hover:border-sage/50"
+                    : "border-transparent bg-white/60 hover:bg-white hover:border-forest/30"
                 }`}
                 aria-pressed={isSelected}
               >
                 {/* The answer choices are the primary thing being read here — base size, not 14px. */}
-                <span className={`font-medium ${isSelected ? "text-forest" : "text-bark"}`}>
+                <span className={`font-medium ${isSelected ? "text-forest" : "text-ink"}`}>
                   {option.label}
                 </span>
               </button>
@@ -315,7 +315,7 @@ export default function QuizStepper() {
           variant="ghost"
           onClick={goBack}
           disabled={step === 0}
-          className="text-clay-text hover:text-bark disabled:opacity-30"
+          className="text-ink hover:text-ink disabled:opacity-30"
         >
           <ArrowLeft className="size-4 mr-1" />
           Back
@@ -323,7 +323,7 @@ export default function QuizStepper() {
         <Button
           onClick={goNext}
           disabled={!canProceed}
-          className="bg-moss text-white rounded-full px-6 hover:bg-forest transition-colors disabled:opacity-40"
+          className="bg-forest text-white rounded-full px-6 hover:bg-forest transition-colors disabled:opacity-40"
         >
           {step === totalSteps - 1 ? "See Results" : "Next"}
           {step < totalSteps - 1 && <ArrowRight className="size-4 ml-1" />}

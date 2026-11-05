@@ -130,7 +130,7 @@ function VineColumn({ side }: { side: "left" | "right" }) {
 
   return (
     <div
-      className={`absolute inset-y-0 overflow-hidden text-sage ${
+      className={`absolute inset-y-0 overflow-hidden text-forest ${
         isLeft ? "left-0" : "right-0"
       }`}
       style={{

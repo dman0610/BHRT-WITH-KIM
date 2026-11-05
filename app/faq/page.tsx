@@ -38,11 +38,11 @@ export default function FaqPage() {
         </div>
       </section>
 
-      <section className="bg-stone py-16 md:py-20">
+      <section className="bg-cream py-16 md:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-12">
           {FAQ_CATEGORIES.map((category) => (
             <div key={category.title} className="animate-on-scroll">
-              <h2 className="font-heading text-2xl font-semibold text-bark sm:text-3xl mb-5">
+              <h2 className="font-heading text-2xl font-semibold text-forest sm:text-3xl mb-5">
                 {category.title}
               </h2>
 
@@ -60,7 +60,7 @@ export default function FaqPage() {
                     name={category.title}
                     className="group rounded-2xl bg-white px-5 py-4 shadow-sm open:shadow-md transition-shadow"
                   >
-                    <summary className="flex cursor-pointer items-start justify-between gap-4 font-medium text-bark marker:content-none [&::-webkit-details-marker]:hidden">
+                    <summary className="flex cursor-pointer items-start justify-between gap-4 font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
                       <h3 className="text-base leading-snug">{item.question}</h3>
                       <span
                         aria-hidden="true"
@@ -69,7 +69,7 @@ export default function FaqPage() {
                         +
                       </span>
                     </summary>
-                    <p className="mt-3 text-clay-text leading-relaxed">
+                    <p className="mt-3 text-ink leading-relaxed">
                       {item.answer}
                     </p>
                   </details>
@@ -79,13 +79,13 @@ export default function FaqPage() {
           ))}
 
           {/* Educational disclaimer — required on this surface type. */}
-          <p className="rounded-2xl bg-mist px-5 py-4 text-sm text-clay-text leading-relaxed">
+          <p className="rounded-2xl bg-mint px-5 py-4 text-sm text-ink leading-relaxed">
             These answers are general education, not medical advice, and they do
             not create a provider-patient relationship. What is appropriate
             varies from person to person.{" "}
             <Link
               href="/disclaimer"
-              className="text-forest underline underline-offset-4 hover:text-moss transition-colors font-medium"
+              className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium"
             >
               Read the full disclaimer
             </Link>
@@ -96,15 +96,15 @@ export default function FaqPage() {
 
       <section className="bg-white py-16 md:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-semibold text-bark sm:text-3xl">
+          <h2 className="font-heading text-2xl font-semibold text-forest sm:text-3xl">
             Still have a question?
           </h2>
-          <p className="mt-3 text-clay-text leading-relaxed max-w-xl mx-auto">
+          <p className="mt-3 text-ink leading-relaxed max-w-xl mx-auto">
             The free {OFFERINGS.freeConsult.durationMinutes}-minute call exists
             for exactly this. No cost, no obligation.
           </p>
           <Link href="/book" className="inline-block mt-6">
-            <Button className="bg-moss text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
+            <Button className="bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
               Book a Free Consultation
             </Button>
           </Link>

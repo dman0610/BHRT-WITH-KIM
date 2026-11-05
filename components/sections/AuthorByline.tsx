@@ -18,7 +18,7 @@ export default function AuthorByline({
   reviewedOn?: string;
 }) {
   return (
-    <div className="flex items-start gap-4 rounded-2xl bg-mist px-5 py-4">
+    <div className="flex items-start gap-4 rounded-2xl bg-mint px-5 py-4">
       <Image
         src="/kim-portrait.jpg"
         /*
@@ -39,21 +39,21 @@ export default function AuthorByline({
         className="size-14 shrink-0 rounded-full object-cover object-top"
       />
       <div className="text-sm leading-relaxed">
-        <p className="text-clay-text">
+        <p className="text-ink">
           {reviewedOn ? "Reviewed by" : "About the practice"}{" "}
           <Link
             href="/about"
-            className="font-medium text-forest underline underline-offset-4 hover:text-moss transition-colors"
+            className="font-medium text-forest underline underline-offset-4 hover:text-forest transition-colors"
           >
             {SITE.provider.fullName}
           </Link>
         </p>
-        <p className="mt-0.5 text-clay-text">
+        <p className="mt-0.5 text-ink">
           {SITE.provider.jobTitle} · BHRT training through WorldLink Medical
           · Virtual hormone care across {SITE.contact.state}
         </p>
         {reviewedOn && (
-          <p className="mt-1 text-xs text-clay-text">
+          <p className="mt-1 text-xs text-ink">
             Reviewed{" "}
             <time dateTime={reviewedOn}>
               {new Date(`${reviewedOn}T12:00:00`).toLocaleDateString("en-US", {

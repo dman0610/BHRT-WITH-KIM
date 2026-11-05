@@ -23,7 +23,7 @@ const CARE_AREAS = [
 export default function HeroFlyer() {
   return (
     <>
-      <section className="bg-stone overflow-hidden">
+      <section className="bg-cream overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 md:pt-24 pb-12">
 
           {/* Leaf badge + tagline */}
@@ -32,13 +32,13 @@ export default function HeroFlyer() {
               <Icon name="leaf" className="size-5 text-forest" />
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-[0.2em] text-bark/70 uppercase">
+              <p className="text-xs font-semibold tracking-[0.2em] text-ink/70 uppercase">
                 Balance. Restore. Thrive.
               </p>
               <div className="mt-1.5 flex items-center gap-2">
-                <div className="h-px w-8 bg-bark/25" />
+                <div className="h-px w-8 bg-ink/25" />
                 <Icon name="leaf" className="size-3 text-forest opacity-50" />
-                <div className="h-px w-8 bg-bark/25" />
+                <div className="h-px w-8 bg-ink/25" />
               </div>
             </div>
           </div>
@@ -100,21 +100,21 @@ export default function HeroFlyer() {
                 are identical by construction.
               */}
               <h1 className="font-heading leading-tight">
-                <span className="block text-4xl sm:text-5xl lg:text-6xl font-semibold text-bark tracking-tight">
+                <span className="block text-4xl sm:text-5xl lg:text-6xl font-semibold text-ink tracking-tight">
                   BIOIDENTICAL<br />HORMONE
                 </span>
                 <span className="block text-4xl sm:text-5xl lg:text-6xl font-semibold text-forest tracking-tight">
                   REPLACEMENT
                 </span>
-                <span className="mt-1.5 block text-xl font-medium tracking-[0.14em] text-bark/75 sm:text-2xl lg:text-3xl">
+                <span className="mt-1.5 block text-xl font-medium tracking-[0.14em] text-ink/75 sm:text-2xl lg:text-3xl">
                   THERAPY IN UTAH
                 </span>
               </h1>
 
               <div className="flex items-center gap-2 my-5">
-                <div className="h-px flex-1 bg-bark/20" />
+                <div className="h-px flex-1 bg-ink/20" />
                 <Icon name="leaf" className="size-4 text-forest opacity-40" />
-                <div className="h-px flex-1 bg-bark/20" />
+                <div className="h-px flex-1 bg-ink/20" />
               </div>
 
               {/*
@@ -124,28 +124,28 @@ export default function HeroFlyer() {
                 all (only in image alt), so the page Google Business Profile
                 links to said nothing about who provides the care.
               */}
-              <p className="text-bark text-lg leading-relaxed mb-6">
+              <p className="text-ink text-lg leading-relaxed mb-6">
                 {SITE.entityStatement}
               </p>
 
               {/* Care areas — right after the entity statement */}
               <div className="mb-6">
-                <p className="text-xs font-semibold tracking-[0.15em] text-bark/75 uppercase mb-4">
+                <p className="text-xs font-semibold tracking-[0.15em] text-ink/75 uppercase mb-4">
                   Care for women experiencing:
                 </p>
                 <div className="grid grid-cols-5 gap-2 md:gap-3">
                   {CARE_AREAS.map(({ label, icon }) => (
                     <div key={label} className="flex flex-col items-center gap-1.5 text-center">
-                      <div className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-bark/20 bg-white flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-ink/20 bg-white flex items-center justify-center shrink-0">
                         <Icon name={icon} className="size-4 md:size-5 text-forest" />
                       </div>
-                      <p className="text-[10px] md:text-xs text-clay-text leading-tight">{label}</p>
+                      <p className="text-[10px] md:text-xs text-ink leading-tight">{label}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <p className="font-semibold text-bark text-lg mb-3">
+              <p className="font-semibold text-ink text-lg mb-3">
                 Support your body. Reclaim your life.
               </p>
               {/*
@@ -154,14 +154,14 @@ export default function HeroFlyer() {
                 reader. This says what BHRT is and where it sits, which is both
                 compliant and the more quotable sentence.
               */}
-              <p className="text-clay-text leading-relaxed mb-4">
+              <p className="text-ink leading-relaxed mb-4">
                 Bioidentical hormones are molecularly identical to the hormones
                 the body makes. For women in perimenopause and menopause, hormone
                 therapy is one option for symptoms like hot flashes, night sweats
                 and disrupted sleep — considered alongside sleep, nutrition and
                 stress, and only after testing.
               </p>
-              <p className="text-clay-text text-sm italic leading-relaxed">
+              <p className="text-ink text-sm italic leading-relaxed">
                 Empowering mature women to reclaim health, vitality, and purpose through
                 bioidentical hormone replacement therapy. Your body isn&apos;t broken —
                 it&apos;s asking for support.
@@ -189,27 +189,27 @@ export default function HeroFlyer() {
         </div>
 
         {/* CTA strip */}
-        <div className="bg-stone py-12 px-4 text-center">
-          <p className="font-heading text-2xl md:text-3xl font-semibold italic text-bark mb-4">
+        <div className="bg-cream py-12 px-4 text-center">
+          <p className="font-heading text-2xl md:text-3xl font-semibold italic text-forest mb-4">
             Expert care. Personalized for you.
           </p>
           <div className="flex items-center gap-3 justify-center mb-5">
-            <div className="h-px w-16 bg-bark/20" />
+            <div className="h-px w-16 bg-ink/20" />
             <Icon name="leaf" className="size-4 text-forest opacity-40" />
-            <div className="h-px w-16 bg-bark/20" />
+            <div className="h-px w-16 bg-ink/20" />
           </div>
-          <p className="text-clay-text mb-1">Convenient. Confidential. Compassionate.</p>
-          <p className="font-semibold text-bark mb-6">
+          <p className="text-ink mb-1">Convenient. Confidential. Compassionate.</p>
+          <p className="font-semibold text-ink mb-6">
             START WITH A FREE PHONE CONSULTATION
           </p>
           {/* Single primary CTA — the free consult is the lowest-friction entry point. */}
           <Link
             href="/book"
-            className="inline-block bg-moss text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md"
+            className="inline-block bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md"
           >
             Book Your Free Consultation
           </Link>
-          <p className="mt-4 text-sm text-clay-text max-w-md mx-auto leading-relaxed">
+          <p className="mt-4 text-sm text-ink max-w-md mx-auto leading-relaxed">
             No cost, no obligation. Kim can also provide a lab order at no
             charge — lab fees are billed separately and vary.
           </p>

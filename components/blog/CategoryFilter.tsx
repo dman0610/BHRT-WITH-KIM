@@ -21,7 +21,7 @@ export default function CategoryFilter({ active, onChange }: CategoryFilterProps
           className={`px-5 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${
             active === cat
               ? "bg-forest text-white border-forest"
-              : "bg-white text-bark border-stone hover:border-sage"
+              : "bg-white text-ink border-cream hover:border-forest/30"
           }`}
         >
           {cat}

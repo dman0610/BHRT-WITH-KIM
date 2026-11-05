@@ -44,8 +44,8 @@ export default function TestimonialsPage() {
       </section>
 
       {/* Testimonials Grid */}
-      <section className="relative bg-stone py-16 md:py-24 overflow-hidden">
-        <FernCurl className="absolute top-12 left-4 w-20 h-20 text-sage opacity-[0.06] hidden md:block" />
+      <section className="relative bg-cream py-16 md:py-24 overflow-hidden">
+        <FernCurl className="absolute top-12 left-4 w-20 h-20 text-forest opacity-[0.06] hidden md:block" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {UNFEATURED_TESTIMONIALS.map((testimonial, index) => (

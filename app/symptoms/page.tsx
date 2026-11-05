@@ -90,11 +90,11 @@ export default function SymptomsIndexPage() {
         that matches what they're experiencing. Presentation only — grouping
         has no effect on routing, schema, or the sitemap.
       */}
-      <section className="bg-stone py-14 md:py-20">
+      <section className="bg-cream py-14 md:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-12">
           {groupedSymptomPages().map(({ group, pages }) => (
             <div key={group} className="animate-on-scroll">
-              <h2 className="font-heading text-2xl font-semibold text-bark sm:text-3xl mb-5">
+              <h2 className="font-heading text-2xl font-semibold text-forest sm:text-3xl mb-5">
                 {group}
               </h2>
               <ul className="space-y-4">
@@ -104,10 +104,10 @@ export default function SymptomsIndexPage() {
                       href={`/${page.slug}`}
                       className="block rounded-2xl bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
                     >
-                      <h3 className="font-heading text-xl font-medium text-bark mb-2">
+                      <h3 className="font-heading text-xl font-medium text-forest mb-2">
                         {page.h1}
                       </h3>
-                      <p className="text-clay-text leading-relaxed">
+                      <p className="text-ink leading-relaxed">
                         {page.description}
                       </p>
                       <span className="mt-3 inline-block text-sm font-medium text-forest">
@@ -122,7 +122,7 @@ export default function SymptomsIndexPage() {
 
           {/* Hub FAQ — answers live in the HTML, matching ContentPageLayout's pattern. */}
           <div className="animate-on-scroll">
-            <h2 className="font-heading text-2xl font-semibold text-bark sm:text-3xl mb-5">
+            <h2 className="font-heading text-2xl font-semibold text-forest sm:text-3xl mb-5">
               Common questions
             </h2>
             <div className="space-y-3">
@@ -131,7 +131,7 @@ export default function SymptomsIndexPage() {
                   key={faq.question}
                   className="group rounded-2xl bg-white px-5 py-4 shadow-sm open:shadow-md transition-shadow"
                 >
-                  <summary className="flex cursor-pointer items-start justify-between gap-4 font-medium text-bark marker:content-none [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer items-start justify-between gap-4 font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
                     <h3 className="text-base leading-snug">{faq.question}</h3>
                     <span
                       aria-hidden="true"
@@ -140,17 +140,17 @@ export default function SymptomsIndexPage() {
                       +
                     </span>
                   </summary>
-                  <p className="mt-3 text-clay-text leading-relaxed">{faq.answer}</p>
+                  <p className="mt-3 text-ink leading-relaxed">{faq.answer}</p>
                 </details>
               ))}
             </div>
           </div>
 
-          <p className="text-center text-clay-text">
+          <p className="text-center text-ink">
             {SYMPTOM_PAGES.length} topics are covered here.{" "}
             <Link
               href="/quiz"
-              className="text-forest underline underline-offset-4 hover:text-moss transition-colors font-medium"
+              className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium"
             >
               Take the free assessment
             </Link>{" "}
@@ -161,15 +161,15 @@ export default function SymptomsIndexPage() {
 
       <section className="bg-white py-14 md:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-semibold text-bark sm:text-3xl">
+          <h2 className="font-heading text-2xl font-semibold text-forest sm:text-3xl">
             Want to talk it through?
           </h2>
-          <p className="mt-3 text-clay-text leading-relaxed max-w-xl mx-auto">
+          <p className="mt-3 text-ink leading-relaxed max-w-xl mx-auto">
             A free {OFFERINGS.freeConsult.durationMinutes}-minute phone call with
             Kim Yadon, FNP-C. No cost, no obligation.
           </p>
           <Link href="/book" className="inline-block mt-6">
-            <Button className="bg-moss text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
+            <Button className="bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
               Book a Free Consultation
             </Button>
           </Link>

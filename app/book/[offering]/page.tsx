@@ -89,25 +89,25 @@ export default async function BookOfferingPage({ params }: Props) {
         content — a hero, a shared process block and an iframe — which made
         them thin for search and near-invisible to AI retrieval.
       */}
-      <section className="bg-stone py-12 md:py-16">
+      <section className="bg-cream py-12 md:py-16">
         <div className="mx-auto max-w-3xl space-y-10 px-4 sm:px-6 lg:px-8">
           <div className="animate-on-scroll">
-            <h2 className="mb-4 font-heading text-2xl font-semibold text-bark sm:text-3xl">
+            <h2 className="mb-4 font-heading text-2xl font-semibold text-forest sm:text-3xl">
               {isPackage ? "What the package includes" : "What this visit covers"}
             </h2>
             <ul className="space-y-2">
               {includes.map((item) => (
-                <li key={item} className="flex gap-3 leading-relaxed text-clay-text">
+                <li key={item} className="flex gap-3 leading-relaxed text-ink">
                   <span className="shrink-0 font-bold text-forest">✓</span>
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 leading-relaxed text-clay-text">
+            <p className="mt-5 leading-relaxed text-ink">
               {price !== null && (
                 <>
                   {isPackage ? "The package is" : "This visit is"}{" "}
-                  <span className="font-medium text-bark">
+                  <span className="font-medium text-ink">
                     {price === 0 ? "free" : usd(price)}
                   </span>
                   .{" "}
@@ -117,7 +117,7 @@ export default async function BookOfferingPage({ params }: Props) {
               choose. {SITE.contact.insurance}{" "}
               <Link
                 href="/services#costs"
-                className="text-forest underline underline-offset-4 hover:text-moss transition-colors"
+                className="text-forest underline underline-offset-4 hover:text-forest transition-colors"
               >
                 Estimated lab and medication costs
               </Link>
@@ -130,31 +130,31 @@ export default async function BookOfferingPage({ params }: Props) {
         </div>
       </section>
 
-      <section id="booking" className="bg-mist py-16 md:py-20">
+      <section id="booking" className="bg-mint py-16 md:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <BookingEmbed
             offering={key}
             title="Choose a Time"
             description="Select a time that works for you — secure online booking."
           />
-          <p className="mt-6 text-center text-sm text-clay-text">
+          <p className="mt-6 text-center text-sm text-ink">
             Medications are not included. {SITE.labDisclosure}
           </p>
         </div>
       </section>
 
-      <section className="bg-stone py-14 md:py-16">
+      <section className="bg-cream py-14 md:py-16">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-semibold text-bark">
+          <h2 className="font-heading text-2xl font-semibold text-forest">
             Not sure this is the right fit?
           </h2>
-          <p className="mt-3 text-clay-text leading-relaxed">
+          <p className="mt-3 text-ink leading-relaxed">
             Start with a free phone consultation instead — no cost, and a chance
             to ask questions before committing to anything.
           </p>
           <Link
             href="/book"
-            className="mt-6 inline-block rounded-full bg-moss px-8 py-3 text-base font-medium text-white shadow-md transition-colors hover:bg-forest"
+            className="mt-6 inline-block rounded-full bg-forest px-8 py-3 text-base font-medium text-white shadow-md transition-colors hover:bg-forest"
           >
             Book a Free Consultation
           </Link>
