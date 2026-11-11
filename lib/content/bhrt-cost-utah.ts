@@ -19,7 +19,7 @@ const fuPrice = usd(fu.price ?? 0);
 const labs = `${usd(COSTS.labs.low)} to ${usd(COSTS.labs.high)}`;
 
 /**
- * A first year at the usual cadence: the package (initial visit + 12-week
+ * A first year at the usual cadence: the package (initial visit + 2½-month
  * follow-up), then follow-ups every three months — weeks 24, 36 and 48. Pure
  * arithmetic on published figures, and stated as "typical", never promised.
  */
@@ -41,11 +41,11 @@ export const bhrtCostUtah: ContentPage = {
       heading: "What are the actual prices?",
       paragraphs: [
         `Every fee is published, and there are three of them.`,
-        `The first two visits are sold together because hormone care depends on follow-through: the initial visit sets a plan, and the follow-up about 12 weeks later is where results and labs are reviewed and the plan is adjusted. Pricing them as one package removes the decision about whether to come back.`,
+        `The first two visits are sold together because hormone care depends on follow-through: the initial visit sets a plan, and the follow-up about 2½ months later is where results and labs are reviewed and the plan is adjusted. Pricing them as one package removes the decision about whether to come back.`,
       ],
       bullets: [
         `${free.label}: free, about ${free.durationMinutes} minutes by phone`,
-        `${pkg.label}: ${pkgPrice} for a ${pkg.durationMinutes}-minute initial visit, a follow-up about 12 weeks later, and messaging through the secure patient portal between them`,
+        `${pkg.label}: ${pkgPrice} for a ${pkg.durationMinutes}-minute initial visit, a follow-up about 2½ months later, and messaging through the secure patient portal between them`,
         `${fu.label}s after that: ${fuPrice} each, typically ${SITE.process.followUpCadence}`,
       ],
     },
@@ -90,7 +90,7 @@ export const bhrtCostUtah: ContentPage = {
   faqs: [
     {
       question: "How much is a BHRT consultation in Utah?",
-      answer: `At BHRT with Kim, the first phone call is free and lasts about ${free.durationMinutes} minutes. Care then begins with the ${pkg.label}: ${pkgPrice} for a ${pkg.durationMinutes}-minute initial visit and a follow-up about 12 weeks later, with portal messaging in between. Follow-up visits after that are ${fuPrice} each. Medications and laboratory fees are billed separately by the pharmacy and the lab.`,
+      answer: `At BHRT with Kim, the first phone call is free and lasts about ${free.durationMinutes} minutes. Care then begins with the ${pkg.label}: ${pkgPrice} for a ${pkg.durationMinutes}-minute initial visit and a follow-up about 2½ months later, with portal messaging in between. Follow-up visits after that are ${fuPrice} each. Medications and laboratory fees are billed separately by the pharmacy and the lab.`,
     },
     {
       question: "Are lab costs included in the price?",
@@ -102,7 +102,7 @@ export const bhrtCostUtah: ContentPage = {
     },
     {
       question: "Why are the first two visits sold as a package?",
-      answer: `Because hormone care depends on follow-through. The initial visit sets a plan, and the follow-up about 12 weeks later is where labs and results are reviewed and the plan is adjusted. Packaging both for ${pkgPrice} means the second visit is already in place, and portal messaging covers questions in between.`,
+      answer: `Because hormone care depends on follow-through. The initial visit sets a plan, and the follow-up about 2½ months later is where labs and results are reviewed and the plan is adjusted. Packaging both for ${pkgPrice} means the second visit is already in place, and portal messaging covers questions in between.`,
     },
     {
       question: "Do prices differ depending on where in Utah someone lives?",

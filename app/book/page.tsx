@@ -37,9 +37,9 @@ export default function BookPage() {
       <ScrollAnimator />
 
       {/* Hero */}
-      <section className="bg-forest pt-32 pb-16 md:pt-40 md:pb-20">
+      <section className="surface-dark bg-forest pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="font-heading text-4xl font-semibold text-white sm:text-5xl md:text-6xl">
+          <h1 className="font-heading text-4xl font-semibold text-cream sm:text-5xl md:text-6xl">
             Book a Free 15-Minute Consultation
           </h1>
           {/*
@@ -48,7 +48,7 @@ export default function BookPage() {
             expecting an hour has a bad first experience before paying anything.
             See docs/00-BUSINESS-FACTS.md.
           */}
-          <p className="mt-6 text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-6 text-lg text-cream/90 max-w-2xl mx-auto leading-relaxed">
             A short phone call with Kim Yadon, FNP-C, at no cost and with no obligation.
             Virtual visits throughout Utah.
           </p>
@@ -138,7 +138,7 @@ export default function BookPage() {
               <Link
                 key={offering.slug}
                 href={`/book/${offering.slug}`}
-                className="rounded-full border border-forest/25 bg-white px-5 py-2.5 text-sm font-medium text-forest transition-colors hover:bg-forest hover:text-white"
+                className="rounded-full border border-forest/25 bg-white px-5 py-2.5 text-sm font-medium text-forest transition-colors hover:bg-forest hover:text-cream"
               >
                 {offering.label}
               </Link>

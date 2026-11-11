@@ -1,6 +1,6 @@
 import { Quote } from "lucide-react";
 
-const CARD_BGS = ["bg-white", "bg-mint", "bg-mint", "bg-mint"] as const;
+const CARD_BGS = ["bg-white", "bg-mint"] as const;
 
 interface TestimonialCardProps {
   quote: string;
@@ -40,7 +40,7 @@ export default function TestimonialCard({
           </div>
           <div>
             <p className="font-medium text-ink text-sm">{name}</p>
-            <p className="text-xs text-ink">{context}</p>
+            {context && <p className="text-sm text-ink">{context}</p>}
           </div>
         </footer>
       </blockquote>

@@ -10,7 +10,8 @@
 
 const HEALTHIE_PROVIDER_ID = "4099018";
 const NPI = "1316718968";
-const BRAND_COLOR = "4A9625";
+/** Healthie embed accent. Forest, to match the 2026-11 palette (was the retired #4A9625). */
+const BRAND_COLOR = "2D5A3D";
 
 /** "$300" — every price on the site is rendered through this. */
 export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
@@ -61,29 +62,37 @@ export const OFFERINGS = {
       "Book a free 15-minute phone call with Kim Yadon, FNP-C. Virtual hormone care across Utah. A lab order can be provided at no charge; lab fees are separate.",
   },
   newPatient: {
-    // Not yet created in Healthie — ask Kim for the id. See OPEN-QUESTIONS.
-    id: null as string | null,
+    // Healthie offering supplied by Kim 2026-11-11 so the package can be booked directly.
+    id: "271095" as string | null,
     slug: "new-patient-package",
     label: "New Patient Package",
     price: 300 as number | null,
-    /** Length of the initial visit inside the package. */
+    /** Length of each of the package's two visits. */
     durationMinutes: 60 as number | null,
+    /**
+     * When the package's second visit happens. Kim, 2026-11-11: "Lab order to
+     * be completed in 2 ½ months. 1 hour visit to review labs and care plan in
+     * 2 ½ months and refill of prescriptions." Was "about 12 weeks" (2026-11-05).
+     */
+    secondVisitAfter: "about 2½ months",
     includes: [
-      "An initial virtual visit of about 60 minutes: your history, symptoms, goals, and a personalized care plan",
-      "A follow-up virtual visit about 12 weeks later: a review of your response and your labs, and any adjustments to the plan",
-      "Messaging between visits through the secure patient portal, at no extra charge",
+      "A lab order, so testing is done before the first visit",
+      "An initial virtual visit of about 60 minutes to review your labs and agree on a treatment plan together",
+      "A second virtual visit of about 60 minutes, about 2½ months later, to review repeat labs and the plan, with prescription refills if a prescription is part of it",
+      "Messaging between visits through the secure Healthie patient portal, at no extra charge",
     ],
     blurb:
-      "Your first two visits for one price: a 60-minute initial visit and a follow-up about 12 weeks later, with portal messaging in between.",
+      "Your lab order and two 60-minute visits for one price: labs reviewed and a plan agreed, then a second visit about 2½ months later, with portal messaging in between.",
     metaDescription:
-      "The New Patient Package with Kim Yadon, FNP-C: a 60-minute initial visit and a 12-week follow-up for $300, by virtual visit for women across Utah.",
+      "The New Patient Package with Kim Yadon, FNP-C: a lab order and two 60-minute virtual visits about 2½ months apart, for $300, for women across Utah.",
   },
   followUp: {
     id: "258962" as string | null,
     slug: "follow-up",
     label: "Follow-Up Visit",
-    price: 100 as number | null,
-    // Kim: follow-ups are "shorter". No figure given, so none is published.
+    // Kim, 2026-11-11: "Costs of visits are $150 per visit." Was $100 (2026-11-05).
+    price: 150 as number | null,
+    // Kim (2026-11-05): ongoing follow-ups are "shorter". No figure given, so none is published.
     durationMinutes: null as number | null,
     includes: [
       "Review of your lab results together, not sent without explanation",
@@ -91,9 +100,9 @@ export const OFFERINGS = {
       "Typically every 3 months, or sooner if something needs attention",
     ],
     blurb:
-      "Ongoing visits once care has started. Follow-ups are shorter than the first visit and priced to make staying on track easy.",
+      "Ongoing visits once care has started, typically every 3 months. Booking about two weeks before a refill is due leaves time to review labs first.",
     metaDescription:
-      "Follow-up visits with Kim Yadon, FNP-C are $100, typically every 3 months, to review labs and adjust your plan. Virtual visits for women across Utah.",
+      "Follow-up visits with Kim Yadon, FNP-C are $150, typically every 3 months, to review labs and adjust your plan. Virtual visits for women across Utah.",
   },
 };
 
@@ -213,7 +222,7 @@ export const SITE = {
     hormoneTraining: [
       { provider: "WorldLink Medical", title: "Optimal Medicine Training: Building the BHRT Foundation", date: "May 2026", completed: true },
       { provider: "WorldLink Medical", title: "Optimal Medicine Training: Navigate Hormone Complexities", date: "October 2026", completed: true },
-      { provider: "WorldLink Medical", title: "Optimal Medicine Training: Resolve Chronic Disease", date: "November 2026", completed: false },
+      { provider: "WorldLink Medical", title: "Optimal Medicine Training: Resolve Chronic Disease", date: "November 2026", completed: true },
       { provider: "Rachel Rubin, MD", title: "Hormone Therapy Summer Series", date: "September 2026", completed: true },
       { provider: "American Association of Nurse Practitioners", title: "Hormones for Vasomotor Symptoms of Menopause: A Primer for the Primary Care Providers", date: "October 2025", completed: true },
       { provider: "The Elite Nurse Practitioner", title: "Beyond Medication: Hashimoto's Through the Lens of Functional Medicine", date: "October 2025", completed: true },
@@ -315,7 +324,13 @@ export const SITE = {
      *
      * The CITY is publishable and useful; the street address is not.
      */
-    city: "South Jordan",
+    /** Kim, 2026-11-11: "Based out of Lehi, Utah." Was South Jordan. */
+    city: "Lehi",
+    /**
+     * Kim's Google Business Profile, for "Read reviews on Google". Not in the
+     * repo yet — set it from the GBP "Share" button. While null, no link renders.
+     */
+    googleBusinessProfileUrl: null as string | null,
     state: "Utah",
     areaServed: "Utah",
     serviceAreaLine: "Serving patients in Utah",
@@ -346,12 +361,13 @@ export const SITE = {
      * for weeks. Saying it plainly is better than silence — someone who needs
      * insurance finds out now rather than after a consultation.
      */
-    insurance: "Cash pay only — insurance is not accepted.",
+    insurance: "Cash pay only, insurance not accepted.",
   },
 
   /**
-   * Counties where Kim concentrates, in priority order. South Jordan is the
-   * proximity anchor for Google Business Profile ranking.
+   * Counties where Kim concentrates, in priority order. Lehi (Utah County,
+   * on the Salt Lake County line) is the proximity anchor for Google Business
+   * Profile ranking since 2026-11-11.
    */
   focusCounties: ["Salt Lake County", "Utah County"],
 
@@ -389,5 +405,7 @@ export const SITE = {
     ],
     pharmacy: "any compounding pharmacy you choose",
     followUpCadence: "every 3 months, or sooner if needed",
+    /** Kim, 2026-11-11 — patients book follow-ups this far ahead of a refill. */
+    refillLeadTime: "about two weeks before a medication refill is needed",
   },
 } as const;

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { OFFERINGS } from "@/lib/site";
+import CtaLink from "@/components/ui/CtaLink";
+import { CTA_LABELS } from "@/lib/constants";
 
 /**
  * Branded 404.
@@ -77,11 +77,7 @@ export default function NotFound() {
         </div>
 
         <div className="mt-10">
-          <Link href="/book" className="inline-block">
-            <Button className="rounded-full bg-forest px-8 py-3 text-base font-medium text-white shadow-md transition-colors hover:bg-forest">
-              Book a Free {OFFERINGS.freeConsult.durationMinutes}-Minute Call
-            </Button>
-          </Link>
+          <CtaLink href="/book">{CTA_LABELS.primary}</CtaLink>
         </div>
 
         <p className="mt-8">

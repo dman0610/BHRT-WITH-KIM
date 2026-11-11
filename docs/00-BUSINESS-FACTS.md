@@ -2,8 +2,8 @@
 
 **This file is the single source of truth for every fact published about this business.**
 
-Last verified: 2026-11-05 · Owner: Dallin
-Source of record: Kim Yadon's emails (2026-08-06 → 2026-08-15), Dallin's confirmations, and the NPPES registry
+Last verified: 2026-11-11 · Owner: Dallin
+Source of record: Kim Yadon's emails (2026-08-06 → 2026-11-11, including her brand documents of 2026-11-11), Dallin's confirmations, and the NPPES registry
 
 ---
 
@@ -83,7 +83,7 @@ Kim has not taken, so the site must never say "WorldLink certified".
 |---|---|---|
 | May 2026 | WorldLink Medical | Optimal Medicine Training: Building the BHRT Foundation |
 | October 2026 | WorldLink Medical | Optimal Medicine Training: Navigate Hormone Complexities |
-| November 2026 | WorldLink Medical | Optimal Medicine Training: Resolve Chronic Disease — **completes the weekend of 2026-11-07; set `completed: true` in `lib/site.ts` then** |
+| November 2026 | WorldLink Medical | Optimal Medicine Training: Resolve Chronic Disease — completed; published since 2026-11-11 |
 | September 2026 | Rachel Rubin, MD | Hormone Therapy Summer Series |
 | October 2025 | American Association of Nurse Practitioners | Hormones for Vasomotor Symptoms of Menopause: A Primer for the Primary Care Providers |
 | October 2025 | The Elite Nurse Practitioner | Beyond Medication: Hashimoto's Through the Lens of Functional Medicine |
@@ -130,7 +130,7 @@ NAP (Name, Address, Phone) must match the Google Business Profile **character fo
 | Phone | `(801) 573-0606` | Verified — `SITE.contact.phone` in [lib/site.ts](../lib/site.ts) |
 | Public email | `bhrtwithkim@gmail.com` | Verified 2026-08-07 — business inbox, **receiving only**. See below. |
 | Street address | — | **Not for publication.** See below. |
-| City | **South Jordan** | Verified 2026-08-07 — **GBP proximity anchor only, not for publication as an address** |
+| City | **Lehi** | Kim, 2026-11-11: "Based out of Lehi, Utah." Was South Jordan. **GBP proximity anchor; city only, never a street address** |
 | State | Utah | Verified |
 | Service area line | `Serving patients in Utah` | Verified — `SITE.contact.serviceAreaLine` |
 | Business hours | **Monday–Friday, 9am–5pm** | Verified 2026-08-12 — **reachability, not appointment slots.** See below |
@@ -146,7 +146,7 @@ Licensed and serving **all of Utah**. Concentration, in order of priority:
 2. **Utah County**
 3. Rest of Utah (virtual, no proximity advantage)
 
-South Jordan is the GBP proximity anchor. Naming the city in page copy ("based in South Jordan, serving all of Utah") is fine and useful; publishing the street address is not.
+**Lehi is the GBP proximity anchor since 2026-11-11** (was South Jordan). Lehi sits in Utah County on the Salt Lake County line. Naming the city in page copy ("based in Lehi, serving all of Utah") is fine and useful; publishing the street address is not. The site moved first; Kim updates the GBP address herself (Google may re-verify; reviews stay), and the NPPES practice location (still Riverton) should follow.
 
 ### Address policy — revised 2026-08-16
 
@@ -196,15 +196,15 @@ Tracked in [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md).
 
 ## Booking
 
-Platform: **Healthie**. Provider/dietitian ID: **`4099018`**. Brand color param: **`4A9625`**.
+Platform: **Healthie**. Provider/dietitian ID: **`4099018`**. Brand color param: **`2D5A3D`** (forest, since the 2026-11-11 palette; was `4A9625`).
 
 ### Offerings — restructured by Kim 2026-11-05
 
 | Offering | Healthie id | Price | Status |
 |---|---|---|---|
 | Free Phone Consultation | `258963` | free | ✅ live — still the front door (Dallin, 2026-11-05) |
-| **New Patient Package** | **none yet** | **$300** | ⚠️ needs a Healthie offering; until then its page routes booking through the free call |
-| Follow-Up Visit | `258962` | **$100** | ✅ — **Kim must set the Healthie price to $100** |
+| **New Patient Package** | **`271095`** | **$300** | ✅ supplied by Kim 2026-11-11 — `/book/new-patient-package` now embeds it, so the package books directly |
+| Follow-Up Visit | `258962` | **$150** | ✅ Kim, 2026-11-11: "Costs of visits are $150 per visit." Was $100 (2026-11-05) — **Kim must set the Healthie price to $150** |
 | ~~Initial consultation~~ | `258961` | ~~$200~~ | retired 2026-11-05 — URL 308s to `/book/new-patient-package` |
 | ~~Comprehensive package~~ | `258966` | ~~$950~~ | retired 2026-11-05 — URL 308s to `/book/new-patient-package` |
 
@@ -266,8 +266,10 @@ offer a starter package that covers your first two visits for one clear price."*
 | Step | What | Price |
 |---|---|---|
 | 1 | Free phone consultation, about 15 minutes; a lab order can be provided at no charge | free |
-| 2 | **New Patient Package**: initial virtual visit (~60 min: history, symptoms, goals, personalized care plan) + follow-up virtual visit ~12 weeks later (response, labs, adjustments) + messaging through the secure patient portal between visits | **$300** |
-| 3 | Ongoing follow-up visits — "shorter and priced to make staying on track easy" | **$100** each |
+| 2 | **New Patient Package** (Kim, 2026-11-11): a lab order; a ~60-min virtual visit to review labs and agree a treatment plan through shared decision-making; a second ~60-min visit **about 2½ months later** to review repeat labs and the plan, with prescription refills; messaging through the Healthie patient portal between visits | **$300** |
+| 3 | Ongoing follow-up visits — typically every 3 months, or sooner if needed; booked about two weeks before a refill is due | **$150** each |
+
+The second package visit was "~12 weeks" until 2026-11-11. `npm run verify` ("Package timing") now fails on any "12 weeks" in page text.
 
 **Retired 2026-11-05, every trace removed:** the $200 single visit, the $950
 Comprehensive Package (5 visits + 4 coaching sessions), and the $75 coaching
@@ -361,7 +363,8 @@ From `/about`. These are the "what actually happens" specifics that AI systems q
 | Question | Answer |
 |---|---|
 | **Free phone consultation length** | **About 15 minutes** |
-| **Initial visit length** (first visit of the New Patient Package) | **About 60 minutes** |
+| **Initial visit length** (first visit of the New Patient Package) | **About 60 minutes**; the package's second visit, about 2½ months later, is also about 60 minutes |
+| **When to book a follow-up** | About two weeks before a medication refill is needed, with labs done first when ordered (Kim, 2026-11-11) |
 | **How does lab work happen?** | Through **LabCorp**. The patient receives an email, schedules an appointment with LabCorp, and goes to a LabCorp Patient Service Center for the draw. |
 | **What do labs cost?** | **Typically $100 to $150**, depending on the lab and tests (Kim, 2026-11-05). Billed by the lab, not by the practice. |
 | **How are prescriptions filled?** | At **any compounding pharmacy the patient chooses.** |
@@ -383,6 +386,50 @@ From `/about`. These are the "what actually happens" specifics that AI systems q
 - Never imply Kim performs the blood draw; LabCorp does.
 - State lab costs only as Kim's range — "typically $100 to $150, depending on the lab and the tests ordered" — read from `COSTS` in `lib/site.ts`. Never a single figure, never a different range.
 - "Every 3 months, or sooner if needed" — keep the second clause; dropping it overstates rigidity.
+
+---
+
+## Kim's brand documents — 2026-11-11
+
+Kim sent two documents: *Business Mission, Vision, Core Values & Brand Promise*
+and *Philosophy of Care, Target Audience & Competitive Advantage*. Their text
+lives in `PRACTICE` in [lib/constants.ts](../lib/constants.ts), close to
+verbatim (mechanical edits only: "rather than" → "instead of", "genuinely"
+dropped). Rendered on `/about` (mission, vision, philosophy, values, who Kim
+works with) and `/services` (what care includes, what is different, what Kim
+asks of patients).
+
+New facts they establish, now publishable:
+
+- **Who Kim works with:** perimenopause; menopause and postmenopause; **PMOS
+  (formerly PCOS)**; other hormonal concerns. The PCOS → PMOS rename was
+  published in The Lancet in May 2026; the site cites Stony Brook Medicine.
+- **Metabolic health is a central focus**, including insulin resistance (cited
+  to NIDDK). **CGMs and GLP-1 medications may be used when clinically
+  appropriate.** This does not contradict the weight page: that page says
+  *hormone therapy* is not a weight-loss treatment, and it isn't. Kim's own
+  framing is kept: "not simply to help women lose weight, reverse aging…".
+- **Pay for services, no membership or program fees.**
+- **Patient partnership:** home blood pressure and waist/neck measurements;
+  follow-ups booked about two weeks before a refill; portal messaging.
+- Health coaching and mindset support are "available" — **no price is
+  published** (the $75 add-on was retired 2026-11-05).
+
+Kim's doc also says the package "includes a lab order". The Healthie free-call
+offering is still named "Free phone consultation with lab order", so the site
+keeps saying the lab order costs nothing extra without tying it to either step.
+Confirm with Kim (OPEN-QUESTIONS).
+
+---
+
+## Google reviews — added to the homepage 2026-11-11
+
+Six of Kim's 5-star Google reviews are quoted on `/` (`GOOGLE_REVIEWS` in
+lib/constants.ts). First name and last initial only; only complete sentences
+from the visible text; Christina O.'s left out (her symptoms plus an implied
+result). **Before this ships, Kim must confirm none were left in exchange for
+a free session** — several date from the period when she offered that. Never
+marked up as Review/AggregateRating schema.
 
 ---
 

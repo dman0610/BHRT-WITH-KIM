@@ -77,12 +77,12 @@ export default function QuizPage() {
       <ScrollAnimator />
 
       {/* Hero Banner */}
-      <section className="bg-forest pt-32 pb-12 md:pt-40 md:pb-16">
+      <section className="surface-dark bg-forest pt-32 pb-12 md:pt-40 md:pb-16">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="font-heading text-4xl font-semibold text-white sm:text-5xl md:text-6xl">
+          <h1 className="font-heading text-4xl font-semibold text-cream sm:text-5xl md:text-6xl">
             Free Hormone Symptom Assessment
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-white/85">
+          <p className="mt-6 text-lg leading-relaxed text-cream/90">
             A short, free assessment covering the symptoms women most often
             report during perimenopause — sleep, energy, mood, and physical
             changes. It takes about two minutes, results appear immediately, and

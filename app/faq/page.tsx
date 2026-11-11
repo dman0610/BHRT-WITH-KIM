@@ -4,8 +4,9 @@ import { FAQ_CATEGORIES, FAQ_ITEMS } from "@/lib/faq";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import JsonLd from "@/components/seo/JsonLd";
 import ScrollAnimator from "@/components/layout/ScrollAnimator";
-import { Button } from "@/components/ui/button";
 import { OFFERINGS } from "@/lib/site";
+import CtaLink from "@/components/ui/CtaLink";
+import { CTA_LABELS } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "BHRT Questions Answered",
@@ -26,12 +27,12 @@ export default function FaqPage() {
 
       <ScrollAnimator />
 
-      <section className="bg-forest pt-32 pb-16 md:pt-40 md:pb-20">
+      <section className="surface-dark bg-forest pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="font-heading text-4xl font-semibold text-white sm:text-5xl">
+          <h1 className="font-heading text-4xl font-semibold text-cream sm:text-5xl">
             Questions About BHRT
           </h1>
-          <p className="mt-6 text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-6 text-lg text-cream/90 max-w-2xl mx-auto leading-relaxed">
             What bioidentical hormone therapy is, what it costs, and how care
             works when visits are virtual.
           </p>
@@ -103,11 +104,7 @@ export default function FaqPage() {
             The free {OFFERINGS.freeConsult.durationMinutes}-minute call exists
             for exactly this. No cost, no obligation.
           </p>
-          <Link href="/book" className="inline-block mt-6">
-            <Button className="bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
-              Book a Free Consultation
-            </Button>
-          </Link>
+          <CtaLink href="/book" className="mt-6">{CTA_LABELS.primary}</CtaLink>
         </div>
       </section>
     </>

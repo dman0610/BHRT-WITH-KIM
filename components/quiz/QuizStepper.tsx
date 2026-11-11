@@ -11,11 +11,14 @@ import {
   getSymptomCallouts,
   SEVERITY_MESSAGES,
   QUIZ_DISCLAIMER,
+  CTA_LABELS,
 } from "@/lib/constants";
 import Icon from "@/components/ui/Icon";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import EmailCaptureStep from "@/components/quiz/EmailCaptureStep";
+import CtaLink from "@/components/ui/CtaLink";
+import { ctaStyles } from "@/components/ui/cta";
 
 const STEP_BGS = ["bg-mint", "bg-mint", "bg-mint", "bg-mint", "bg-mint", "bg-mint", "bg-mint"];
 
@@ -107,7 +110,7 @@ export default function QuizStepper() {
         </p>
         <Button
           onClick={() => setStarted(true)}
-          className="mt-8 bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md"
+          className={`mt-8 ${ctaStyles.solid}`}
         >
           Start the Quiz
         </Button>
@@ -232,11 +235,7 @@ export default function QuizStepper() {
           <p className="text-ink text-sm leading-relaxed max-w-md mx-auto italic">
             {msg.cta}
           </p>
-          <Link href="/book">
-            <Button className="bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
-              Book a Free Consultation
-            </Button>
-          </Link>
+          <CtaLink href="/book">{CTA_LABELS.primary}</CtaLink>
           <div>
             <button
               onClick={restart}
@@ -323,7 +322,7 @@ export default function QuizStepper() {
         <Button
           onClick={goNext}
           disabled={!canProceed}
-          className="bg-forest text-white rounded-full px-6 hover:bg-forest transition-colors disabled:opacity-40"
+          className={ctaStyles.solid}
         >
           {step === totalSteps - 1 ? "See Results" : "Next"}
           {step < totalSteps - 1 && <ArrowRight className="size-4 ml-1" />}

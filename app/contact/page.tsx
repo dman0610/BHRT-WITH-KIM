@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "@/components/sections/ContactForm";
-import { Button } from "@/components/ui/button";
 import { SITE } from "@/lib/site";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import ScrollAnimator from "@/components/layout/ScrollAnimator";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, typedPageSchema } from "@/lib/schema";
+import CtaLink from "@/components/ui/CtaLink";
+import { CTA_LABELS } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Contact & Book a Virtual Visit",
@@ -33,12 +34,12 @@ export default function ContactPage() {
       <ScrollAnimator />
 
       {/* Hero Banner */}
-      <section className="bg-forest pt-32 pb-20 md:pt-40 md:pb-28">
+      <section className="surface-dark bg-forest pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="font-heading text-4xl font-semibold text-white sm:text-5xl md:text-6xl">
+          <h1 className="font-heading text-4xl font-semibold text-cream sm:text-5xl md:text-6xl">
             Let&apos;s Start the Conversation
           </h1>
-          <p className="mt-6 text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-6 text-lg text-cream/90 max-w-2xl mx-auto leading-relaxed">
             Whether you have questions, want to learn more, or are ready to book a
             consultation — I&apos;d love to hear from you.
           </p>
@@ -137,12 +138,7 @@ export default function ContactPage() {
                     together
                   </li>
                 </ul>
-                <Link
-                  href="/book"
-                  className="mt-5 inline-block rounded-full bg-forest px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-forest"
-                >
-                  Book a Free Consultation
-                </Link>
+                <CtaLink href="/book" className="mt-5">{CTA_LABELS.primary}</CtaLink>
               </div>
             </div>
           </div>
@@ -165,11 +161,7 @@ export default function ContactPage() {
               Start with a free phone consultation — no cost, and a chance to
               ask questions before deciding on anything.
             </p>
-            <Link href="/book" className="inline-block mt-8">
-              <Button className="bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
-                Book a Free Consultation
-              </Button>
-            </Link>
+            <CtaLink href="/book" className="mt-8">{CTA_LABELS.primary}</CtaLink>
             <p className="mt-6 text-sm text-ink">
               Already know what you need?{" "}
               <Link

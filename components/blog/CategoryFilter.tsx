@@ -18,9 +18,9 @@ export default function CategoryFilter({ active, onChange }: CategoryFilterProps
           role="tab"
           aria-selected={active === cat}
           onClick={() => onChange(cat)}
-          className={`px-5 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${
+          className={`min-h-12 px-5 py-2 rounded-full text-sm font-semibold border transition-all duration-200 ${
             active === cat
-              ? "bg-forest text-white border-forest"
+              ? "bg-forest text-cream border-forest"
               : "bg-white text-ink border-cream hover:border-forest/30"
           }`}
         >

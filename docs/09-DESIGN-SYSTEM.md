@@ -1,6 +1,6 @@
 # 09 — Design System
 
-Last updated: 2026-08-10 · Owner: Dallin
+Last updated: 2026-11-11 · Owner: Dallin
 
 Documents what exists in [app/globals.css](../app/globals.css), plus the conversion patterns this project adds. **Tailwind CSS v4 with CSS-first config — there is no `tailwind.config.js`.** All tokens live in the `@theme inline` block.
 
@@ -8,22 +8,52 @@ Documents what exists in [app/globals.css](../app/globals.css), plus the convers
 
 ## Palette
 
-| Token | Hex | Role |
-|---|---|---|
-| `forest` | `#2D5A3D` | Primary. Hero bands, CTA sections, headers |
-| `moss` | `#4A7C59` | Buttons, interactive |
-| `sage` | `#7A9E7E` | Focus rings, accents |
-| `mist` | `#E8EDE9` | Muted surfaces |
-| `stone` | `#F5F2ED` | Page background |
-| `bark` | `#3B3228` | Headings, primary text |
-| `clay` | `#8B7D6B` | Body text — **see accessibility issue below** |
-| `lavender` | `#E6DFF1` | Accent surfaces |
-| `peach` | `#FADADD` | Accent surfaces |
-| `bloom` | `#D4A0A0` | Accent |
-| `sunlight` | `#E8C547` | Warning, highlight |
-| `error` | `#C45B5B` | Errors |
+**Unified 2026-11-11** to seven tokens with one job each. The eleven-colour
+palette below this section's history had two greens both used for buttons and
+nothing that consistently meant "click here".
 
-The palette is genuinely good — warm, botanical, calm, and appropriate for the audience. It reads as a wellness practice without tipping into clinical or crunchy. Keep it.
+| Token | Hex | Job |
+|---|---|---|
+| `cream` | `#F5F2ED` | Main background (~60% of the page) |
+| `mint` | `#E8EDE9` | Alternate section background. Sections alternate cream and mint only |
+| `forest` | `#2D5A3D` | Structure: headings, accents, bands, outlines, focus ring |
+| `forest-deep` | `#1E3A29` | Footer |
+| `ink` | `#3B3228` | Body text |
+| `gold` | `#E3B341` (hover `#D4A22F`) | **Primary booking buttons only.** Verify fails on gold anywhere else |
+| `on-gold` | `#1F3D2A` | Text on gold |
+
+Status colours stay separate: `error` `#A63D3D`, and `success-on-dark` /
+`error-on-dark` for the footer form. White is the card surface.
+
+**Retired:** `moss`, `sage`, `stone`→cream, `mist`→mint, `bark`→ink,
+`clay`, `clay-text`→ink, `lavender`, `peach`, `bloom`, `sunlight`→gold.
+Verify fails if any comes back as a class.
+
+**Measured** (verify re-checks every pair): ink on cream 11.24, on mint 10.59,
+on white 12.55 · forest on cream 7.12, on mint 6.71 · on-gold on gold 6.13, on
+gold-hover 5.12 · cream on forest 7.12, on forest-deep 11.11 · gold on
+forest-deep 6.38 (footer hover). **Never gold text on forest: 4.09:1.** The gold
+fill is 1.74:1 against cream — allowed, since the label identifies the button
+(WCAG 1.4.11), and why primary buttons carry a thin on-gold border.
+
+### Buttons — `components/ui/cta.ts`, `CtaLink`
+
+| Variant | Use |
+|---|---|
+| `primary` | Gold. Anything that books |
+| `secondary` | Forest outline on light surfaces |
+| `secondaryOnDark` | Cream outline on forest / forest-deep |
+| `solid` | Forest fill: form submits, quiz steps — actions that do not book |
+
+All are `min-h-12` (48px). Focus is one sitewide `:focus-visible` ring:
+forest, 3px, offset 3px; cream inside `.surface-dark`. `CtaLink` replaced the
+`<Link><Button>` nesting, which rendered an `<a>` inside a `<button>`.
+
+**Labels** come from `CTA_LABELS` in lib/constants.ts: "Book your free
+15-minute call" (body), "Book free call" (header, sticky bar), "Book your free
+call" (footer), "Take the symptom quiz" (secondary).
+
+### History — the palette before 2026-11-11
 
 ---
 
@@ -147,7 +177,9 @@ the build check — the table above is the record for those.
 
 **Bug:** `--font-mono` points to `--font-geist-mono`, which no longer exists in this project. Remove or repoint.
 
-**Body text minimum 16px.** Anything smaller is unreadable for this audience on a phone.
+**Body text minimum 18px; labels 14px (2026-11-11).** Enforced by overriding the Tailwind scale in `globals.css` (`text-xs` 14 · `sm` 15 · `base` 18 · `lg` 20 · `xl` 22) and setting `<body>` to `text-base`, so no class can render below the floor. Eyebrows use the `eyebrow` utility: 14px tracked caps, full-strength forest. Display headlines are Cormorant, sentence case, never all caps.
+
+*Before 2026-11-11 the floor was 16px:*
 
 ✅ **Audited 2026-08-11.** The rule was written and then not applied for a full phase. What the audit found and fixed:
 
@@ -221,6 +253,8 @@ The fix is not "make `isHome` work". It is that **any design where contrast depe
 ---
 
 ### Climbing side vines — added 2026-08-11
+
+⚠️ **Rescoped 2026-11-11:** hero only, clipped to the hero section, 60% opacity, `lg` and up. No longer on every page. The history below is kept for the geometry notes.
 
 [components/ui/SideVines.tsx](../components/ui/SideVines.tsx). A vine running the full page height in the gutters either side of the 1280px content column, from a soft fade at the top down to the bottom edge. Desktop only (`xl` and up), decorative, `aria-hidden`, `pointer-events-none`.
 

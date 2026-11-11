@@ -60,23 +60,23 @@ export default function NewsletterForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
-          className="bg-forest-deep border-cream/20 text-cream placeholder:text-cream/60 focus:border-forest/30 rounded-full text-sm"
+          className="h-12 bg-forest-deep border-cream/40 text-cream placeholder:text-cream/75 focus:border-cream rounded-full text-base"
           aria-label="Email for newsletter"
         />
         <Button
           type="submit"
           disabled={status === "loading"}
-          className="bg-forest text-white rounded-full px-4 hover:bg-forest transition-colors shrink-0 text-sm"
+          className="h-12 bg-cream text-forest rounded-full px-5 font-semibold hover:bg-mint transition-colors shrink-0 text-base"
         >
           {status === "loading" ? "..." : "Join"}
         </Button>
       </form>
       {/*
-        All three colours here are measured against `bark`, not against a light
+        All three colours here are measured against `forest-deep`, not against a light
         page — stone/50, sage and error each failed WCAG AA on this background.
         See docs/09-DESIGN-SYSTEM.md.
       */}
-      <p className="mt-2 text-xs text-cream/70" role="status">
+      <p className="mt-2 text-sm text-cream/90" role="status">
         {status === "success" && (
           <span className="text-success-on-dark">Welcome! You&apos;ll hear from us soon.</span>
         )}

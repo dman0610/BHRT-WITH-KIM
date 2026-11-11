@@ -1,6 +1,6 @@
 # Open Questions
 
-Last updated: 2026-11-05 · Owner: Dallin
+Last updated: 2026-11-11 · Owner: Dallin
 
 Every unknown that affects what the site can say. **Nothing here gets guessed** —
 see the never-invent-a-fact rule in [00-BUSINESS-FACTS.md](00-BUSINESS-FACTS.md).
@@ -10,6 +10,25 @@ fact in `00-BUSINESS-FACTS.md` and `lib/site.ts`, then delete it here.
 ---
 
 ## Ask Kim — copy/paste
+
+> **New, 2026-11-11 (the redesign branch is waiting on 1 and 2):**
+> 1. **Reviews on the website.** Six of your Google reviews (Carrie, Cassie,
+>    Katie, Jen, Kris, Rebecca) are quoted on the new homepage, first name and
+>    last initial only. Did any of them get a free session for leaving the
+>    review? Any that did have to come off the site — the FTC bars using a
+>    review that was paid for without saying so.
+> 2. **Google listing link.** Could you send the "Share" link from your Google
+>    Business Profile? The site will link "Read every review on Google" to it.
+> 3. **Lehi.** The website now says you're based in Lehi. When you change the
+>    Google address, Google may ask you to re-verify — that's normal and your
+>    reviews stay. Please also update your NPI record (nppes.cms.hhs.gov), which
+>    still lists Riverton, so all three match.
+> 4. **Healthie:** set the follow-up visit price to $150.
+> 5. **Lab order:** your notes say the New Patient Package includes the lab
+>    order. Do you still give a lab order on the free call too, or only once
+>    someone starts the package?
+
+**Earlier questions:**
 
 > 1. **Your NPI record** (the federal registry at nppes.cms.hhs.gov) lists your
 >    practice location as **Riverton**, with a South Jordan mailing address. It
@@ -26,11 +45,8 @@ fact in `00-BUSINESS-FACTS.md` and `lib/site.ts`, then delete it here.
 >    after their visit, with nothing attached. *(Raised 2026-09-22.)*
 > *(Healthie "How did you hear about Kim?" — ✅ done 2026-09-22.)*
 
-> 4. **Healthie, for the new pricing:** could you create a "New Patient Package"
->    offering at $300 and send me its offering ID, change the follow-up visit to
->    $100, and retire the old $200 initial consultation and $950 package?
->    Until the new offering exists, the website sends package bookings through
->    the free call.
+> 4. ~~Healthie New Patient Package offering~~ ✅ `271095`, 2026-11-11. Still
+>    retire the old $200 initial consultation and $950 package in Healthie.
 > 5. **Your private discount codes** — Welcome50 (50% off initial consult) and
 >    ComprehensivePackage500 ($500 off) refer to offerings that no longer exist.
 >    Retire them, or replace them?

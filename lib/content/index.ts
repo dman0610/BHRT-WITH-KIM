@@ -55,20 +55,19 @@ export const GUIDE_PAGES: ContentPage[] = [
 /**
  * Service-area pages, served by /service-areas/[city].
  *
- * Ordered by map-pack realism, which is also the order they were built:
- * South Jordan (the anchor) first, then the rest of Salt Lake County, then the
- * Utah County anchor.
+ * Ordered by map-pack realism: Lehi (the anchor since 2026-11-11, when the
+ * practice's base moved there from South Jordan) first, then Salt Lake County.
  *
  * Do NOT add a city by copying one of these and swapping the name. Each page
  * answers a question the others don't — that is the only thing separating a
  * service-area page from a doorway page. The bar is in docs/02-KEYWORD-MAP.md.
  */
 export const SERVICE_AREA_PAGES: GeoPage[] = [
+  lehi,
   southJordan,
   saltLakeCity,
   draper,
   sandy,
-  lehi,
 ];
 
 /** Everything, for the sitemap. */

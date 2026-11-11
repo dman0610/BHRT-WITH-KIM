@@ -5,7 +5,7 @@ import Footer from "@/components/layout/Footer";
 import PromoBanner from "@/components/layout/PromoBanner";
 import JsonLd from "@/components/seo/JsonLd";
 import Analytics from "@/components/analytics/Analytics";
-import SideVines from "@/components/ui/SideVines";
+import StickyCta from "@/components/layout/StickyCta";
 import { isPromoActive } from "@/lib/promo";
 import { SITE } from "@/lib/site";
 import { medicalBusinessSchema, personSchema, webSiteSchema } from "@/lib/schema";
@@ -44,6 +44,12 @@ const HOME_DESCRIPTION =
  */
 export const viewport: Viewport = {
   themeColor: "#2D5A3D", // forest
+  /*
+    Lets env(safe-area-inset-*) report real values, so the sticky mobile
+    booking bar clears the iPhone home indicator. The side insets are padded
+    on <body> in globals.css, so nothing slides under a notch in landscape.
+  */
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -95,14 +101,7 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${sourceSans.variable} h-full antialiased`}
     >
-      {/*
-        `relative` exists so SideVines' `absolute inset-0` resolves to the full
-        document height rather than the viewport — the vine has to climb the
-        whole page, not just the first screen.
-      */}
       <body className="relative min-h-full flex flex-col">
-        {/* Decorative, desktop-only, pointer-events-none. See SideVines.tsx. */}
-        <SideVines />
 
         {/*
           Entity graph, sitewide. These three link by @id so search engines and
@@ -116,6 +115,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <StickyCta />
         <PromoBanner active={isPromoActive()} />
         <Analytics />
       </body>

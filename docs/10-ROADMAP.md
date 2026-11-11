@@ -1,6 +1,6 @@
 # 10 — Roadmap
 
-Last updated: 2026-11-05 · Owner: Dallin
+Last updated: 2026-11-11 · Owner: Dallin
 
 **Where things stand and what comes next.** Keep this short. The full phase
 history of the August build (Phases 0–13, every decision and measurement) is in
@@ -86,6 +86,17 @@ thousands of programmatic pages; the 19-page indexing plateau started 2026-08-17
 the day *before* it, so it is not the cause.
 
 ---
+
+## Built 2026-11-11 — on branch `redesign-conversion-pass`, NOT deployed
+
+Waiting on Dallin's review on localhost, and on Kim confirming no quoted Google
+review was incentivized (OPEN-QUESTIONS). Before merging: `npm run build && npm run verify`.
+
+- **Homepage rebuilt for conversion.** Hook first: at 375×812 the headline, subhead and gold booking button sit above the fold (button bottom 508px, was ~1,770px). Order: hero → trust strip → symptoms → how it works → Meet Kim → approach → Google reviews → FAQ accordion (+ FAQPage schema) → final CTA
+- **Seven-token palette, 18px body text, one CTA vocabulary** sitewide ([09-DESIGN-SYSTEM.md](09-DESIGN-SYSTEM.md)). Gold means "book"; verify enforces it
+- **Nav:** About · Services & Pricing · Learn ▾ · Quiz · Contact · Book free call; compact gold button beside the menu on phones; mobile sticky booking bar
+- **Kim's 2026-11-11 emails:** follow-ups $150; package = lab order + two 60-min visits ~2½ months apart; package books directly (Healthie `271095`); based in Lehi (Lehi and South Jordan city pages swapped roles); her mission, values, philosophy, PMOS/metabolic scope and patient partnership on `/about` and `/services`; new headshot in the hero; her logo as the share image; WorldLink Part III marked complete
+- **verify** 25 → 27 sections: "Calls to action" (no retired labels; gold only on booking links) and "Package timing"; colour and vine checks rewritten for the new system
 
 ## Shipped 2026-11-05
 

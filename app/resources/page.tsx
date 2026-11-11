@@ -45,12 +45,12 @@ export default function ResourcesPage() {
       />
 
       {/* Hero Banner */}
-      <section className="bg-forest pt-32 pb-20 md:pt-40 md:pb-28">
+      <section className="surface-dark bg-forest pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="font-heading text-4xl font-semibold text-white sm:text-5xl md:text-6xl">
+          <h1 className="font-heading text-4xl font-semibold text-cream sm:text-5xl md:text-6xl">
             Hormone Health Resources
           </h1>
-          <p className="mt-6 text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-6 text-lg text-cream/90 max-w-2xl mx-auto leading-relaxed">
             Articles on hormone health, nutrition, sleep, and perimenopause —
             written in plain language, with sources cited.
           </p>

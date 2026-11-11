@@ -88,7 +88,7 @@ export default function PromoBanner({ active }: { active: boolean }) {
     <div
       role="region"
       aria-label="Current promotion"
-      className="fixed bottom-0 left-0 right-0 z-[60] bg-forest text-white shadow-[0_-2px_12px_rgba(0,0,0,0.15)]"
+      className="fixed bottom-0 left-0 right-0 z-[60] bg-forest text-cream shadow-[0_-2px_12px_rgba(0,0,0,0.15)]"
     >
       <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pr-8 text-center sm:pr-10">
@@ -97,7 +97,7 @@ export default function PromoBanner({ active }: { active: boolean }) {
             <button
               type="button"
               onClick={copy}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 font-semibold tracking-wide transition-colors hover:bg-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 font-semibold tracking-wide transition-colors hover:bg-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-cream/70"
               aria-label={`Copy promo code ${PROMO.code}`}
             >
               {PROMO.code}
@@ -112,13 +112,13 @@ export default function PromoBanner({ active }: { active: boolean }) {
             </span>
           </p>
 
-          <p className="text-xs text-white/75 sm:text-sm">
+          <p className="text-xs text-cream/90 sm:text-sm">
             Through {promoEndsLabel()}
           </p>
 
           <Link
             href="/services"
-            className="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-forest transition-colors hover:bg-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+            className="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-forest transition-colors hover:bg-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-cream/70"
           >
             View packages
           </Link>
@@ -129,7 +129,7 @@ export default function PromoBanner({ active }: { active: boolean }) {
         type="button"
         onClick={dismissPromo}
         aria-label="Dismiss promotion"
-        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-2 text-white/70 transition-colors hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-2 text-cream/90 transition-colors hover:bg-white/10 hover:text-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-cream/70"
       >
         <X className="size-5" aria-hidden="true" />
       </button>

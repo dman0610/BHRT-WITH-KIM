@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { UNFEATURED_TESTIMONIALS } from "@/lib/constants";
+import { TESTIMONIALS } from "@/lib/constants";
 import TestimonialCard from "@/components/sections/TestimonialCard";
 import CTASection from "@/components/sections/CTASection";
 import ScrollAnimator from "@/components/layout/ScrollAnimator";
@@ -31,12 +31,12 @@ export default function TestimonialsPage() {
       <ScrollAnimator />
 
       {/* Hero Banner */}
-      <section className="bg-forest pt-32 pb-20 md:pt-40 md:pb-28">
+      <section className="surface-dark bg-forest pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="font-heading text-4xl font-semibold text-white sm:text-5xl md:text-6xl">
+          <h1 className="font-heading text-4xl font-semibold text-cream sm:text-5xl md:text-6xl">
             Women Who Found Their Way Back
           </h1>
-          <p className="mt-6 text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-6 text-lg text-cream/90 max-w-2xl mx-auto leading-relaxed">
             Every woman&apos;s journey is unique — but the feeling of coming back
             to yourself is something they all share.
           </p>
@@ -48,7 +48,7 @@ export default function TestimonialsPage() {
         <FernCurl className="absolute top-12 left-4 w-20 h-20 text-forest opacity-[0.06] hidden md:block" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {UNFEATURED_TESTIMONIALS.map((testimonial, index) => (
+            {TESTIMONIALS.map((testimonial, index) => (
               <div
                 key={testimonial.id}
                 className={`animate-on-scroll stagger-${(index % 3) + 1}`}

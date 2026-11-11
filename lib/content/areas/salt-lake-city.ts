@@ -3,7 +3,7 @@ import { COSTS, OFFERINGS, usd } from "@/lib/site";
 
 /**
  * Highest search volume of the five, weakest map-pack realism — Salt Lake City
- * sits well away from the South Jordan proximity anchor, so this page competes
+ * sits well away from the Lehi proximity anchor, so this page competes
  * organically or not at all. See docs/02-KEYWORD-MAP.md.
  *
  * Its distinct job: Salt Lake City is the one market in the state with plenty
@@ -62,7 +62,7 @@ export const saltLakeCity: GeoPage = {
     {
       heading: "What does it cost?",
       paragraphs: [
-        `The introductory phone consultation is free and runs about 15 minutes. The ${OFFERINGS.newPatient.label} is ${usd(OFFERINGS.newPatient.price ?? 0)} for the first two visits — a 60-minute initial visit and a 12-week follow-up — and later follow-ups are ${usd(OFFERINGS.followUp.price ?? 0)} each.`,
+        `The introductory phone consultation is free and runs about 15 minutes. The ${OFFERINGS.newPatient.label} is ${usd(OFFERINGS.newPatient.price ?? 0)} for the first two visits — a 60-minute initial visit and a 60-minute follow-up about 2½ months later — and later follow-ups are ${usd(OFFERINGS.followUp.price ?? 0)} each.`,
         `Medications and lab fees are not included in any option. Published pricing is deliberate — cost is the most common question before booking, and quoting it only after a consultation makes comparison harder than it needs to be.`,
       ],
     },

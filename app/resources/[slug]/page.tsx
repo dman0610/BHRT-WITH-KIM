@@ -85,11 +85,11 @@ export default async function ArticlePage({ params }: Props) {
       <ScrollAnimator />
 
       {/* Hero */}
-      <section className="bg-forest pt-32 pb-16 md:pt-40 md:pb-20">
+      <section className="surface-dark bg-forest pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/resources"
-            className="inline-flex items-center gap-2 text-white/75 hover:text-white text-sm transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-cream/90 hover:text-cream text-sm transition-colors mb-8"
           >
             <ArrowLeft className="size-4" />
             Back to Resources
@@ -101,15 +101,15 @@ export default async function ArticlePage({ params }: Props) {
             {article.category}
           </span>
 
-          <h1 className="font-heading text-3xl font-semibold text-white sm:text-4xl md:text-5xl leading-tight">
+          <h1 className="font-heading text-3xl font-semibold text-cream sm:text-4xl md:text-5xl leading-tight">
             {article.title}
           </h1>
 
-          <p className="mt-4 text-lg text-white/75 leading-relaxed">
+          <p className="mt-4 text-lg text-cream/90 leading-relaxed">
             {article.intro}
           </p>
 
-          <div className="mt-6 flex items-center gap-5 text-sm text-white/75">
+          <div className="mt-6 flex items-center gap-5 text-sm text-cream/90">
             <span className="flex items-center gap-1.5">
               <Calendar className="size-4" />
               {formattedDate}

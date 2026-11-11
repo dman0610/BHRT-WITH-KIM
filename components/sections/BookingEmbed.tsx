@@ -1,5 +1,6 @@
-import Link from "next/link";
 import { OFFERINGS, healthieEmbedUrl, type OfferingKey } from "@/lib/site";
+import CtaLink from "@/components/ui/CtaLink";
+import { CTA_LABELS } from "@/lib/constants";
 
 /**
  * Healthie booking embed for a single offering.
@@ -50,12 +51,7 @@ export default function BookingEmbed({
             {OFFERINGS.freeConsult.durationMinutes}-minute phone call, and Kim
             schedules the package with you from there.
           </p>
-          <Link
-            href="/book"
-            className="mt-6 inline-block rounded-full bg-forest px-8 py-3 text-base font-medium text-white shadow-md transition-colors hover:bg-forest"
-          >
-            Book the free call
-          </Link>
+          <CtaLink href="/book" className="mt-6">{CTA_LABELS.primary}</CtaLink>
         </div>
       )}
 

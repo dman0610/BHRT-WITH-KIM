@@ -69,7 +69,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       },
       {
         question: "How often are follow-up visits?",
-        answer: `Follow-up visits are typically ${SITE.process.followUpCadence}. That cadence allows enough time to repeat lab work and see how a plan is working before adjusting it. The ${OFFERINGS.newPatient.label} includes the first follow-up, about 12 weeks after the initial visit, and later follow-ups are ${usd(OFFERINGS.followUp.price ?? 0)} each.`,
+        answer: `Follow-up visits are typically ${SITE.process.followUpCadence}. That cadence allows enough time to repeat lab work and see how a plan is working before adjusting it. The ${OFFERINGS.newPatient.label} includes the first follow-up, about 2½ months after the initial visit, and later follow-ups are ${usd(OFFERINGS.followUp.price ?? 0)} each.`,
       },
       {
         question: "What happens before a prescription is written?",
@@ -94,7 +94,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "How much does it cost?",
         answer:
-          `The first phone consultation is free and runs about ${OFFERINGS.freeConsult.durationMinutes} minutes. The ${OFFERINGS.newPatient.label} is ${usd(OFFERINGS.newPatient.price ?? 0)} and covers the first two visits: a ${OFFERINGS.newPatient.durationMinutes}-minute initial visit and a follow-up about 12 weeks later, plus messaging through the patient portal. Ongoing follow-up visits are ${usd(OFFERINGS.followUp.price ?? 0)} each. Medications and laboratory fees are billed separately.`,
+          `The first phone consultation is free and runs about ${OFFERINGS.freeConsult.durationMinutes} minutes. The ${OFFERINGS.newPatient.label} is ${usd(OFFERINGS.newPatient.price ?? 0)} and covers the first two visits: a ${OFFERINGS.newPatient.durationMinutes}-minute initial visit and a follow-up about 2½ months later, plus messaging through the patient portal. Ongoing follow-up visits are ${usd(OFFERINGS.followUp.price ?? 0)} each. Medications and laboratory fees are billed separately.`,
       },
       {
         /*

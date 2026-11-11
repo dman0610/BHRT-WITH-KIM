@@ -7,6 +7,8 @@ import HowCareWorks from "@/components/sections/HowCareWorks";
 import ScrollAnimator from "@/components/layout/ScrollAnimator";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import CtaLink from "@/components/ui/CtaLink";
+import { CTA_LABELS } from "@/lib/constants";
 
 type Props = { params: Promise<{ offering: string }> };
 
@@ -67,17 +69,17 @@ export default async function BookOfferingPage({ params }: Props) {
       />
       <ScrollAnimator />
 
-      <section className="bg-forest pt-32 pb-16 md:pt-40 md:pb-20">
+      <section className="surface-dark bg-forest pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="font-heading text-4xl font-semibold text-white sm:text-5xl">
+          <h1 className="font-heading text-4xl font-semibold text-cream sm:text-5xl">
             {label}
           </h1>
           {durationMinutes && !isPackage && (
-            <p className="mt-4 text-sm font-medium tracking-[0.15em] uppercase text-white/70">
+            <p className="mt-4 text-sm font-medium tracking-[0.15em] uppercase text-cream/90">
               About {durationMinutes} minutes
             </p>
           )}
-          <p className="mt-6 text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-6 text-lg text-cream/90 max-w-2xl mx-auto leading-relaxed">
             {blurb}
           </p>
         </div>
@@ -152,12 +154,7 @@ export default async function BookOfferingPage({ params }: Props) {
             Start with a free phone consultation instead — no cost, and a chance
             to ask questions before committing to anything.
           </p>
-          <Link
-            href="/book"
-            className="mt-6 inline-block rounded-full bg-forest px-8 py-3 text-base font-medium text-white shadow-md transition-colors hover:bg-forest"
-          >
-            Book a Free Consultation
-          </Link>
+          <CtaLink href="/book" className="mt-6">{CTA_LABELS.primary}</CtaLink>
         </div>
       </section>
     </>

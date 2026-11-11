@@ -101,7 +101,7 @@ export const hotFlashes: ContentPage = {
     {
       question: "Who does Kim Yadon see?",
       answer:
-        "Kim Yadon, FNP-C is a board-certified family nurse practitioner licensed in Utah, seeing patients located in Utah. All visits are virtual, so women anywhere in the state can be seen — including areas without a local hormone specialist. The practice is based in South Jordan, with a concentration in Salt Lake County and Utah County.",
+        "Kim Yadon, FNP-C is a board-certified family nurse practitioner licensed in Utah, seeing patients located in Utah. All visits are virtual, so women anywhere in the state can be seen — including areas without a local hormone specialist. The practice is based in Lehi, with a concentration in Salt Lake County and Utah County.",
     },
   ],
 

@@ -4,9 +4,10 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { breadcrumbSchema, profilePageSchema } from "@/lib/schema";
 import JsonLd from "@/components/seo/JsonLd";
-import { Button } from "@/components/ui/button";
 import ScrollAnimator from "@/components/layout/ScrollAnimator";
 import { SeedMotif } from "@/components/ui/BotanicalDecor";
+import CtaLink from "@/components/ui/CtaLink";
+import { CTA_LABELS, PRACTICE } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Meet Kim Yadon, FNP-C",
@@ -51,19 +52,19 @@ export default function AboutPage() {
       <ScrollAnimator />
 
       {/* Hero Banner */}
-      <section className="bg-forest pt-32 pb-20 md:pt-40 md:pb-28">
+      <section className="surface-dark bg-forest pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           {/*
             Full name and credential in the H1. "Meet Kim" alone gave the page
             that most needs to identify her an H1 matching thousands of Kims.
           */}
-          <h1 className="font-heading text-4xl font-semibold text-white sm:text-5xl md:text-6xl">
+          <h1 className="font-heading text-4xl font-semibold text-cream sm:text-5xl md:text-6xl">
             Meet {SITE.provider.fullName}
           </h1>
-          <p className="mt-6 text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-6 text-lg text-cream/90 max-w-2xl mx-auto leading-relaxed">
             {SITE.entityStatement}
           </p>
-          <p className="mt-4 text-base text-white/75 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 text-base text-cream/90 max-w-2xl mx-auto leading-relaxed">
             The woman behind the mission — and the reason this practice exists.
           </p>
         </div>
@@ -85,7 +86,7 @@ export default function AboutPage() {
                   Deliberately NOT preloaded. This sits in the second section,
                   below the fold — `priority` here told the browser to race it
                   against the actual above-the-fold content for bandwidth.
-                  `priority` is also deprecated in Next 16; see HeroFlyer.tsx
+                  `priority` is also deprecated in Next 16; see HomeHero.tsx
                   for the LCP image that genuinely wants the priority hint.
                 */
                 sizes="(min-width: 768px) 600px, 100vw"
@@ -141,7 +142,7 @@ export default function AboutPage() {
               <h3 className="font-heading text-xl font-medium text-forest mb-2">
                 Listen &amp; Test
               </h3>
-              <p className="text-ink text-sm leading-relaxed">
+              <p className="text-ink leading-relaxed">
                 Care starts with a full history, followed by lab testing of
                 hormones and thyroid function.
               </p>
@@ -151,7 +152,7 @@ export default function AboutPage() {
               <h3 className="font-heading text-xl font-medium text-forest mb-2">
                 Lifestyle First
               </h3>
-              <p className="text-ink text-sm leading-relaxed">
+              <p className="text-ink leading-relaxed">
                 Before any prescription, the plan addresses the foundations:
                 sleep, nutrition, movement, stress, and detox support.
               </p>
@@ -161,12 +162,98 @@ export default function AboutPage() {
               <h3 className="font-heading text-xl font-medium text-forest mb-2">
                 Targeted BHRT
               </h3>
-              <p className="text-ink text-sm leading-relaxed">
+              <p className="text-ink leading-relaxed">
                 When hormone therapy is appropriate, Kim prescribes bioidentical
                 hormones, then monitors and adjusts the dose over time.
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/*
+        Kim's mission, philosophy, audience and values — her brand documents of
+        2026-11-11, from PRACTICE in lib/constants.ts. Server-rendered and
+        question-headed like the rest of the page. Two physiology statements
+        carry their source inline, per docs/05-CONTENT-STANDARDS.md.
+      */}
+      <section id="mission" className="bg-cream py-20 md:py-24 scroll-mt-24">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl">
+            What is the mission of BHRT with Kim?
+          </h2>
+          <p className="mt-6 font-heading text-2xl leading-snug text-forest">{PRACTICE.mission}</p>
+          <h3 className="mt-10 font-heading text-2xl font-semibold text-forest">The vision</h3>
+          <p className="mt-3 text-lg text-ink">{PRACTICE.vision}</p>
+        </div>
+      </section>
+
+      <section id="philosophy" className="bg-white py-20 md:py-24 scroll-mt-24">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl">
+            How does Kim think about hormone health?
+          </h2>
+          <div className="mt-6 space-y-4 text-lg text-ink">
+            {PRACTICE.philosophy.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+          <p className="mt-6 text-base text-ink">
+            Source on insulin resistance:{" "}
+            <a href={PRACTICE.citations.insulinResistance.url} target="_blank" rel="noopener noreferrer" className="text-forest underline underline-offset-4 hover:text-forest-deep">
+              National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section id="who-kim-sees" className="bg-mint py-20 md:py-24 scroll-mt-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl">
+            Who does Kim work with?
+          </h2>
+          <p className="mt-4 max-w-3xl text-lg text-ink">
+            Women with symptoms of low or changing hormone production, at
+            several stages of life. The best fit is someone who wants to
+            understand her health and is willing to work on the lifestyle side
+            of a plan.
+          </p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            {PRACTICE.audience.map((a) => (
+              <li key={a.title} className="rounded-2xl bg-white p-6 shadow-sm">
+                <h3 className="font-heading text-2xl font-semibold text-forest">{a.title}</h3>
+                <p className="mt-2 text-ink">{a.description}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-base text-ink">
+            On the name change from PCOS to PMOS:{" "}
+            <a href={PRACTICE.citations.pmos.url} target="_blank" rel="noopener noreferrer" className="text-forest underline underline-offset-4 hover:text-forest-deep">
+              Stony Brook Medicine
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section id="values" className="bg-cream py-20 md:py-24 scroll-mt-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl">
+            What values guide the practice?
+          </h2>
+          <p className="mt-4 max-w-3xl text-lg text-ink">
+            Seven values shape how Kim cares for patients, runs the practice and
+            approaches her own growth.
+          </p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {PRACTICE.values.map((v) => (
+              <li key={v.title} className="rounded-2xl bg-white p-6 shadow-sm">
+                <h3 className="font-heading text-2xl font-semibold text-forest">{v.title}</h3>
+                <p className="mt-2 text-ink">{v.description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -362,11 +449,7 @@ export default function AboutPage() {
               I&apos;d love to hear your story and explore how we can work together
               to help you feel like yourself again.
             </p>
-            <Link href="/book" className="inline-block mt-8">
-              <Button className="bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
-                Book a Free Consultation
-              </Button>
-            </Link>
+            <CtaLink href="/book" className="mt-8">{CTA_LABELS.primary}</CtaLink>
           </div>
         </div>
       </section>

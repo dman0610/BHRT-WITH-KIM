@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { CONTACT_SYMPTOMS, CONTACT_METHODS, HEAR_ABOUT_OPTIONS } from "@/lib/constants";
 import { CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { ctaStyles } from "@/components/ui/cta";
 
 interface FormData {
   name: string;
@@ -103,7 +104,7 @@ export default function ContactForm() {
         </p>
         <Button
           onClick={() => setStatus("idle")}
-          className="mt-6 bg-forest text-white rounded-full px-6 hover:bg-forest transition-colors"
+          className={`mt-6 ${ctaStyles.solid}`}
         >
           Send Another Message
         </Button>
@@ -189,9 +190,9 @@ export default function ContactForm() {
                 key={symptom}
                 type="button"
                 onClick={() => toggleSymptom(symptom)}
-                className={`px-4 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${
+                className={`min-h-12 px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 ${
                   selected
-                    ? "bg-forest text-white border-forest"
+                    ? "bg-forest text-cream border-forest"
                     : "bg-white text-ink border-cream hover:border-forest/30"
                 }`}
                 aria-pressed={selected}
@@ -216,7 +217,7 @@ export default function ContactForm() {
               onClick={() => setForm({ ...form, contactMethod: method })}
               className={`px-5 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${
                 form.contactMethod === method
-                  ? "bg-forest text-white border-forest"
+                  ? "bg-forest text-cream border-forest"
                   : "bg-white text-ink border-cream hover:border-forest/30"
               }`}
               aria-pressed={form.contactMethod === method}
@@ -248,9 +249,9 @@ export default function ContactForm() {
                 onClick={() =>
                   setForm({ ...form, hearAbout: selected ? "" : option })
                 }
-                className={`px-4 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${
+                className={`min-h-12 px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 ${
                   selected
-                    ? "bg-forest text-white border-forest"
+                    ? "bg-forest text-cream border-forest"
                     : "bg-white text-ink border-cream hover:border-forest/30"
                 }`}
                 aria-pressed={selected}
@@ -274,7 +275,7 @@ export default function ContactForm() {
       <Button
         type="submit"
         disabled={status === "loading"}
-        className="w-full bg-forest text-white rounded-full py-3 text-base font-medium hover:bg-forest transition-colors disabled:opacity-50"
+        className={`w-full ${ctaStyles.solid}`}
       >
         {status === "loading" ? (
           <span className="flex items-center gap-2">

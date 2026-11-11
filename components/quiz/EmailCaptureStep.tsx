@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { track } from "@/lib/analytics";
+import { ctaStyles } from "@/components/ui/cta";
 
 export type QuizLeadPayload = {
   severity: string;
@@ -148,7 +149,7 @@ export default function EmailCaptureStep({
         <Button
           type="submit"
           disabled={!email || !consent || submitting}
-          className="w-full bg-forest text-white rounded-full py-3 text-base font-medium hover:bg-forest transition-colors shadow-md disabled:opacity-50"
+          className={`w-full ${ctaStyles.solid}`}
         >
           See My Results
         </Button>

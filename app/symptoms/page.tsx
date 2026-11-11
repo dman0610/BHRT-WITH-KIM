@@ -4,8 +4,9 @@ import { SYMPTOM_PAGES, groupedSymptomPages } from "@/lib/content";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import JsonLd from "@/components/seo/JsonLd";
 import ScrollAnimator from "@/components/layout/ScrollAnimator";
-import { Button } from "@/components/ui/button";
 import { OFFERINGS, usd } from "@/lib/site";
+import CtaLink from "@/components/ui/CtaLink";
+import { CTA_LABELS } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Perimenopause Symptoms Explained",
@@ -71,12 +72,12 @@ export default function SymptomsIndexPage() {
       />
       <ScrollAnimator />
 
-      <section className="bg-forest pt-32 pb-14 md:pt-40 md:pb-16">
+      <section className="surface-dark bg-forest pt-32 pb-14 md:pt-40 md:pb-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h1 className="font-heading text-4xl font-semibold text-white sm:text-5xl leading-tight">
+          <h1 className="font-heading text-4xl font-semibold text-cream sm:text-5xl leading-tight">
             Perimenopause Symptoms, Explained
           </h1>
-          <p className="mt-6 text-lg text-white/85 leading-relaxed">
+          <p className="mt-6 text-lg text-cream/90 leading-relaxed">
             Plain-language explanations of the symptoms common in the menopause
             transition: the role hormones play in each, and what else should be
             ruled out. These pages are educational and are not a diagnosis.
@@ -168,11 +169,7 @@ export default function SymptomsIndexPage() {
             A free {OFFERINGS.freeConsult.durationMinutes}-minute phone call with
             Kim Yadon, FNP-C. No cost, no obligation.
           </p>
-          <Link href="/book" className="inline-block mt-6">
-            <Button className="bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
-              Book a Free Consultation
-            </Button>
-          </Link>
+          <CtaLink href="/book" className="mt-6">{CTA_LABELS.primary}</CtaLink>
         </div>
       </section>
     </>

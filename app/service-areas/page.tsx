@@ -5,7 +5,8 @@ import { SITE, OFFERINGS } from "@/lib/site";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import JsonLd from "@/components/seo/JsonLd";
 import ScrollAnimator from "@/components/layout/ScrollAnimator";
-import { Button } from "@/components/ui/button";
+import CtaLink from "@/components/ui/CtaLink";
+import { CTA_LABELS } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Utah Service Areas",
@@ -37,12 +38,12 @@ export default function ServiceAreasIndexPage() {
       />
       <ScrollAnimator />
 
-      <section className="bg-forest pt-32 pb-14 md:pt-40 md:pb-16">
+      <section className="surface-dark bg-forest pt-32 pb-14 md:pt-40 md:pb-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h1 className="font-heading text-4xl font-semibold text-white sm:text-5xl leading-tight">
+          <h1 className="font-heading text-4xl font-semibold text-cream sm:text-5xl leading-tight">
             Where Kim Sees Patients in Utah
           </h1>
-          <p className="mt-6 text-lg text-white/85 leading-relaxed">
+          <p className="mt-6 text-lg text-cream/90 leading-relaxed">
             Kim Yadon, FNP-C is licensed in Utah and sees patients anywhere in
             the state. Every visit is a scheduled phone or video call — there is
             no clinic to drive to, in any city. The one in-person step is a
@@ -157,11 +158,7 @@ export default function ServiceAreasIndexPage() {
             A free {OFFERINGS.freeConsult.durationMinutes}-minute phone call with
             Kim Yadon, FNP-C. No cost, no obligation.
           </p>
-          <Link href="/book" className="inline-block mt-6">
-            <Button className="bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
-              Book a Free Consultation
-            </Button>
-          </Link>
+          <CtaLink href="/book" className="mt-6">{CTA_LABELS.primary}</CtaLink>
         </div>
       </section>
     </>

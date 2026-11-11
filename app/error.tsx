@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/lib/site";
+import { ctaStyles } from "@/components/ui/cta";
 
 /**
  * Error boundary for the app.
@@ -46,17 +47,12 @@ export default function Error({
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button
             onClick={reset}
-            className="rounded-full bg-forest px-8 py-3 text-base font-medium text-white shadow-md transition-colors hover:bg-forest"
+            className={ctaStyles.solid}
           >
             Try again
           </Button>
-          <Link href="/">
-            <Button
-              variant="outline"
-              className="rounded-full border-forest/30 px-8 py-3 text-base font-medium text-forest transition-colors hover:bg-forest hover:text-white"
-            >
-              Go to the homepage
-            </Button>
+          <Link href="/" className={ctaStyles.secondary}>
+            Go to the homepage
           </Link>
         </div>
 

@@ -1,18 +1,46 @@
+import { OFFERINGS } from "./site";
+
+// ─── Calls to action ────────────────────────────────────────
+/**
+ * Every booking and quiz CTA label on the site. Unified 2026-11-11.
+ *
+ * There were five labels for the same free call ("Book Free Consult", "Book
+ * Your Free Consultation", "Book the free 15-minute call", "Book a Free
+ * Consultation", "Book a Free Call"). One action, one name — and the length
+ * stays in the primary label so the free call is never mistaken for a full
+ * visit (docs/00-BUSINESS-FACTS.md, "Wording rules").
+ */
+export const CTA_LABELS = {
+  /** Body CTAs, everywhere. */
+  primary: `Book your free ${OFFERINGS.freeConsult.durationMinutes}-minute call`,
+  /** Header button and the mobile sticky bar, where width is scarce. */
+  short: "Book free call",
+  /** Footer quick link. */
+  footer: "Book your free call",
+  /** The secondary CTA beside a booking button. */
+  quiz: "Take the symptom quiz",
+} as const;
+
 // ─── Navigation ─────────────────────────────────────────────
-// FAQ took the slot Testimonials held. Seven items plus a CTA is already
-// crowded on mobile, and /faq answers real pre-booking questions while
-// /testimonials is four unattributed quotes. Testimonials remains reachable
-// from the footer.
-export const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  // Symptom pages carry the search volume for this practice — women search
-  // their symptoms, not the treatment name. Before this they were reachable
-  // only from the footer and the homepage chips.
+/**
+ * Five items plus the booking button (2026-11-11). Was eight, which crowded
+ * the bar and buried the CTA. "Home" is gone — the wordmark links home — and
+ * the three reading destinations sit under one "Learn" menu.
+ *
+ * Symptom pages carry the search volume for this practice (women search their
+ * symptoms, not the treatment name), so /symptoms leads the Learn group and is
+ * also linked from the homepage, the footer and every symptom chip.
+ */
+export const LEARN_LINKS = [
   { label: "Symptoms", href: "/symptoms" },
   { label: "FAQ", href: "/faq" },
-  { label: "Resources", href: "/resources" },
+  { label: "Articles", href: "/resources" },
+] as const;
+
+export const NAV_ITEMS = [
+  { label: "About", href: "/about" },
+  { label: "Services & Pricing", href: "/services" },
+  { label: "Learn", children: LEARN_LINKS },
   { label: "Quiz", href: "/quiz" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -41,28 +69,6 @@ export const SYMPTOMS = [
   { label: "Brain Fog", icon: "cloud", href: "/symptoms/brain-fog-memory" },
   { label: "Mood Changes", icon: "brain", href: "/symptoms/mood-changes-anxiety" },
   { label: "Weight Changes", icon: "scale", href: "/symptoms/hormonal-weight-gain" },
-] as const;
-
-// ─── Mission Pillars ────────────────────────────────────────
-export const MISSION_PILLARS = [
-  {
-    title: "Balance",
-    description:
-      "Restore hormonal balance as the foundation for everything else. When your hormones are in sync, your body can do what it was designed to do.",
-    icon: "leaf",
-  },
-  {
-    title: "Restore",
-    description:
-      "Reclaim your energy, sleep, and mood. With the right support, you can feel like yourself again — not a diminished version of who you used to be.",
-    icon: "sun",
-  },
-  {
-    title: "Thrive",
-    description:
-      "When you feel well, you show up fully — for your relationships, your purpose, and your goals. Women are a powerful force for good in this world.",
-    icon: "heart",
-  },
 ] as const;
 
 // ─── Services ───────────────────────────────────────────────
@@ -191,24 +197,11 @@ export const TESTIMONIALS = [
   },
 ] as const;
 
-/**
- * The one quote shown on the homepage.
- *
- * DERIVED from TESTIMONIALS rather than a second copy of the string. It was
- * previously duplicated by hand, which meant the same quote existed in two
- * places and could drift apart — and did appear twice to anyone visiting both
- * `/` and `/testimonials`. Flagged in docs/00-BUSINESS-FACTS.md.
- *
- * `/testimonials` renders the entries where `featured` is false, so across the
- * whole site each quote now appears exactly once. With only four testimonials
- * that is a visible trade — but repeating one of four makes the set look
- * thinner than it is, and real Google reviews are what replace these anyway.
+/*
+ * All four render on /testimonials (2026-11-11). The homepage quotes Google
+ * reviews instead (GOOGLE_REVIEWS below), so each quote still appears exactly
+ * once sitewide. The `featured` flags are kept as data, unused for now.
  */
-export const FEATURED_TESTIMONIAL =
-  TESTIMONIALS.find((t) => t.featured) ?? TESTIMONIALS[0];
-
-/** Everything not shown on the homepage — the /testimonials grid. */
-export const UNFEATURED_TESTIMONIALS = TESTIMONIALS.filter((t) => !t.featured);
 
 // ─── Quiz Questions ─────────────────────────────────────────
 export interface QuizOption {
@@ -683,9 +676,9 @@ export const FOOTER_LINKS = {
   quickLinks: [
     { label: "About Kim", href: "/about" },
     { label: "Services & Pricing", href: "/services" },
-    { label: "Book a Free Call", href: "/book" },
+    { label: CTA_LABELS.footer, href: "/book" },
     { label: "FAQ", href: "/faq" },
-    { label: "Health Quiz", href: "/quiz" },
+    { label: "Symptom Quiz", href: "/quiz" },
     { label: "Testimonials", href: "/testimonials" },
   ],
   // Content pages aren't in the nav (already crowded), so the footer is their
@@ -700,36 +693,130 @@ export const FOOTER_LINKS = {
   ],
 } as const;
 
-// ─── Values (About Page) ───────────────────────────────────
-export const VALUES = [
-  {
-    title: "Empowerment",
-    description: "Women are a powerful force for good — and that starts with feeling well.",
-    icon: "sparkles",
+// ─── Practice: mission, values, philosophy (Kim, 2026-11-11) ──
+/**
+ * From Kim's "Business Mission, Vision, Core Values & Brand Promise" and
+ * "Philosophy of Care, Target Audience & Competitive Advantage" documents,
+ * sent 2026-11-11. Her words, kept as close to verbatim as the content
+ * standards allow. Edits are mechanical: "rather than" → "instead of",
+ * "genuinely" dropped, nothing added. These are statements of intent and
+ * approach, never outcome claims — keep them that way.
+ *
+ * Rendered on /about (mission, vision, philosophy, values, who Kim works with)
+ * and /services (what care includes, what is different, the partnership).
+ */
+export const PRACTICE = {
+  mission:
+    "To empower women to optimize their health through individualized bioidentical hormone care, education, and lifestyle support so they can live with greater energy, vitality, and purpose, and be a powerful force for good in their families, communities, and the world.",
+  vision:
+    "To make quality, affordable, and accessible hormone care available to women through personalized guidance, education, and ongoing support. BHRT with Kim envisions women who feel empowered, healthy, and confident in their ability to use their God-given talents to enrich their families, communities, and the world around them.",
+
+  values: [
+    { title: "Prioritize your well-being", description: "Put your own oxygen mask on first. Caring for yourself is essential to having the capacity to care for others." },
+    { title: "Pursue continuous growth", description: "Strive each day to learn, improve, and become better in both personal and professional life." },
+    { title: "Practice self-acceptance", description: "Love and value yourself where you are today while remaining open to growth and positive change." },
+    { title: "Live with purpose", description: "Recognize and develop your God-given talents and use them to make a meaningful difference in the lives of others." },
+    { title: "Embrace challenges", description: "View life's challenges as opportunities for learning, growth, and resilience." },
+    { title: "Give and receive support", description: "Accept help, build meaningful connections, and offer support to others." },
+    { title: "Practice responsible stewardship", description: "Use your time, energy, finances, and resources wisely and intentionally." },
+  ],
+
+  /** The brand promise: what care with Kim includes. */
+  promise: [
+    { title: "Individualized hormone care", description: "Ordering and reviewing appropriate laboratory testing, evaluating hormone health, and prescribing medications when clinically appropriate." },
+    { title: "Education and guidance", description: "Evidence-informed education and practical lifestyle recommendations on nutrition, exercise, sleep, and stress management." },
+    { title: "Ongoing support", description: "Questions and concerns can be sent between appointments through secure messaging in the Healthie patient portal." },
+    { title: "Shared decisions", description: "Help understanding the options, so each patient takes part in informed decisions about her own care." },
+  ],
+
+  /**
+   * Philosophy of care. The insulin-resistance and PMOS statements carry
+   * citations where they render (see `citations`), per the content standards.
+   */
+  philosophy: [
+    "Women are intelligent, capable, and uniquely gifted, with meaningful contributions to make to their families, communities, and the world. Care at BHRT with Kim is built to give them the education, resources, and individualized attention they need to look after their health and keep the energy for what matters most to them.",
+    "Hormone health depends on more than hormone levels. Lifestyle plays an essential role in metabolic health, hormonal balance, and healthy aging, so care pairs hormone therapy with four foundations: sleep, nutrition, physical activity, and stress management.",
+    "Metabolic health is a central focus, including insulin resistance, which is associated with type 2 diabetes and with hormonal conditions such as PCOS. When clinically appropriate, continuous glucose monitors (CGMs) and medications, including GLP-1 therapies, may be part of a plan.",
+    "The goal is not simply to help women lose weight, reverse aging, or return to the body they had at 20. The aim is to help them feel stronger and healthier in the stage of life they are in now, with realistic, sustainable goals for long-term health, independence, and healthy aging.",
+    "Every visit includes education, encouragement, and accountability around those four foundations. Meaningful change takes time, and each woman's circumstances, challenges, and goals are different.",
+  ],
+
+  /** Who Kim works with. */
+  audience: [
+    { title: "Perimenopause", description: "Fluctuating hormone levels and the symptoms of the menopausal transition." },
+    { title: "Menopause and postmenopause", description: "Symptoms related to declining estrogen and progesterone." },
+    { title: "PMOS (formerly PCOS)", description: "Hormonal and metabolic concerns associated with polyendocrine metabolic ovarian syndrome, the name adopted in 2026 for polycystic ovary syndrome." },
+    { title: "Other hormonal concerns", description: "Symptoms that warrant a closer look at hormonal and metabolic health." },
+  ],
+
+  /** What is different about the practice. */
+  difference: [
+    { title: "One provider, start to finish", description: "Patients work directly with Kim throughout their care, so they know who their provider is and can build a consistent relationship." },
+    { title: "Plans made together, in writing", description: "Treatment plans come from shared decision-making, and agreed recommendations are given both verbally and in writing so next steps are clear." },
+    { title: "Hormone training through WorldLink Medical", description: "Kim completed BHRT training through WorldLink Medical and uses its clinical education and treatment protocols to guide hormone management, with thoughtful prescribing and appropriate monitoring." },
+    { title: "Lifestyle education alongside treatment", description: "Hormone therapy is one part of health. Visits include practical guidance on nutrition, sleep, exercise, and stress, and more individualized health coaching and mindset support is available on request." },
+    { title: "Pay for services, not a membership", description: "A lean virtual practice with no office building to maintain. Patients pay for the appointments, lab tests, and medications they use, with no membership or program fees." },
+  ],
+
+  /** What Kim asks of patients — care is a partnership. */
+  partnership: [
+    { title: "Monitor at home", description: "Check blood pressure and measure waist and neck circumference at home as directed, and share the numbers with Kim." },
+    { title: "Plan ahead for refills", description: "Book follow-up visits about two weeks before a medication refill is needed, and complete labs before the visit when they are ordered." },
+    { title: "Communicate openly", description: "Share questions, symptoms, treatment experiences, and anything getting in the way of the plan through the Healthie patient portal." },
+    { title: "Take an active role", description: "Work toward the lifestyle goals in the agreed plan, and keep up with monitoring and follow-up care." },
+    { title: "Decide together", description: "Work with Kim to review progress, discuss options, and make informed decisions about care." },
+  ],
+
+  citations: {
+    insulinResistance: {
+      title: "Insulin Resistance & Prediabetes — NIDDK",
+      url: "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance",
+    },
+    pmos: {
+      title: "PCOS Is Being Renamed to PMOS: What It Means for Women — Stony Brook Medicine",
+      url: "https://health.stonybrookmedicine.edu/pcos-renamed-pmos/",
+    },
   },
-  {
-    title: "Holistic Health",
-    description: "Body, mind, spirit, and community. We treat the whole person, not just symptoms.",
-    icon: "heart",
-  },
-  {
-    title: "Natural First",
-    description: "Support your body before overriding it. Lifestyle and nutrition come first.",
-    icon: "leaf",
-  },
-  {
-    title: "Education",
-    description: "Informed women make empowered choices. We explain the science in plain language.",
-    icon: "book-open",
-  },
-  {
-    title: "Community",
-    description: "Healing happens together. You're joining a community of women who lift each other up.",
-    icon: "users",
-  },
-  {
-    title: "Deep Testing",
-    description: "We don't guess — we test. Comprehensive diagnostics before any treatment plan.",
-    icon: "microscope",
-  },
-] as const;
+} as const;
+
+// ─── Google reviews ─────────────────────────────────────────
+/**
+ * Reviews from Kim's Google Business Profile, quoted on the site with a link
+ * back. Empty until Dallin pastes them in (2026-11-11). While empty, the
+ * homepage shows the existing testimonials instead — nothing is invented.
+ *
+ * Rules for adding one:
+ *  - Exact text and the reviewer's name as shown on Google. Never edit a quote.
+ *  - Do NOT add a review left in exchange for a free session. Kim offered that
+ *    until 2026-09-22 (docs/00-BUSINESS-FACTS.md, "Never condition a discount
+ *    on a review"); the FTC's 2024 review rule bars using an incentivized
+ *    review without disclosing the incentive.
+ *  - Never mark these up as Review or AggregateRating schema. Self-serving
+ *    review markup is a manual-action risk, and `npm run verify` fails on it.
+ */
+export type GoogleReview = { name: string; quote: string };
+/**
+ * Supplied by Dallin 2026-11-11, copied from the GBP reviews list. All are
+ * 5-star. Privacy and compliance choices, made deliberately:
+ *  - First name and last initial only, matching TESTIMONIALS. A review is
+ *    public, but the practice republishing it in marketing should not add
+ *    to what identifies a patient.
+ *  - Google truncates long reviews ("View full review"). Only COMPLETE
+ *    sentences from the visible text are quoted; nothing is finished or
+ *    paraphrased.
+ *  - Christina O.'s review is left out: it lists her symptoms and an implied
+ *    result, which is a patient's health detail used in marketing and reads
+ *    as an outcome claim (docs/05-CONTENT-STANDARDS.md).
+ *  - ⚠️ Several date from roughly August–September 2026, when Kim was giving a
+ *    free first session in exchange for a review. Before this ships, Kim must
+ *    confirm none of these were incentivized; any that were come out (FTC
+ *    16 CFR 465 bars undisclosed incentivized reviews).
+ */
+export const GOOGLE_REVIEWS: GoogleReview[] = [
+  { name: "Carrie L.", quote: "Kim has a way with her voice and her text that is so comforting!" },
+  { name: "Cassie N.", quote: "I had a great experience working with Kim. She is very thorough and patient when discussing concerns, symptoms, and lab results. She takes the time to listen and I would highly recommend her!" },
+  { name: "Katie S.", quote: "Kim is fantastic! She is honest and trustworthy. She recommends different options which I liked." },
+  { name: "Jen J.", quote: "I highly recommend Kim! She is very knowledgeable." },
+  { name: "Kris S.", quote: "Kim is the best! She was very helpful and attentive to my needs." },
+  { name: "Rebecca H.", quote: "Loved working with Kim!" },
+];

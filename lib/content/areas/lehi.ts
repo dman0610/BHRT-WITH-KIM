@@ -2,13 +2,15 @@ import type { GeoPage } from "../types";
 import { OFFERINGS, SITE, usd } from "@/lib/site";
 
 /**
- * The Utah County anchor. Chosen over Provo and Orem deliberately — those
- * markets skew young because of BYU, which is the wrong demographic for
- * perimenopause content. See docs/02-KEYWORD-MAP.md.
+ * The anchor page. Lehi has been where the practice is based since
+ * 2026-11-11 (Kim: "Based out of Lehi, Utah"), which makes it the Google
+ * Business Profile proximity anchor. Until then this was the Utah County page
+ * and South Jordan was the anchor.
  *
- * Its distinct job: the county-line question ("does a Salt Lake County
- * provider cover me?") and the pharmacy question, which is where this practice
- * differs most sharply from national telehealth hormone companies.
+ * Its distinct job: "she's local to me, is there an office I can walk into?"
+ * (no, and saying so up front beats letting someone find out after booking),
+ * and the pharmacy question, which is where this practice differs most
+ * sharply from national telehealth hormone companies.
  */
 export const lehi: GeoPage = {
   slug: "service-areas/lehi",
@@ -16,19 +18,19 @@ export const lehi: GeoPage = {
   county: "Utah County",
   titleSegment: "BHRT in Lehi, Utah — Virtual Care",
   description:
-    "Bioidentical hormone therapy for women in Lehi and across Utah County. Kim Yadon, FNP-C is licensed statewide and sees patients by virtual visit.",
+    "Bioidentical hormone therapy for women in Lehi and across Utah County. Kim Yadon, FNP-C is based in Lehi and sees patients by virtual visit statewide.",
   h1: "Bioidentical Hormone Therapy in Lehi, Utah",
   hubBlurb:
-    "The Utah County anchor. Why the county line is irrelevant, and why patients choose their own compounding pharmacy.",
+    "Where the practice is based, at the Point of the Mountain. Still a virtual visit, and patients choose their own compounding pharmacy.",
   intro:
-    "Kim Yadon, FNP-C provides bioidentical hormone replacement therapy to women in Lehi and across Utah County through virtual consultations. The practice is based in South Jordan, on the other side of Point of the Mountain, and for patients that makes no practical difference: Utah licensure is statewide, and every visit is a scheduled phone or video call. Lab work is done at a LabCorp location the patient chooses, and prescriptions are filled at any compounding pharmacy the patient chooses.",
+    "BHRT with Kim is based in Lehi, Utah. Kim Yadon, FNP-C provides bioidentical hormone replacement therapy to women in Lehi, across Utah County and throughout the state through virtual consultations. Every visit is a scheduled phone or video call. Lab work is done at a LabCorp location the patient chooses, and prescriptions are filled at any compounding pharmacy the patient chooses.",
 
   sections: [
     {
-      heading: "Does a Salt Lake County provider serve Utah County?",
+      heading: "Is there a hormone clinic in Lehi to visit?",
       paragraphs: [
-        "Yes. Utah issues nurse practitioner licenses at the state level, not by county, so a Utah-licensed provider can see patients anywhere in the state.",
-        "The county line matters for schools, local government and the drive home at 5 p.m. It does not affect eligibility, scheduling or price. Because every visit is virtual, a patient in Lehi has the same access as one two streets from the practice, without forty minutes in the Point of the Mountain corridor.",
+        "No. The practice is based in Lehi but does not operate a walk-in office, and there is no address to visit for an appointment.",
+        "Searching for a service and a city name usually turns up buildings, so this is worth saying first. Consultations happen by phone or video at a scheduled time, from home, from work or from a parked car between errands. That removes the drive, the parking and the half day off work an in-person visit usually costs, and it is why a patient in Saratoga Springs or Salt Lake City has the same access as one in Lehi.",
       ],
     },
     {
@@ -56,7 +58,7 @@ export const lehi: GeoPage = {
     {
       heading: "What does it cost?",
       paragraphs: [
-        `The introductory phone consultation is free. The ${OFFERINGS.newPatient.label} costs ${usd(OFFERINGS.newPatient.price ?? 0)} and includes both the initial visit and a follow-up about 12 weeks later, with portal messaging in between.`,
+        `The introductory phone consultation is free. The ${OFFERINGS.newPatient.label} costs ${usd(OFFERINGS.newPatient.price ?? 0)} and includes both the initial visit and a follow-up about 2½ months later, with portal messaging in between.`,
         `Follow-up visits after the package are ${usd(OFFERINGS.followUp.price ?? 0)} each. Medications and lab fees are not included in any option and are billed separately.`,
       ],
     },
@@ -64,9 +66,9 @@ export const lehi: GeoPage = {
 
   faqs: [
     {
-      question: "Can a Utah County resident book with a provider in Salt Lake County?",
+      question: "Does Kim have an office in Lehi?",
       answer:
-        "Yes. Utah issues nurse practitioner licenses at the state level, so a Utah-licensed provider can see patients anywhere in the state. Because consultations are virtual, the distance between Lehi and South Jordan has no effect on scheduling, cost or the care itself.",
+        "No. The practice is based in Lehi, but all consultations are virtual and there is no clinic address to visit. Appointments happen by scheduled phone or video call. The only in-person step in the whole process is having blood drawn, which happens at a LabCorp patient service center the patient chooses.",
     },
     {
       question: "Are there LabCorp locations in Utah County?",

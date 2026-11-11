@@ -43,7 +43,7 @@ export const draper: GeoPage = {
       heading: "Does living on the Salt Lake County side matter?",
       paragraphs: [
         "No. Kim is licensed by the state of Utah, so eligibility is a matter of being in Utah rather than being in any particular county.",
-        "Draper straddles a boundary that matters for schools, taxes, and commutes, and matters not at all here. The same is true of the distance to South Jordan, where the practice is based. Because visits are virtual, proximity affects nothing about scheduling, cost, or care. What licensure does track is where the patient is located at the time of a visit, which is why appointments are for patients in Utah.",
+        "Draper straddles a boundary that matters for schools, taxes, and commutes, and matters not at all here. The same is true of the distance to Lehi, where the practice is based. Because visits are virtual, proximity affects nothing about scheduling, cost, or care. What licensure does track is where the patient is located at the time of a visit, which is why appointments are for patients in Utah.",
       ],
     },
     {
@@ -56,7 +56,7 @@ export const draper: GeoPage = {
     {
       heading: "What does it cost?",
       paragraphs: [
-        `The introductory phone consultation is free. The ${OFFERINGS.newPatient.label} is ${usd(OFFERINGS.newPatient.price ?? 0)} and covers the first two visits: a 60-minute initial visit and a follow-up about 12 weeks later.`,
+        `The introductory phone consultation is free. The ${OFFERINGS.newPatient.label} is ${usd(OFFERINGS.newPatient.price ?? 0)} and covers the first two visits: a 60-minute initial visit and a follow-up about 2½ months later.`,
         `Each follow-up after that is ${usd(OFFERINGS.followUp.price ?? 0)}. Medications and lab fees are not included in any option and are billed separately.`,
       ],
     },

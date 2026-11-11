@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import CTASection from "@/components/sections/CTASection";
 import ScrollAnimator from "@/components/layout/ScrollAnimator";
 import JsonLd from "@/components/seo/JsonLd";
 import Icon from "@/components/ui/Icon";
-import { SERVICES } from "@/lib/constants";
+import { CTA_LABELS, PRACTICE, SERVICES } from "@/lib/constants";
 import { SITE, OFFERINGS, COSTS, usd } from "@/lib/site";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import { PROMO, isPromoActive } from "@/lib/promo";
+import CtaLink from "@/components/ui/CtaLink";
 
 export const metadata: Metadata = {
   title: "BHRT Services & Pricing",
@@ -45,16 +45,16 @@ export default function ServicesPage() {
       <ScrollAnimator />
 
       {/* Hero Banner */}
-      <section className="bg-forest pt-32 pb-20 md:pt-40 md:pb-28">
+      <section className="surface-dark bg-forest pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="font-heading text-4xl font-semibold text-white sm:text-5xl md:text-6xl">
+          <h1 className="font-heading text-4xl font-semibold text-cream sm:text-5xl md:text-6xl">
             Services &amp; Pricing
           </h1>
-          <p className="mt-6 text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-6 text-lg text-cream/90 max-w-2xl mx-auto leading-relaxed">
             A whole-body approach to hormone health, with{" "}
             <Link
               href="#pricing"
-              className="underline underline-offset-4 hover:text-white transition-colors"
+              className="underline underline-offset-4 hover:text-cream transition-colors"
             >
               transparent pricing
             </Link>
@@ -113,7 +113,7 @@ export default function ServicesPage() {
               href="/quiz"
               className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium"
             >
-              Take the free assessment
+              {CTA_LABELS.quiz.toLowerCase()}
             </Link>{" "}
             or{" "}
             <Link
@@ -141,9 +141,11 @@ export default function ServicesPage() {
             </h2>
             <p className="mt-4 text-ink text-lg leading-relaxed">
               New patients start with a free {freeConsult.durationMinutes}-minute
-              phone call. Care then begins with the {newPatient.label}, which
-              covers the first two visits for {usd(newPatient.price ?? 0)}, and
-              continues with follow-up visits at {usd(followUp.price ?? 0)} each.
+              phone call. Care then begins with the {newPatient.label}: a lab
+              order and two visits of about {newPatient.durationMinutes} minutes,{" "}
+              {newPatient.secondVisitAfter} apart, for {usd(newPatient.price ?? 0)}.
+              It continues with follow-up visits at {usd(followUp.price ?? 0)} each.
+              There are no membership or program fees.
               Hormone care works best with follow-through, which is why the
               first two visits are priced as one package. {SITE.contact.insurance}
             </p>
@@ -152,7 +154,7 @@ export default function ServicesPage() {
           <div className="grid gap-6 md:grid-cols-3">
             {/* Step 1 — free call */}
             <div className="animate-on-scroll bg-white rounded-3xl p-8 shadow-sm border border-ink/10 flex flex-col">
-              <p className="text-xs font-semibold tracking-[0.15em] text-forest uppercase mb-2">Step 1</p>
+              <p className="eyebrow mb-2 text-forest">Step 1</p>
               <h3 className="font-heading text-2xl font-semibold text-forest">
                 {freeConsult.label}
               </h3>
@@ -166,41 +168,38 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
-              <Link href="/book" className="mt-8 block">
-                <Button className="w-full bg-forest text-white rounded-full py-3 hover:bg-forest transition-colors text-base">
-                  Book the Free Call
-                </Button>
-              </Link>
+              <CtaLink href="/book" className="mt-8 w-full">
+                {CTA_LABELS.primary}
+              </CtaLink>
             </div>
 
             {/* Step 2 — New Patient Package */}
-            <div className="animate-on-scroll stagger-2 bg-forest rounded-3xl p-8 shadow-lg flex flex-col">
-              <p className="text-xs font-semibold tracking-[0.15em] text-white/70 uppercase mb-2">Step 2</p>
-              <h3 className="font-heading text-2xl font-semibold text-white">
+            <div className="surface-dark animate-on-scroll stagger-2 bg-forest rounded-3xl p-8 shadow-lg flex flex-col">
+              <p className="eyebrow mb-2 text-cream">Step 2</p>
+              <h3 className="font-heading text-2xl font-semibold text-cream">
                 {newPatient.label}
               </h3>
-              <p className="mt-3 font-heading text-5xl font-semibold text-white">
+              <p className="mt-3 font-heading text-5xl font-semibold text-cream">
                 {usd(newPatient.price ?? 0)}
               </p>
-              <p className="mt-1 text-white/80">Your first two visits</p>
-              <ul className="mt-6 flex-1 space-y-3 border-t border-white/20 pt-6">
+              <p className="mt-1 text-cream/90">A lab order and two {newPatient.durationMinutes}-minute visits</p>
+              <ul className="mt-6 flex-1 space-y-3 border-t border-cream/25 pt-6">
                 {newPatient.includes.map((item) => (
-                  <li key={item} className="flex gap-3 text-white/90 leading-relaxed">
-                    <span className="text-white font-bold shrink-0">{INCLUDED_BADGE}</span>
+                  <li key={item} className="flex gap-3 text-cream/90 leading-relaxed">
+                    <span className="text-cream font-bold shrink-0">{INCLUDED_BADGE}</span>
                     {item}
                   </li>
                 ))}
               </ul>
-              <Link href={`/book/${newPatient.slug}`} className="mt-8 block">
-                <Button className="w-full bg-white text-forest rounded-full py-3 hover:bg-cream transition-colors text-base font-semibold">
-                  Get Started
-                </Button>
-              </Link>
+              {/* Books the package directly (Healthie offering, Kim 2026-11-11). */}
+              <CtaLink href={`/book/${newPatient.slug}`} className="mt-8 w-full">
+                Book the {newPatient.label}
+              </CtaLink>
             </div>
 
             {/* Step 3 — follow-ups */}
             <div className="animate-on-scroll stagger-3 bg-white rounded-3xl p-8 shadow-sm border border-ink/10 flex flex-col">
-              <p className="text-xs font-semibold tracking-[0.15em] text-forest uppercase mb-2">Step 3</p>
+              <p className="eyebrow mb-2 text-forest">Step 3</p>
               <h3 className="font-heading text-2xl font-semibold text-forest">
                 Ongoing {followUp.label}s
               </h3>
@@ -216,11 +215,9 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
-              <Link href={`/book/${followUp.slug}`} className="mt-8 block">
-                <Button className="w-full bg-forest text-white rounded-full py-3 hover:bg-forest transition-colors text-base">
-                  Book a Follow-Up
-                </Button>
-              </Link>
+              <CtaLink href={`/book/${followUp.slug}`} variant="secondary" className="mt-8 w-full">
+                Book a follow-up visit
+              </CtaLink>
             </div>
           </div>
 
@@ -293,12 +290,69 @@ export default function ServicesPage() {
               Patients meet with Kim from home, anywhere in {SITE.contact.state},
               with no drive, no waiting room, and less time away from work.
             </p>
-            <Link href="/book" className="inline-block mt-6">
-              <Button className="bg-forest text-white rounded-full px-8 py-3 text-base font-medium hover:bg-forest transition-colors shadow-md">
-                Book a Free Consultation
-              </Button>
-            </Link>
+            <CtaLink href="/book" className="mt-6">{CTA_LABELS.primary}</CtaLink>
           </div>
+        </div>
+      </section>
+
+      {/*
+        From Kim's brand documents, 2026-11-11 (PRACTICE in lib/constants.ts).
+        Statements of what care involves, never of what it achieves.
+      */}
+      <section className="bg-mint py-16 md:py-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl">
+            What does care with Kim include?
+          </h2>
+          <p className="mt-4 max-w-3xl text-lg text-ink">
+            Lab testing, a plan made together, education on the everyday
+            foundations of hormone health, and a way to reach Kim between visits.
+          </p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            {PRACTICE.promise.map((item) => (
+              <li key={item.title} className="rounded-2xl bg-white p-6 shadow-sm">
+                <h3 className="font-heading text-2xl font-semibold text-forest">{item.title}</h3>
+                <p className="mt-2 text-ink">{item.description}</p>
+              </li>
+            ))}
+          </ul>
+
+          <h2 className="mt-16 font-heading text-3xl font-semibold text-forest sm:text-4xl">
+            How is this practice different?
+          </h2>
+          <p className="mt-4 max-w-3xl text-lg text-ink">
+            One provider, plans made in writing, and pricing that covers the
+            services used instead of a membership.
+          </p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {PRACTICE.difference.map((item) => (
+              <li key={item.title} className="rounded-2xl bg-white p-6 shadow-sm">
+                <h3 className="font-heading text-2xl font-semibold text-forest">{item.title}</h3>
+                <p className="mt-2 text-ink">{item.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-cream py-16 md:py-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-heading text-3xl font-semibold text-forest sm:text-4xl">
+            What does Kim ask of patients?
+          </h2>
+          <p className="mt-4 max-w-3xl text-lg text-ink">
+            Care is a partnership. Kim provides guidance, education and support,
+            and patients take an active part, including booking follow-ups{" "}
+            {SITE.process.refillLeadTime}.
+          </p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {PRACTICE.partnership.map((item) => (
+              <li key={item.title} className="rounded-2xl bg-white p-6 shadow-sm">
+                <h3 className="font-heading text-2xl font-semibold text-forest">{item.title}</h3>
+                <p className="mt-2 text-ink">{item.description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

@@ -2,8 +2,8 @@ import type { GeoPage } from "../types";
 import { COSTS, OFFERINGS, usd } from "@/lib/site";
 
 /**
- * Sandy — east-side Salt Lake County, close enough to the South Jordan anchor
- * for real proximity weight.
+ * Sandy — east-side Salt Lake County, a short drive north of the Lehi
+ * anchor.
  *
  * Its distinct job: preparation and discretion. This is the page that answers
  * "what do I bring to a first call, and does anyone have to know I went?" —
@@ -100,7 +100,7 @@ export const sandy: GeoPage = {
     {
       question: "Is Sandy inside the service area?",
       answer:
-        "Yes. Kim Yadon, FNP-C is licensed in Utah and sees patients anywhere in the state. The practice is based in South Jordan, but because all consultations are virtual, distance from there has no bearing on scheduling, cost, or the care itself.",
+        "Yes. Kim Yadon, FNP-C is licensed in Utah and sees patients anywhere in the state. The practice is based in Lehi, but because all consultations are virtual, distance from there has no bearing on scheduling, cost, or the care itself.",
     },
   ],
 

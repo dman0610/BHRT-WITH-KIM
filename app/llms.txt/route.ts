@@ -82,7 +82,7 @@ requiring in-person examination or mental-health care are referred out.
   included and are billed separately by the lab.
 - ${OFFERINGS.newPatient.label}: ${usd(OFFERINGS.newPatient.price ?? 0)}. Covers the first two visits:
   an initial virtual visit of about ${OFFERINGS.newPatient.durationMinutes} minutes and a follow-up about
-  12 weeks later, plus messaging through the secure patient portal.
+  2½ months later, plus messaging through the secure patient portal.
 - ${OFFERINGS.followUp.label}s after that: ${usd(OFFERINGS.followUp.price ?? 0)} each, typically ${SITE.process.followUpCadence}.
 - Labs: typically ${usd(COSTS.labs.low)} to ${usd(COSTS.labs.high)}, billed by the lab, depending on the tests ordered.
 - Medications: billed by the pharmacy. Estimated ${COSTS.medications.supplyDays}-day costs:

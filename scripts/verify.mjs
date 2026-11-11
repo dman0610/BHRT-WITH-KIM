@@ -567,13 +567,13 @@ section("Nav contrast (pre-hydration)");
   for (const route of pages) {
     const s = html.get(route);
     const navLinks = [
-      ...s.matchAll(/class="relative px-3 py-2 text-sm font-medium transition-colors ([a-z-]+)/g),
+      ...s.matchAll(/class="nav-link (text-[a-z-]+)/g),
     ].map((m) => m[1]);
     if (navLinks.length === 0) continue;
     checked++;
     for (const cls of new Set(navLinks)) {
-      if (cls !== "text-bark")
-        fail(route, `nav link renders "${cls}" pre-hydration — must be text-bark`);
+      if (cls !== "text-ink")
+        fail(route, `nav link renders "${cls}" pre-hydration — must be text-ink`);
     }
     // The backdrop must not be conditionally transparent.
     if (/z-\[25\][^"]*opacity-0/.test(s))
@@ -745,37 +745,42 @@ section("Entity facts on the page");
 }
 
 // ── 8b. decorative side vines ──────────────────────────────────────────────
-section("Decorative side vines");
+section("Decorative vines");
 {
+  /*
+    Since 2026-11-11 the vine lives inside the homepage hero only (it used to
+    climb every page). Three properties keep it safe and are easy to lose in a
+    refactor:
+      - aria-hidden, so it never reaches assistive technology
+      - pointer-events-none, so it can never swallow a click on a CTA
+      - the lg gate, so it is absent on phones and tablets
+    And it must sit inside the hero, so it cannot cross into other sections.
+  */
   const home = html.get("/index") ?? html.get("/");
-  if (!home) {
-    fail("/", "homepage HTML not found");
-  } else {
-    /*
-      The vine is purely decorative and sits in the gutter, painted OVER the
-      section backgrounds. Three properties keep that safe, and all three are
-      easy to lose in a refactor:
-        - aria-hidden, so it never reaches assistive technology
-        - pointer-events-none, so it can never swallow a click on a CTA
-        - the xl gate, so it is absent where there is no gutter to hold it
-    */
-    const wrapper = home.match(
-      /<div aria-hidden="true" class="([^"]*pointer-events-none[^"]*)"/
-    );
-    if (!wrapper) fail("/", "side-vine wrapper missing or no longer aria-hidden");
+  let vineFailures = 0;
+  const vfail = (msg) => { vineFailures++; fail("/", msg); };
+  if (!home) vfail("homepage HTML not found");
+  else {
+    const tag = (home.match(/<div[^>]*data-decor="vines"[^>]*>/) || [])[0];
+    if (!tag) vfail("decorative vine wrapper missing");
     else {
-      const cls = wrapper[1];
-      if (!cls.includes("pointer-events-none"))
-        fail("/", "side vines are not pointer-events-none");
-      if (!cls.includes("xl:block") || !cls.includes("hidden"))
-        fail("/", "side vines are not gated to xl and above");
+      if (!/aria-hidden="true"/.test(tag)) vfail("vines are not aria-hidden");
+      const cls = (tag.match(/class="([^"]*)"/) || [])[1] || "";
+      if (!cls.includes("pointer-events-none")) vfail("vines are not pointer-events-none");
+      if (!/\bhidden\b/.test(cls) || !cls.includes("lg:block")) vfail("vines are not gated to lg and above");
+      const before = home.slice(0, home.indexOf(tag));
+      const sectionOpen = before.lastIndexOf("<section");
+      if (sectionOpen < 0 || before.lastIndexOf("</section>") > sectionOpen)
+        vfail("vines are not inside the hero section");
     }
-    // Decoration must contribute no words to the page.
-    const text = prose(home);
-    if (/vine|tendril|root flourish/i.test(text))
-      fail("/", "decorative vine is contributing text content");
+    for (const route of pages) {
+      if (route !== "/index" && /data-decor="vines"/.test(html.get(route)))
+        fail(route, "decorative vines outside the homepage hero");
+    }
+    if (/vine|tendril|root flourish/i.test(prose(home)))
+      vfail("decorative vine is contributing text content");
   }
-  console.log("  aria-hidden, pointer-events-none, xl-gated, no text contributed");
+  if (!vineFailures) console.log("  hero only, aria-hidden, pointer-events-none, lg-gated, no text contributed");
 }
 
 // ── 9. sitemap ─────────────────────────────────────────────────────────────
@@ -941,22 +946,19 @@ section("Internal link reachability");
 section("Colour token contrast");
 {
   /*
-    `--color-clay-text` was introduced in Phase 1 to fix body copy that failed
-    WCAG AA, and it was measured against `stone` — where it passed at 4.56:1,
-    twelve hundredths over the line. It is used on every light surface, and on
-    the tinted panels it failed anyway: 4.29:1 on `mist`, 4.35:1 on the
-    lavender tint, 4.36:1 on the peach tint. Seven of seventeen audited pages
-    failed their body text, including the contact details on /contact.
+    The palette was unified on 2026-11-11 to seven tokens (globals.css).
+    Every text/background pair the site actually paints is asserted here, so
+    a token edit that breaks WCAG AA fails the build instead of waiting for
+    someone to run Lighthouse on the right page.
 
-    The lesson is not "that hex was wrong". It is that a single-background
-    measurement does not generalise, and nothing in the build caught it. So
-    the token values are asserted here against EVERY background they are
-    painted on — cheap, static, and it fails the build rather than waiting for
-    someone to think to run Lighthouse on the right page.
+    History worth keeping: the old body-text token passed on one background
+    by twelve hundredths and failed on three others, because it was measured
+    against one surface only. A single-background measurement does not
+    generalise — hence the full list.
 
-    Opacity variants (text-bark/75 and friends) are not covered by this; they
-    are composites resolved at paint time. Those are held by the Lighthouse
-    sweep recorded in docs/09-DESIGN-SYSTEM.md.
+    Opacity variants (text-ink/80, text-cream/90) are composites resolved at
+    paint time and are not covered here; docs/09-DESIGN-SYSTEM.md records the
+    measured ones. Rule there: never below /85 for text.
   */
   const css = fs.readFileSync(path.join(ROOT, "app/globals.css"), "utf8");
   const token = (name) => {
@@ -967,7 +969,6 @@ section("Colour token contrast");
     }
     return m[1];
   };
-
   const srgb = (hex) =>
     [1, 3, 5].map((i) => {
       const c = parseInt(hex.slice(i, i + 2), 16) / 255;
@@ -982,59 +983,75 @@ section("Colour token contrast");
     return (hi + 0.05) / (lo + 0.05);
   };
 
-  /*
-    Every light surface body copy is painted on. The two tints are `mist` and
-    `peach` laid over `stone` at low alpha by section wrappers — hard-coded as
-    the composites Lighthouse actually measured, because the alpha lives in
-    Tailwind classes rather than in a token.
-  */
-  const LIGHT_SURFACES = {
-    white: "#FFFFFF",
-    stone: token("stone"),
-    mist: token("mist"),
-    "lavender tint": "#F1ECEE",
-    "peach tint": "#F7EBE8",
-  };
-
   const AA = 4.5;
-  let worstName = "";
+  const WHITE = "#FFFFFF";
+  const PAIRS = [
+    ["ink", "cream"], ["ink", "mint"], ["ink", WHITE],
+    ["forest", "cream"], ["forest", "mint"], ["forest", WHITE],
+    ["on-gold", "gold"], ["on-gold", "gold-hover"],
+    ["cream", "forest"], ["cream", "forest-deep"],
+    ["gold", "forest-deep"], // footer link hover — never on plain forest (4.09:1)
+    ["success-on-dark", "forest-deep"], ["error-on-dark", "forest-deep"],
+    ["error", WHITE], ["error", "cream"],
+  ];
   let worst = Infinity;
-
-  for (const [bgName, bg] of Object.entries(LIGHT_SURFACES)) {
-    const r = ratio(token("clay-text"), bg);
-    if (r < worst) [worst, worstName] = [r, bgName];
-    if (r < AA)
-      fail(
-        "globals.css",
-        `--color-clay-text is ${r.toFixed(2)}:1 on ${bgName} — WCAG AA needs ${AA}:1 for body text`
-      );
+  let worstPair = "";
+  for (const [fg, bg] of PAIRS) {
+    const r = ratio(token(fg), bg.startsWith("#") ? bg : token(bg));
+    const label = `${fg} on ${bg.startsWith("#") ? "white" : bg}`;
+    if (r < worst) [worst, worstPair] = [r, label];
+    if (r < AA) fail("globals.css", `${label} is ${r.toFixed(2)}:1 — WCAG AA needs ${AA}:1`);
   }
 
-  /* Status colours in the footer newsletter form sit on `bark`, not on a page. */
-  const bark = token("bark");
-  for (const name of ["success-on-dark", "error-on-dark"]) {
-    const r = ratio(token(name), bark);
-    if (r < AA)
-      fail("globals.css", `--color-${name} is ${r.toFixed(2)}:1 on bark — needs ${AA}:1`);
-  }
-
-  /* `error` is read on white cards and on its own /10 tint in the contact form. */
-  for (const [bgName, bg] of [["white", "#FFFFFF"], ["stone", token("stone")]]) {
-    const r = ratio(token("error"), bg);
-    if (r < AA)
-      fail("globals.css", `--color-error is ${r.toFixed(2)}:1 on ${bgName} — needs ${AA}:1`);
-  }
-
-  /* `clay` is decorative by decree. Assert it never becomes a text colour. */
+  /* Retired colours must not come back through a class name. */
+  const RETIRED = /class="[^"]*\b(?:text|bg|border|ring|from|to|via|fill|stroke)-(moss|sage|stone|mist|bark|clay|clay-text|lavender|peach|bloom|sunlight)\b/;
   for (const route of pages) {
-    if (/class="[^"]*\btext-clay\b(?!-text)/.test(html.get(route)))
-      fail(route, "uses text-clay for text — decorative only, use text-clay-text");
+    const m = html.get(route).match(RETIRED);
+    if (m) fail(route, `uses retired colour token "${m[1]}"`);
   }
 
-  if (failures === 0)
-    console.log(
-      `  clay-text worst case ${worst.toFixed(2)}:1 (on ${worstName}); status colours pass on bark`
-    );
+  console.log(`  ${PAIRS.length} pairs pass AA; worst ${worst.toFixed(2)}:1 (${worstPair}); no retired tokens`);
+}
+
+section("Calls to action");
+{
+  /*
+    One label per action (2026-11-11). Five variants of the free-call button
+    had drifted in, so the old ones are asserted gone from every page —
+    header and footer included, which is why this reads the raw HTML.
+
+    And gold means "book": any element filled gold must be a link into /book.
+  */
+  const OLD = /\bBook (?:Free Consult|Your Free Consultation|a Free Consultation|a Free Call|the free call|the Free Call)\b|\bTake the Free Quiz\b|\bmature women\b/i;
+  const visible = (src) =>
+    src.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  let golds = 0;
+  for (const route of pages) {
+    const src = html.get(route);
+    const m = visible(src).match(OLD);
+    if (m) fail(route, `retired CTA wording "${m[0]}"`);
+    for (const t of src.matchAll(/<([a-z]+)\b[^>]*class="[^"]*\bbg-gold(?!-)[^"]*"[^>]*>/g)) {
+      golds++;
+      const href = (t[0].match(/href="([^"]*)"/) || [])[1];
+      if (t[1] !== "a" || !href || !href.startsWith("/book"))
+        fail(route, `gold fill on something that is not a booking link: ${t[0].slice(0, 90)}`);
+    }
+  }
+  console.log(`  no retired CTA labels; ${golds} gold elements, all booking links`);
+}
+
+section("Package timing");
+{
+  /*
+    Kim moved the package's second visit from "about 12 weeks" to "about 2½
+    months" on 2026-11-11. The old figure sat in nine files; any that
+    survives is a published schedule the practice does not follow.
+  */
+  for (const route of pages) {
+    const m = prose(html.get(route)).match(/\b12[- ]weeks?\b|\btwelve weeks\b/i);
+    if (m) fail(route, `stale package timing "${m[0]}" — read OFFERINGS.newPatient.secondVisitAfter`);
+  }
+  console.log(`  ${pages.length} pages carry the current package timing`);
 }
 
 // -- 6d. sitemap dates track real content changes -------------------------

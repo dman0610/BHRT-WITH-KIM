@@ -1,11 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV_LINKS } from "@/lib/constants";
-import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { CTA_LABELS, LEARN_LINKS, NAV_ITEMS } from "@/lib/constants";
+import { SITE } from "@/lib/site";
+import CtaLink from "@/components/ui/CtaLink";
+import { ctaCompact } from "@/components/ui/cta";
 
 /**
  * Site header.
@@ -15,32 +17,36 @@ import { Button } from "@/components/ui/button";
  * ─────────────────────────────────────────────────────────────────────────
  *
  * This previously floated transparently over the hero and chose its text
- * colour at render time:
+ * colour at render time from `usePathname()`. That shipped white links on the
+ * cream homepage in production, where they were invisible: `usePathname()`
+ * HAS NO VALUE IN VERCEL'S SERVER RENDER, so the prerendered HTML took the
+ * wrong branch while local builds looked fine.
  *
- *     const isHome = pathname === "/";
- *     const textClass = backdropVisible || isHome ? "text-ink" : "text-white";
+ * ANY design where contrast depends on the route, the scroll position, or
+ * hydration has an unsafe state, and sooner or later it ships. A permanent
+ * backdrop has exactly one state: ink on cream, 11.24:1, identical with
+ * JavaScript off. `npm run verify` asserts it ("Nav contrast").
  *
- * That shipped white links on the cream homepage in production, where they
- * were invisible. `usePathname()` HAS NO VALUE IN VERCEL'S SERVER RENDER, so
- * `isHome` was false in the prerendered HTML — while resolving correctly in a
- * local build, which is why it never showed up before launch. The giveaway was
- * the active-link underline missing from "Home" on the live page.
- *
- * The lesson is not "fix isHome". It is that ANY design where contrast depends
- * on knowing the route, the scroll position, or hydration has an unsafe state,
- * and sooner or later it ships. A permanent backdrop has exactly one state:
- * bark on stone, 11.24:1, AA at every size, identical with JavaScript off.
- *
- * Scroll now only deepens the shadow. Nothing about legibility depends on it.
+ * Layout (2026-11-11): five items, a Learn menu, and a gold booking button.
+ * Below lg the bar shows the wordmark, a compact gold "Book free call" and the
+ * menu button — the booking action is never more than one tap away on a phone,
+ * which it was not when the header showed only a hamburger.
  */
+const linkClass = "nav-link text-ink relative inline-flex min-h-12 items-center px-3 text-sm font-semibold transition-colors hover:text-forest";
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  /*
-    Kept ONLY for the active-link underline, which is decorative. If it is
-    momentarily wrong before hydration nobody is harmed — unlike contrast.
-  */
-  const pathname = usePathname();
+  const [learnOpen, setLearnOpen] = useState(false);
+  const learnRef = useRef<HTMLDivElement>(null);
+  const learnButtonRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  /* Decorative only (active underline). Wrong before hydration harms nobody. */
+  const pathname = usePathname() ?? "";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -49,132 +55,227 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock body scroll when mobile nav is open
+  // Lock body scroll while the drawer is open; Escape closes it.
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+    };
   }, [mobileOpen]);
 
-  // One state, always safe. See the note above before changing this.
-  const textClass = "text-ink";
+  // Learn menu: Escape returns focus to its button; a click outside closes it.
+  useEffect(() => {
+    if (!learnOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setLearnOpen(false);
+        learnButtonRef.current?.focus();
+      }
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (!learnRef.current?.contains(e.target as Node)) setLearnOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [learnOpen]);
+
+  const learnActive = LEARN_LINKS.some((l) => isActive(pathname, l.href));
+  const underline =
+    "after:absolute after:bottom-2 after:left-3 after:right-3 after:h-0.5 after:rounded-full after:bg-forest";
 
   return (
     <>
-      {/* Skip to content */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-forest focus:text-white focus:px-4 focus:py-2 focus:rounded-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-forest focus:text-cream focus:px-4 focus:py-2 focus:rounded-lg"
       >
         Skip to content
       </a>
 
-      {/*
-        Always rendered and always opaque. Scroll only deepens the shadow —
-        legibility never depends on it, on JavaScript, or on the route.
-      */}
+      {/* Always rendered, always opaque. Scroll only deepens the shadow. */}
       <div
         aria-hidden="true"
-        className={`fixed top-0 left-0 right-0 z-[25] h-16 md:h-20 bg-cream/95 backdrop-blur-sm transition-shadow duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-[25] h-16 lg:h-20 bg-cream/95 backdrop-blur-sm transition-shadow duration-300 ${
           scrolled ? "shadow-md" : "shadow-sm"
         }`}
       />
 
-      {/* Buttons layer — always visible and clickable */}
       <nav
-        className="fixed top-0 left-0 right-0 z-[50]"
-        role="navigation"
+        className="fixed top-0 left-0 right-0 z-[50] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"
         aria-label="Main navigation"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between md:h-20">
-            {/* Logo */}
+        <div className="mx-auto max-w-7xl px-3 min-[400px]:px-4 sm:px-6 lg:px-8">
+          <div className="flex h-16 items-center justify-between gap-2 lg:h-20">
             <Link
               href="/"
-              className={`font-heading text-xl font-semibold tracking-wide transition-colors md:text-2xl ${textClass}`}
+              className="font-heading text-lg font-semibold tracking-wide text-forest min-[400px]:text-xl lg:text-2xl"
             >
-              BHRT with Kim
+              {SITE.name}
             </Link>
 
-            {/* Desktop Nav */}
-            <div className="hidden items-center gap-1 md:flex">
-              {NAV_LINKS.map((link) => {
-                const isActive = pathname === link.href;
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`relative px-3 py-2 text-sm font-medium transition-colors ${textClass} hover:text-forest ${
-                      isActive
-                        ? "after:absolute after:bottom-0 after:left-3 after:right-3 after:h-0.5 after:bg-forest after:rounded-full"
-                        : ""
-                    }`}
+            {/* Desktop */}
+            <div className="hidden items-center gap-1 lg:flex">
+              {NAV_ITEMS.map((item) =>
+                "children" in item ? (
+                  <div
+                    key={item.label}
+                    ref={learnRef}
+                    className="relative"
+                    onBlur={(e) => {
+                      // Tabbing out of the menu closes it.
+                      if (!e.currentTarget.contains(e.relatedTarget as Node)) setLearnOpen(false);
+                    }}
                   >
-                    {link.label}
+                    <button
+                      ref={learnButtonRef}
+                      type="button"
+                      className={`${linkClass} gap-1 ${learnActive ? underline : ""}`}
+                      aria-expanded={learnOpen}
+                      aria-controls="learn-menu"
+                      onClick={() => setLearnOpen((o) => !o)}
+                    >
+                      {item.label}
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`size-4 transition-transform ${learnOpen ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    {/*
+                      Hidden with the `hidden` attribute, not unmounted, so the
+                      three links stay in the server-rendered HTML.
+                    */}
+                    <ul
+                      id="learn-menu"
+                      hidden={!learnOpen}
+                      className="absolute left-0 top-full mt-1 min-w-48 rounded-xl border border-forest/15 bg-white p-2 shadow-lg"
+                    >
+                      {item.children.map((child) => (
+                        <li key={child.href}>
+                          <Link
+                            href={child.href}
+                            onClick={() => setLearnOpen(false)}
+                            className={`flex min-h-12 items-center rounded-lg px-4 text-sm font-semibold transition-colors hover:bg-mint ${
+                              isActive(pathname, child.href) ? "text-forest" : "text-ink"
+                            }`}
+                          >
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`${linkClass} ${isActive(pathname, item.href) ? underline : ""}`}
+                  >
+                    {item.label}
                   </Link>
-                );
-              })}
-              <Link href="/book" className="ml-3">
-                <Button className="bg-forest text-white rounded-full px-5 hover:bg-forest transition-colors">
-                  Book Free Consult
-                </Button>
-              </Link>
+                )
+              )}
+              <CtaLink href={SITE.booking.path} className={`ml-3 ${ctaCompact}`}>
+                {CTA_LABELS.short}
+              </CtaLink>
             </div>
 
-            {/* Mobile Hamburger */}
-            <button
-              className={`md:hidden p-2 ${textClass}`}
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileOpen}
-            >
-              {mobileOpen ? <X className="size-6" /> : <Menu className="size-6" />}
-            </button>
+            {/* Below lg: compact booking button + menu */}
+            <div className="flex items-center gap-1.5 lg:hidden">
+              <CtaLink href={SITE.booking.path} className={`${ctaCompact} px-3.5 min-[400px]:px-4`}>
+                {CTA_LABELS.short}
+              </CtaLink>
+              <button
+                ref={menuButtonRef}
+                type="button"
+                className="inline-flex size-12 items-center justify-center rounded-full text-ink"
+                onClick={() => setMobileOpen((o) => !o)}
+                aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-menu"
+              >
+                {mobileOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+              </button>
+            </div>
           </div>
         </div>
       </nav>
 
-      {/* Mobile Drawer */}
+      {/* Mobile drawer. `inert` while closed so its links leave the tab order. */}
       <div
-        className={`fixed inset-0 z-40 transition-opacity duration-300 md:hidden ${
+        className={`fixed inset-0 z-40 transition-opacity duration-300 lg:hidden ${
           mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
+        inert={!mobileOpen}
       >
-        {/* Backdrop */}
         <div
           className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
           onClick={() => setMobileOpen(false)}
           aria-hidden="true"
         />
-
-        {/* Panel */}
-        <div
-          className={`absolute top-0 right-0 h-full w-72 bg-cream shadow-2xl transform transition-transform duration-300 ease-out ${
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile navigation"
+          className={`absolute top-0 right-0 h-full w-80 max-w-[85vw] overflow-y-auto bg-cream shadow-2xl transition-transform duration-300 ease-out ${
             mobileOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <div className="flex flex-col pt-20 px-6">
-            {NAV_LINKS.map((link) => {
-              const isActive = pathname === link.href;
-              return (
+          <div className="flex flex-col px-6 pt-20 pb-10">
+            {NAV_ITEMS.map((item) =>
+              "children" in item ? (
+                <div key={item.label} className="border-b border-ink/10 py-3">
+                  {/* A group label, not a heading — the drawer sits outside the page outline. */}
+                  <p className="eyebrow text-forest">{item.label}</p>
+                  <ul className="mt-1">
+                    {item.children.map((child) => (
+                      <li key={child.href}>
+                        <Link
+                          href={child.href}
+                          onClick={() => setMobileOpen(false)}
+                          className={`flex min-h-12 items-center pl-3 text-lg font-semibold ${
+                            isActive(pathname, child.href) ? "text-forest" : "text-ink"
+                          }`}
+                        >
+                          {child.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
                 <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`py-3 text-lg font-medium border-b border-ink/10 transition-colors ${
-                    isActive ? "text-forest" : "text-ink hover:text-forest"
-                  }`}
+                  key={item.href}
+                  href={item.href}
                   onClick={() => setMobileOpen(false)}
+                  className={`flex min-h-14 items-center border-b border-ink/10 text-lg font-semibold ${
+                    isActive(pathname, item.href) ? "text-forest" : "text-ink"
+                  }`}
                 >
-                  {link.label}
+                  {item.label}
                 </Link>
-              );
-            })}
-            <Link href="/book" className="mt-6" onClick={() => setMobileOpen(false)}>
-              <Button className="w-full bg-forest text-white rounded-full py-3 hover:bg-forest transition-colors">
-                Book Free Consult
-              </Button>
-            </Link>
+              )
+            )}
+            <CtaLink
+              href={SITE.booking.path}
+              className="mt-6 w-full"
+              onClick={() => setMobileOpen(false)}
+            >
+              {CTA_LABELS.primary}
+            </CtaLink>
           </div>
-        </div>
+        </nav>
       </div>
     </>
   );
