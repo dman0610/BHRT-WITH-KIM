@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BadgeCheck, Phone, Receipt, Video } from "lucide-react";
+import { Award, BadgeCheck, Phone, Video } from "lucide-react";
 import Icon from "@/components/ui/Icon";
 import CtaLink from "@/components/ui/CtaLink";
 import { CTA_LABELS } from "@/lib/constants";
@@ -25,14 +25,18 @@ const CARE_AREAS = [
 ] as const;
 
 /*
-  Four checkable facts, each traceable to lib/site.ts. "No office visits":
+  Four checkable facts, each traceable to lib/site.ts. "Pricing posted" gave
+  way to WorldLink on 2026-11-28 (the trust strip below says "Transparent
+  pricing"). "No office visits":
   every appointment is virtual; the one in-person step is a LabCorp draw,
   which the How-it-works section states.
 */
 const PROOF = [
   { label: "Board-certified FNP-C", icon: BadgeCheck },
   { label: `Free ${OFFERINGS.freeConsult.durationMinutes}-minute call`, icon: Phone },
-  { label: "Pricing posted", icon: Receipt },
+  // Kim completed all three parts of WorldLink Medical's training, Nov 2026.
+  // "Trained", never "certified" — see SITE.provider.worldLink.
+  { label: "WorldLink Medical trained", icon: Award },
   { label: "No office visits", icon: Video },
 ] as const;
 

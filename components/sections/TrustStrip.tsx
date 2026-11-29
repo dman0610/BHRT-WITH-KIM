@@ -1,5 +1,4 @@
-import { BadgeCheck, MapPin, Phone, Receipt } from "lucide-react";
-import { OFFERINGS } from "@/lib/site";
+import { Award, BadgeCheck, MapPin, Receipt } from "lucide-react";
 
 /**
  * Slim proof strip under the hero. Replaces the full-width WorldLink Medical
@@ -7,13 +6,16 @@ import { OFFERINGS } from "@/lib/site";
  * and the /about credentials.
  *
  * Every item is a checkable fact from lib/site.ts: FNP-C board certification,
- * a statewide Utah licence (#308855-4405, public on Utah DOPL), the free
- * 15-minute call, and prices published on /services and /bhrt-cost-utah.
+ * a statewide Utah licence (#308855-4405, public on Utah DOPL), her listing in
+ * WorldLink Medical's practitioner directory, and prices published on
+ * /services and /bhrt-cost-utah.
  */
 const ITEMS = [
   { label: "Board-certified FNP-C", icon: BadgeCheck },
   { label: "Licensed statewide in Utah", icon: MapPin },
-  { label: `Free ${OFFERINGS.freeConsult.durationMinutes}-minute call`, icon: Phone },
+  // An outside organisation naming her (2026-11-28). The free call is already
+  // in the hero's proof row directly above, so it gave up this slot.
+  { label: "Listed in WorldLink Medical's directory", icon: Award },
   { label: "Transparent pricing", icon: Receipt },
 ] as const;
 

@@ -30,6 +30,8 @@ function body(): string {
   return `# ${SITE.name}
 
 > ${SITE.entityStatement}
+>
+> ${provider.worldLink.summary}
 
 ## Provider
 ${provider.fullName} — ${provider.jobTitle}
@@ -50,7 +52,8 @@ ${provider.education.map((e) => `- ${e.credential}, ${e.institution}, ${e.year}`
 ${provider.certifications.map((c) => `- ${c.name}, ${c.issuer}, ${c.since}–present`).join("\n")}
 
 ## Hormone and menopause training (continuing education, not certifications)
-${provider.hormoneTraining
+${provider.worldLink.directoryUrl ? `WorldLink Medical practitioner directory listing: ${provider.worldLink.directoryUrl}
+` : ""}${provider.hormoneTraining
   .filter((t) => t.completed)
   .map((t) => `- ${t.provider}: ${t.title} (${t.date})`)
   .join("\n")}

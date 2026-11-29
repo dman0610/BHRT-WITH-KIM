@@ -27,7 +27,7 @@ export default function HomeFaq() {
     {
       question: "Who provides the care?",
       paragraphs: [
-        `${provider.fullName}, a board-certified family nurse practitioner with a Master of Science in Nursing from ${msn.institution} (${msn.year}). She is a ${cdces.name} and has completed BHRT training through WorldLink Medical. Her ${provider.licenseState} license (#${provider.licenseNumber}) and NPI (${provider.npi}) are public records anyone can check.`,
+        `${provider.fullName}, a board-certified family nurse practitioner with a Master of Science in Nursing from ${msn.institution} (${msn.year}). She is a ${cdces.name}, has completed all three parts of WorldLink Medical's Optimal Medicine Training in BHRT, and is listed in WorldLink Medical's practitioner directory. Her ${provider.licenseState} license (#${provider.licenseNumber}) and NPI (${provider.npi}) are public records anyone can check.`,
       ],
       extra: (
         <Link href="/about#verify" className="inline-flex min-h-12 items-center font-semibold text-forest underline underline-offset-4 hover:text-forest-deep">

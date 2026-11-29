@@ -83,11 +83,27 @@ Kim has not taken, so the site must never say "WorldLink certified".
 |---|---|---|
 | May 2026 | WorldLink Medical | Optimal Medicine Training: Building the BHRT Foundation |
 | October 2026 | WorldLink Medical | Optimal Medicine Training: Navigate Hormone Complexities |
-| November 2026 | WorldLink Medical | Optimal Medicine Training: Resolve Chronic Disease — completed; published since 2026-11-11 |
+| November 2026 | WorldLink Medical | Optimal Medicine Training: Resolve Chronic Disease — the third and final part; completion confirmed by Dallin 2026-11-28 |
 | September 2026 | Rachel Rubin, MD | Hormone Therapy Summer Series |
 | October 2025 | American Association of Nurse Practitioners | Hormones for Vasomotor Symptoms of Menopause: A Primer for the Primary Care Providers |
 | October 2025 | The Elite Nurse Practitioner | Beyond Medication: Hashimoto's Through the Lens of Functional Medicine |
 | September 2025 | American Academy of Anti-Aging Medicine (A4M) | Endocrine Balance & BHRT Symposium |
+
+### WorldLink Medical practitioner directory — confirmed by Dallin 2026-11-28
+
+Kim has completed **all three parts** of WorldLink Medical's Optimal Medicine
+Training and is **listed in WorldLink Medical's practitioner directory**. An
+outside organisation naming her is the strongest third-party authority signal
+the practice has, so it is published early everywhere crawlers read:
+`/llms.txt` (directly under the entity statement), the homepage hero proof
+row and trust strip, the top of `/about`, `/about#verify`, Meet Kim, and
+the homepage FAQ. Single source: `SITE.provider.worldLink`.
+
+- Wording is **"trained" / "listed"**, never "certified" (the exam is separate).
+- **The listing URL is not recorded yet.** worldlinkmedical.com refuses
+  automated requests, so it could not be read or verified. Paste it into
+  `SITE.provider.worldLink.directoryUrl`; that adds a "View the listing" link
+  on `/about#verify` and the URL to `Person.sameAs`.
 
 **Spelling:** the company is **WorldLink Medical** (capital L). The site had
 "Worldlink" in four places until 2026-11-05; `npm run verify` now fails on it.
@@ -100,7 +116,7 @@ the site uses Kim's titles as given.
 1. `Board Certified Family Nurse Practitioner (FNP-C)`
 2. `Master of Science in Nursing, Family Nurse Practitioner — Indiana State University`
 3. `Certified Diabetes Care and Education Specialist (CDCES)`
-4. `Trained in BHRT through WorldLink Medical`
+4. `Completed WorldLink Medical's three-part Optimal Medicine Training in BHRT (2026)`
 5. `Trained in Functional Medicine`
 
 These live in `SITE.provider.credentials` in [lib/site.ts](../lib/site.ts) (moved out of JSX in Phase 1), so `/about`, `Person` schema, `/llms.txt`, and page bylines all read the same array. Edit them there and nowhere else.

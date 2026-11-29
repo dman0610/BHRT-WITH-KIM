@@ -64,6 +64,10 @@ export default function AboutPage() {
           <p className="mt-6 text-lg text-cream/90 max-w-2xl mx-auto leading-relaxed">
             {SITE.entityStatement}
           </p>
+          {/* Third-party standing first, where crawlers and visitors read (2026-11-28). */}
+          <p className="mt-4 text-lg font-semibold text-cream max-w-2xl mx-auto leading-relaxed">
+            {SITE.provider.worldLink.summary}
+          </p>
           <p className="mt-4 text-base text-cream/90 max-w-2xl mx-auto leading-relaxed">
             The woman behind the mission — and the reason this practice exists.
           </p>
@@ -274,9 +278,11 @@ export default function AboutPage() {
               What training does Kim have in hormone therapy?
             </h2>
             <p className="text-ink text-lg leading-relaxed mb-8">
-              {SITE.provider.fullName} has completed bioidentical hormone therapy
-              training through WorldLink Medical&apos;s Optimal Medicine Training
-              series, along with menopause and hormone education from{" "}
+              {SITE.provider.fullName} has completed all three parts of WorldLink
+              Medical&apos;s Optimal Medicine Training in bioidentical hormone
+              therapy, finishing in {SITE.provider.worldLink.completed}, and is
+              listed in WorldLink Medical&apos;s practitioner directory. She has
+              also completed menopause and hormone education from{" "}
               {trainingProviders}. These are continuing-education programs,
               completed on top of her national board certification as a family
               nurse practitioner.
@@ -389,6 +395,27 @@ export default function AboutPage() {
                   >
                     View the record in the national NPI registry
                   </a>
+                </dd>
+              </div>
+              <div className="py-5 sm:grid sm:grid-cols-3 sm:gap-4">
+                <dt className="font-medium text-ink">WorldLink Medical</dt>
+                <dd className="mt-1 text-ink sm:col-span-2 sm:mt-0">
+                  Completed all three parts of the Optimal Medicine Training,{" "}
+                  {SITE.provider.worldLink.completed}. Listed in WorldLink
+                  Medical&apos;s practitioner directory.
+                  {SITE.provider.worldLink.directoryUrl && (
+                    <>
+                      {" "}
+                      <a
+                        href={SITE.provider.worldLink.directoryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-forest underline underline-offset-4 hover:text-forest-deep transition-colors"
+                      >
+                        View the listing
+                      </a>
+                    </>
+                  )}
                 </dd>
               </div>
               {SITE.provider.certifications.map((c) => (

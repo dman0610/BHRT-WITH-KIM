@@ -20,7 +20,8 @@ export default function MeetKim() {
     "Board-certified family nurse practitioner (FNP-C)",
     `Master of Science in Nursing, ${msn.institution} (${msn.year})`,
     cdces.name,
-    "BHRT training through WorldLink Medical",
+    "Completed all three parts of WorldLink Medical's Optimal Medicine Training in BHRT",
+    "Listed in WorldLink Medical's practitioner directory",
     `Based in ${contact.city}; sees patients statewide by virtual visit`,
   ];
 

@@ -180,6 +180,8 @@ export function personSchema() {
     */
     sameAs: [
       SITE.provider.npiRegistryUrl,
+      // Her WorldLink Medical directory listing, once its URL is recorded.
+      ...(SITE.provider.worldLink.directoryUrl ? [SITE.provider.worldLink.directoryUrl] : []),
       SITE.social.facebook,
       SITE.social.instagram,
     ],

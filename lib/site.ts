@@ -200,7 +200,7 @@ export const SITE = {
       "Board Certified Family Nurse Practitioner (FNP-C)",
       "Master of Science in Nursing, Family Nurse Practitioner — Indiana State University",
       "Certified Diabetes Care and Education Specialist (CDCES)",
-      "Trained in BHRT through WorldLink Medical",
+      "Completed WorldLink Medical's three-part Optimal Medicine Training in BHRT (2026)",
       "Trained in Functional Medicine",
     ],
 
@@ -237,8 +237,8 @@ export const SITE = {
      * WorldLink's certification is a separate exam she has not taken, so the
      * site must never say "WorldLink certified".
      *
-     * `completed: false` items are not rendered. Part III finishes the weekend
-     * of 2026-11-07 — flip it then, and run `npm run stamp`.
+     * `completed: false` items are not rendered. All three WorldLink parts are
+     * complete as of November 2026 (Part III confirmed by Dallin 2026-11-28).
      */
     hormoneTraining: [
       { provider: "WorldLink Medical", title: "Optimal Medicine Training: Building the BHRT Foundation", date: "May 2026", completed: true },
@@ -249,6 +249,29 @@ export const SITE = {
       { provider: "The Elite Nurse Practitioner", title: "Beyond Medication: Hashimoto's Through the Lens of Functional Medicine", date: "October 2025", completed: true },
       { provider: "American Academy of Anti-Aging Medicine (A4M)", title: "Endocrine Balance & BHRT Symposium", date: "September 2025", completed: true },
     ],
+    /**
+     * WorldLink Medical, confirmed by Dallin 2026-11-28: Kim has completed the
+     * third and final part of the Optimal Medicine Training, and she now appears
+     * in WorldLink Medical's practitioner directory.
+     *
+     * This is the strongest third-party signal the practice has: an outside
+     * organisation naming her. It is published early wherever crawlers read
+     * (/llms.txt, the homepage hero and trust strip, the top of /about).
+     *
+     * Wording: "trained" and "listed", NEVER "certified". WorldLink's
+     * certification is a separate exam (see hormoneTraining above).
+     *
+     * `directoryUrl` is null until someone pastes the link to her listing —
+     * worldlinkmedical.com refuses automated requests, so it could not be read
+     * and is not guessed. Once set, the listing is linked from /about#verify and
+     * added to Person `sameAs`.
+     */
+    worldLink: {
+      summary:
+        "Kim Yadon, FNP-C has completed all three parts of WorldLink Medical's Optimal Medicine Training in bioidentical hormone therapy (May to November 2026) and is listed in WorldLink Medical's practitioner directory.",
+      completed: "November 2026",
+      directoryUrl: null as string | null,
+    },
     knowsAbout: [
       "Bioidentical hormone replacement therapy",
       "Menopause",
