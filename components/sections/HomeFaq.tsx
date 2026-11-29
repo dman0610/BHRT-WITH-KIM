@@ -30,7 +30,7 @@ export default function HomeFaq() {
         `${provider.fullName}, a board-certified family nurse practitioner with a Master of Science in Nursing from ${msn.institution} (${msn.year}). She is a ${cdces.name} and has completed BHRT training through WorldLink Medical. Her ${provider.licenseState} license (#${provider.licenseNumber}) and NPI (${provider.npi}) are public records anyone can check.`,
       ],
       extra: (
-        <Link href="/about#verify" className="font-semibold text-forest underline underline-offset-4 hover:text-forest-deep">
+        <Link href="/about#verify" className="inline-flex min-h-12 items-center font-semibold text-forest underline underline-offset-4 hover:text-forest-deep">
           Kim&apos;s credentials and how to verify them
         </Link>
       ),
@@ -42,7 +42,7 @@ export default function HomeFaq() {
         `${contact.insurance} Medications and lab fees are not included; lab work is billed separately by the lab and typically costs ${usd(COSTS.labs.low)} to ${usd(COSTS.labs.high)}, depending on the lab and the tests ordered.`,
       ],
       extra: (
-        <Link href="/bhrt-cost-utah" className="font-semibold text-forest underline underline-offset-4 hover:text-forest-deep">
+        <Link href="/bhrt-cost-utah" className="inline-flex min-h-12 items-center font-semibold text-forest underline underline-offset-4 hover:text-forest-deep">
           What BHRT costs in Utah, in full
         </Link>
       ),
@@ -78,7 +78,7 @@ export default function HomeFaq() {
   ];
 
   return (
-    <section className="bg-mint py-16 md:py-24">
+    <section className="bg-cream py-16 md:py-24">
       <JsonLd
         schema={faqSchema(items.map((i) => ({ question: i.question, answer: i.paragraphs.join(" ") })))}
       />

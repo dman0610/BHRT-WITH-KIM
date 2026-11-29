@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "@/components/sections/ContactForm";
-import { SITE } from "@/lib/site";
+import { OFFERINGS, SITE, usd } from "@/lib/site";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import ScrollAnimator from "@/components/layout/ScrollAnimator";
 import JsonLd from "@/components/seo/JsonLd";
@@ -71,7 +71,7 @@ export default function ContactPage() {
                       <p className="text-sm font-medium text-ink">Email</p>
                       <a
                         href={`mailto:${SITE.contact.email}`}
-                        className="text-ink underline-offset-4 hover:text-forest hover:underline transition-colors break-all"
+                        className="inline-flex min-h-11 items-center text-ink underline-offset-4 hover:text-forest hover:underline transition-colors break-all"
                       >
                         {SITE.contact.email}
                       </a>
@@ -83,7 +83,7 @@ export default function ContactPage() {
                       <p className="text-sm font-medium text-ink">Phone</p>
                       <a
                         href={`tel:${SITE.contact.phoneE164}`}
-                        className="text-ink underline-offset-4 hover:text-forest hover:underline transition-colors"
+                        className="inline-flex min-h-11 items-center text-ink underline-offset-4 hover:text-forest hover:underline transition-colors"
                       >
                         {SITE.contact.phone}
                       </a>
@@ -127,15 +127,27 @@ export default function ContactPage() {
                     A free phone consultation to talk through what you&apos;ve
                     been experiencing and ask questions
                   </li>
+                  {/*
+                    Updated 2026-11-28: the plan is agreed in the package's first
+                    visit, not at a follow-up (Kim's package shape, 2026-11-11).
+                  */}
                   <li className="flex gap-2">
                     <span className="text-forest font-bold shrink-0">2.</span>
-                    A lab order at no charge, if testing makes sense as a next
-                    step
+                    <span>
+                      The{" "}
+                      <Link href={`/book/${OFFERINGS.newPatient.slug}`} className="font-semibold text-forest underline underline-offset-4 hover:text-forest-deep">
+                        {OFFERINGS.newPatient.label}
+                      </Link>{" "}
+                      ({usd(OFFERINGS.newPatient.price ?? 0)}): a lab order, then a{" "}
+                      {OFFERINGS.newPatient.durationMinutes}-minute visit to review
+                      your labs and agree a plan together
+                    </span>
                   </li>
                   <li className="flex gap-2">
                     <span className="text-forest font-bold shrink-0">3.</span>
-                    A follow-up visit to review results and build a plan
-                    together
+                    A second visit {OFFERINGS.newPatient.secondVisitAfter} later,
+                    then follow-ups at {usd(OFFERINGS.followUp.price ?? 0)},
+                    typically {SITE.process.followUpCadence}
                   </li>
                 </ul>
                 <CtaLink href="/book" className="mt-5">{CTA_LABELS.primary}</CtaLink>
@@ -162,14 +174,22 @@ export default function ContactPage() {
               ask questions before deciding on anything.
             </p>
             <CtaLink href="/book" className="mt-8">{CTA_LABELS.primary}</CtaLink>
-            <p className="mt-6 text-sm text-ink">
+            <p className="mt-6 text-base text-ink">
               Already know what you need?{" "}
               <Link
-                href="/services"
-                className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium"
+                href={`/book/${OFFERINGS.newPatient.slug}`}
+                className="text-forest underline underline-offset-4 hover:text-forest-deep transition-colors font-semibold"
               >
-                View packages and pricing
+                Book the {OFFERINGS.newPatient.label}
+              </Link>{" "}
+              or{" "}
+              <Link
+                href="/services"
+                className="text-forest underline underline-offset-4 hover:text-forest-deep transition-colors font-semibold"
+              >
+                compare services and pricing
               </Link>
+              .
             </p>
           </div>
         </div>

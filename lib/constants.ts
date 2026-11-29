@@ -1,4 +1,4 @@
-import { OFFERINGS } from "./site";
+import { OFFERINGS, usd } from "./site";
 
 // ─── Calls to action ────────────────────────────────────────
 /**
@@ -31,19 +31,42 @@ export const CTA_LABELS = {
  * symptoms, not the treatment name), so /symptoms leads the Learn group and is
  * also linked from the homepage, the footer and every symptom chip.
  */
-export const LEARN_LINKS = [
+export type NavLink = { label: string; href: string; note?: string };
+export type NavItem = { label: string; href: string } | { label: string; children: readonly NavLink[] };
+
+export const LEARN_LINKS: readonly NavLink[] = [
   { label: "Symptoms", href: "/symptoms" },
   { label: "FAQ", href: "/faq" },
   { label: "Articles", href: "/resources" },
-] as const;
+];
 
-export const NAV_ITEMS = [
+/**
+ * Services & Pricing became a menu on 2026-11-28 so the two paid booking pages
+ * are one click from every page. Before that the header only ever offered the
+ * free call, and someone ready to start care had to find the package on
+ * /services. Prices come from lib/site.ts.
+ */
+export const BOOKING_LINKS: readonly NavLink[] = [
+  { label: "Services & pricing", href: "/services", note: "Everything Kim offers, and every price" },
+  {
+    label: OFFERINGS.newPatient.label,
+    href: `/book/${OFFERINGS.newPatient.slug}`,
+    note: `${usd(OFFERINGS.newPatient.price ?? 0)} · your first two visits`,
+  },
+  {
+    label: "Follow-up visits",
+    href: `/book/${OFFERINGS.followUp.slug}`,
+    note: `${usd(OFFERINGS.followUp.price ?? 0)} · for current patients`,
+  },
+];
+
+export const NAV_ITEMS: readonly NavItem[] = [
   { label: "About", href: "/about" },
-  { label: "Services & Pricing", href: "/services" },
+  { label: "Services & Pricing", children: BOOKING_LINKS },
   { label: "Learn", children: LEARN_LINKS },
   { label: "Quiz", href: "/quiz" },
   { label: "Contact", href: "/contact" },
-] as const;
+];
 
 // ─── Symptoms ───────────────────────────────────────────────
 /**
@@ -677,6 +700,8 @@ export const FOOTER_LINKS = {
     { label: "About Kim", href: "/about" },
     { label: "Services & Pricing", href: "/services" },
     { label: CTA_LABELS.footer, href: "/book" },
+    { label: `Book the ${OFFERINGS.newPatient.label}`, href: `/book/${OFFERINGS.newPatient.slug}` },
+    { label: "Book a follow-up visit", href: `/book/${OFFERINGS.followUp.slug}` },
     { label: "FAQ", href: "/faq" },
     { label: "Symptom Quiz", href: "/quiz" },
     { label: "Testimonials", href: "/testimonials" },

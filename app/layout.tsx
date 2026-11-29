@@ -6,6 +6,7 @@ import PromoBanner from "@/components/layout/PromoBanner";
 import JsonLd from "@/components/seo/JsonLd";
 import Analytics from "@/components/analytics/Analytics";
 import StickyCta from "@/components/layout/StickyCta";
+import SideVines from "@/components/ui/SideVines";
 import { isPromoActive } from "@/lib/promo";
 import { SITE } from "@/lib/site";
 import { medicalBusinessSchema, personSchema, webSiteSchema } from "@/lib/schema";
@@ -101,7 +102,14 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${sourceSans.variable} h-full antialiased`}
     >
+      {/*
+        `relative` exists so SideVines' `absolute inset-0` resolves to the full
+        document height rather than the viewport — the vine has to climb the
+        whole page, not just the first screen.
+      */}
       <body className="relative min-h-full flex flex-col">
+        {/* Decorative, desktop-only, pointer-events-none. See SideVines.tsx. */}
+        <SideVines />
 
         {/*
           Entity graph, sitewide. These three link by @id so search engines and

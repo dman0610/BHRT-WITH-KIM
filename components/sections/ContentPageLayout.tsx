@@ -103,7 +103,7 @@ export default function ContentPageLayout({
                   key={faq.question}
                   className="group rounded-2xl bg-white px-5 py-4 shadow-sm open:shadow-md transition-shadow"
                 >
-                  <summary className="flex cursor-pointer items-start justify-between gap-4 font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-4 py-1 font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
                     <h3 className="text-base leading-snug">{faq.question}</h3>
                     <span
                       aria-hidden="true"
@@ -130,7 +130,7 @@ export default function ContentPageLayout({
                       href={s.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-forest underline underline-offset-4 hover:text-forest transition-colors"
+                      className="inline-flex min-h-11 items-center gap-1 text-forest underline underline-offset-4 hover:text-forest-deep transition-colors"
                     >
                       {s.label}
                       <ExternalLink className="size-3 shrink-0" aria-hidden="true" />
@@ -151,7 +151,7 @@ export default function ContentPageLayout({
                   <li key={r.href}>
                     <Link
                       href={r.href}
-                      className="inline-block rounded-full border border-forest/25 bg-white px-4 py-2 text-sm font-medium text-forest transition-colors hover:bg-forest hover:text-cream"
+                      className="inline-flex min-h-12 items-center rounded-full border border-forest/25 bg-white px-4 py-2 text-sm font-semibold text-forest transition-colors hover:bg-forest hover:text-cream"
                     >
                       {r.label}
                     </Link>

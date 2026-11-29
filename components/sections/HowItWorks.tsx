@@ -1,6 +1,4 @@
 import Link from "next/link";
-import CtaLink from "@/components/ui/CtaLink";
-import { CTA_LABELS } from "@/lib/constants";
 import { OFFERINGS, SITE, usd } from "@/lib/site";
 
 /**
@@ -92,23 +90,15 @@ export default function HowItWorks() {
           {SITE.contact.insurance} No membership or program fees.
         </p>
 
-        <div className="mt-8 flex flex-col items-center gap-4">
-          <CtaLink href={SITE.booking.path}>{CTA_LABELS.primary}</CtaLink>
-          <p className="flex flex-col items-center gap-1 text-center sm:flex-row sm:gap-5">
-            <Link
-              href="/bhrt-cost-utah"
-              className="inline-flex min-h-12 items-center font-semibold text-forest underline underline-offset-4 hover:text-forest-deep"
-            >
-              See full pricing
-            </Link>
-            <Link
-              href={`/book/${newPatient.slug}`}
-              className="inline-flex min-h-12 items-center font-semibold text-forest underline underline-offset-4 hover:text-forest-deep"
-            >
-              Ready to start? Book the {newPatient.label}
-            </Link>
-          </p>
-        </div>
+        {/* The booking choice follows directly below (BookingOptions). */}
+        <p className="mt-2 text-center">
+          <Link
+            href="/bhrt-cost-utah"
+            className="inline-flex min-h-12 items-center font-semibold text-forest underline underline-offset-4 hover:text-forest-deep"
+          >
+            See what a typical first year costs
+          </Link>
+        </p>
       </div>
     </section>
   );

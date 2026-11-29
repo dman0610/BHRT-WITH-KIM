@@ -25,7 +25,7 @@ export default function MeetKim() {
   ];
 
   return (
-    <section className="bg-cream py-16 md:py-24">
+    <section className="bg-mint py-16 md:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 md:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8">
         <div className="mx-auto w-full max-w-sm overflow-hidden rounded-3xl shadow-lg md:max-w-none">
           <Image
@@ -42,6 +42,22 @@ export default function MeetKim() {
           <p className="eyebrow text-forest">Your provider</p>
           <h2 className="mt-2 text-3xl font-semibold text-forest sm:text-4xl">Meet Kim</h2>
           <p className="mt-4 text-ink">{SITE.entityStatement}</p>
+
+          {/*
+            Kim's own words, verbatim from her story on /about — the welcome a
+            visitor gets from the person she would actually be seeing.
+          */}
+          <figure className="mt-6 border-l-4 border-forest/30 pl-5">
+            <blockquote>
+              <p className="font-heading text-2xl italic leading-snug text-forest">
+                &ldquo;I believe women are a powerful force for good. My purpose is
+                to support women during life&apos;s changes so they can feel good,
+                live the life they want to live, nourish relationships, fulfill
+                their purpose and continue to brighten the world.&rdquo;
+              </p>
+            </blockquote>
+            <figcaption className="mt-2 text-base font-semibold text-ink">{provider.fullName}</figcaption>
+          </figure>
 
           <ul className="mt-6 space-y-3">
             {facts.map((f) => (

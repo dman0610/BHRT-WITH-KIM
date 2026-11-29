@@ -1,6 +1,6 @@
 # 10 — Roadmap
 
-Last updated: 2026-11-11 · Owner: Dallin
+Last updated: 2026-11-28 · Owner: Dallin
 
 **Where things stand and what comes next.** Keep this short. The full phase
 history of the August build (Phases 0–13, every decision and measurement) is in
@@ -87,6 +87,14 @@ the day *before* it, so it is not the cause.
 
 ---
 
+## Built 2026-11-28 — same branch, NOT deployed
+
+- **Booking everywhere:** a three-door chooser (free call · New Patient Package · follow-up) on the homepage, `/book` and the follow-up page; "Services & Pricing" nav menu lists both paid booking pages with prices; hero gains "Already decided? Book the New Patient Package"; footer links both
+- **`/book/new-patient-package` and `/book/follow-up` redesigned** as sales pages: price and book-now in the hero, what's included as a timeline, a start-to-finish cost table, three package FAQs (FAQPage), a before-you-book checklist for returning patients
+- **Package price $400** (first two visits), then $150 per visit — Dallin; verify now fails on "$300"
+- **Side vines restored** sitewide (they had been scoped to the hero and effectively vanished)
+- **Site audit** of all 38 pages at 375 and 1280: no horizontal scroll, broken images, missing alt text, sub-14px text or console errors. Fixed: undersized tap targets (wordmark, footer legal links, FAQ rows, article links, related chips, contact toggles), article body text that the colour rename had made forest, the article back-link overlapping its badge, the contact page's outdated three steps
+
 ## Built 2026-11-11 — on branch `redesign-conversion-pass`, NOT deployed
 
 Waiting on Dallin's review on localhost, and on Kim confirming no quoted Google
@@ -160,7 +168,7 @@ Branch `seo-pass-2026-09-22`.
 | A | **WorldLink provider directory listing** — $49.99/yr, the direct fix for AI not confirming her training. Steps in [12-CITATIONS.md](12-CITATIONS.md#2b-worldlink-medical-provider-directory--the-fix-for-ai-cant-find-her-training) | Dallin |
 | B | **Healthie:** create the New Patient Package offering ($300) and send its id → set `OFFERINGS.newPatient.id`; set follow-up offering 258962 to $100; retire 258961 and 258966 | Kim |
 | C | **After the weekend of 2026-11-07:** set WorldLink Part III `completed: true` in `lib/site.ts`, then build → stamp → build | Dallin / Claude |
-| D | **GBP services:** if "Initial Consultation — $200" was added, change it to "New Patient Package — Fixed $300" and add "Follow-Up Visit — Fixed $100" | Dallin |
+| D | **GBP services:** if "Initial Consultation — $200" was added, change it to "New Patient Package — Fixed $400" and add "Follow-Up Visit — Fixed $150" (prices as of 2026-11-28) | Dallin |
 | E | **Request indexing** for `/about`, `/services`, `/bhrt-cost-utah`, `/book/new-patient-package` once deployed (full URLs) | Dallin |
 | F | Ask Kim whether `Welcome50` / `ComprehensivePackage500` should be retired — both reference offerings that no longer exist | Dallin |
 

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE, PAID_OFFERINGS, OFFERINGS, usd } from "@/lib/site";
+import { SITE, OFFERINGS, usd } from "@/lib/site";
 import BookingEmbed from "@/components/sections/BookingEmbed";
+import BookingOptions from "@/components/sections/BookingOptions";
 import HowCareWorks from "@/components/sections/HowCareWorks";
 import ScrollAnimator from "@/components/layout/ScrollAnimator";
 import JsonLd from "@/components/seo/JsonLd";
@@ -52,6 +53,21 @@ export default function BookPage() {
             A short phone call with Kim Yadon, FNP-C, at no cost and with no obligation.
             Virtual visits throughout Utah.
           </p>
+          {/*
+            Not everyone arriving here wants the free call. Until 2026-11-28
+            the paid options sat at the very bottom of this page.
+          */}
+          <p className="mt-6 flex flex-col items-center gap-1 text-base sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-6">
+            <a href="#booking" className="inline-flex min-h-12 items-center font-semibold text-cream underline underline-offset-4">
+              Choose a time for the free call
+            </a>
+            <Link href={`/book/${OFFERINGS.newPatient.slug}`} className="inline-flex min-h-12 items-center font-semibold text-cream underline underline-offset-4">
+              Ready to start? {OFFERINGS.newPatient.label}, {usd(OFFERINGS.newPatient.price ?? 0)}
+            </Link>
+            <Link href={`/book/${OFFERINGS.followUp.slug}`} className="inline-flex min-h-12 items-center font-semibold text-cream underline underline-offset-4">
+              Returning patient? Book a follow-up
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -62,7 +78,7 @@ export default function BookPage() {
             <h2 className="font-heading text-2xl font-semibold text-forest mb-2">
               What the free call covers
             </h2>
-            <p className="text-sm text-ink mb-5">
+            <p className="text-base text-ink mb-5">
               About {OFFERINGS.freeConsult.durationMinutes} minutes.
             </p>
             <ul className="space-y-3 text-ink leading-relaxed">
@@ -86,7 +102,7 @@ export default function BookPage() {
               Sets the expectation honestly. The free call is a short intro, not
               a condensed version of the paid visit.
             */}
-            <p className="mt-6 rounded-xl bg-mint px-4 py-3 text-sm text-ink leading-relaxed">
+            <p className="mt-6 rounded-xl bg-mint px-4 py-3 text-base text-ink leading-relaxed">
               <span className="font-medium text-ink">Good to know:</span> this
               is a short introductory call, not a full appointment. The full
               evaluation of history, symptoms and a care plan happens in the{" "}
@@ -124,37 +140,11 @@ export default function BookPage() {
         </div>
       </section>
 
-      {/* Already know what you need */}
-      <section className="bg-cream py-14 md:py-16">
-        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-semibold text-forest">
-            Already know what you need?
-          </h2>
-          <p className="mt-3 text-ink">
-            Book a specific visit or package directly.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            {PAID_OFFERINGS.map((offering) => (
-              <Link
-                key={offering.slug}
-                href={`/book/${offering.slug}`}
-                className="rounded-full border border-forest/25 bg-white px-5 py-2.5 text-sm font-medium text-forest transition-colors hover:bg-forest hover:text-cream"
-              >
-                {offering.label}
-              </Link>
-            ))}
-          </div>
-          <p className="mt-6 text-sm text-ink">
-            Not sure which is right for you?{" "}
-            <Link
-              href="/services"
-              className="text-forest underline underline-offset-4 hover:text-forest transition-colors font-medium"
-            >
-              Compare packages and pricing
-            </Link>
-          </p>
-        </div>
-      </section>
+      <BookingOptions
+        exclude="freeConsult"
+        heading="Already know what you need?"
+        intro="Book the New Patient Package directly, or a follow-up visit if you are already a patient."
+      />
     </>
   );
 }

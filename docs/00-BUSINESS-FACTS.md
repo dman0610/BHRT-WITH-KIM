@@ -2,7 +2,7 @@
 
 **This file is the single source of truth for every fact published about this business.**
 
-Last verified: 2026-11-11 · Owner: Dallin
+Last verified: 2026-11-28 · Owner: Dallin
 Source of record: Kim Yadon's emails (2026-08-06 → 2026-11-11, including her brand documents of 2026-11-11), Dallin's confirmations, and the NPPES registry
 
 ---
@@ -203,7 +203,7 @@ Platform: **Healthie**. Provider/dietitian ID: **`4099018`**. Brand color param:
 | Offering | Healthie id | Price | Status |
 |---|---|---|---|
 | Free Phone Consultation | `258963` | free | ✅ live — still the front door (Dallin, 2026-11-05) |
-| **New Patient Package** | **`271095`** | **$300** | ✅ supplied by Kim 2026-11-11 — `/book/new-patient-package` now embeds it, so the package books directly |
+| **New Patient Package** | **`271095`** | **$400** | ✅ offering supplied by Kim 2026-11-11; **price $400 set by Dallin 2026-11-28** (was $300) — Kim must set the Healthie price to $400. `/book/new-patient-package` embeds it, so the package books directly |
 | Follow-Up Visit | `258962` | **$150** | ✅ Kim, 2026-11-11: "Costs of visits are $150 per visit." Was $100 (2026-11-05) — **Kim must set the Healthie price to $150** |
 | ~~Initial consultation~~ | `258961` | ~~$200~~ | retired 2026-11-05 — URL 308s to `/book/new-patient-package` |
 | ~~Comprehensive package~~ | `258966` | ~~$950~~ | retired 2026-11-05 — URL 308s to `/book/new-patient-package` |
@@ -219,7 +219,9 @@ https://secure.gethealthie.com/appointments/embed_appt
   &primary_color=4A9625
 ```
 
-Kim's original snippets used `primary_color=000000`; normalize to brand green `4A9625`.
+Kim's original snippets used `primary_color=000000`; the site normalizes to forest `2D5A3D` (`BRAND_COLOR` in lib/site.ts).
+
+**Healthie only allows its booking frame on `https:` pages**, so the calendar is blank on `http://localhost`. It works on the live site and on Vercel previews.
 
 ### The free consultation is the front door
 
@@ -266,8 +268,10 @@ offer a starter package that covers your first two visits for one clear price."*
 | Step | What | Price |
 |---|---|---|
 | 1 | Free phone consultation, about 15 minutes; a lab order can be provided at no charge | free |
-| 2 | **New Patient Package** (Kim, 2026-11-11): a lab order; a ~60-min virtual visit to review labs and agree a treatment plan through shared decision-making; a second ~60-min visit **about 2½ months later** to review repeat labs and the plan, with prescription refills; messaging through the Healthie patient portal between visits | **$300** |
+| 2 | **New Patient Package** (Kim, 2026-11-11): a lab order; a ~60-min virtual visit to review labs and agree a treatment plan through shared decision-making; a second ~60-min visit **about 2½ months later** to review repeat labs and the plan, with prescription refills; messaging through the Healthie patient portal between visits | **$400** (Dallin, 2026-11-28; was $300) |
 | 3 | Ongoing follow-up visits — typically every 3 months, or sooner if needed; booked about two weeks before a refill is due | **$150** each |
+
+**Price history:** the package was $300 from 2026-11-05 until Dallin set it to **$400 for the first two visits, then $150 per visit** on 2026-11-28. `npm run verify` fails on a stray "$300".
 
 The second package visit was "~12 weeks" until 2026-11-11. `npm run verify` ("Package timing") now fails on any "12 weeks" in page text.
 
@@ -373,7 +377,7 @@ From `/about`. These are the "what actually happens" specifics that AI systems q
 ### Why each of these matters
 
 - **The two durations do different jobs and the copy must not blur them.** The free 15-minute call is a short intro — a chance to ask questions, see whether it's a fit, and get a lab order started. The $200 visit is a full hour. **Someone who books the free call expecting an hour of medical guidance will have a bad first experience**, so on-site copy has to set the 15-minute expectation plainly rather than leaving it to be discovered.
-- **A full hour is the strongest value statement.** The initial visit runs about 60 minutes inside the $300 New Patient Package. State it wherever the package is described.
+- **A full hour is the strongest value statement.** The initial visit runs about 60 minutes inside the $400 New Patient Package. State it wherever the package is described.
 - **LabCorp answers the implicit objection** for a virtual practice — "how do I do labs if she isn't local?" LabCorp operates patient service centers nationwide, so "you go to a LabCorp near you" is concrete and reassuring.
 - **Patient choice of compounding pharmacy is a real differentiator.** Many telehealth hormone companies route every prescription through a pharmacy they own. Say this plainly.
 - **A 3-month cadence sets an honest expectation** and matches the Comprehensive Package (5 visits, one every 3 months) — the two facts corroborate each other, which is exactly the internal consistency AI retrieval rewards.

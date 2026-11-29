@@ -28,7 +28,7 @@ export default function TestimonialCard({
 
       {/* TODO: Replace placeholder testimonials with real client quotes from Kim */}
       <blockquote className="relative z-10 flex flex-col flex-1">
-        <p className="font-heading text-base italic leading-relaxed text-forest md:text-lg flex-1">
+        <p className="font-heading text-lg italic leading-relaxed text-ink md:text-xl flex-1">
           &ldquo;{quote}&rdquo;
         </p>
         <footer className="mt-5 flex items-center gap-3 pt-4 border-t border-ink/5">

@@ -1,31 +1,42 @@
 /**
- * Climbing vines in the homepage hero gutters — lg and up only.
+ * Climbing side vines — desktop only.
  *
- * Until 2026-11-11 this ran the full height of every page, painted over every
- * section band. It now lives inside the hero only (the redesign brief: vines
- * in the hero, clipped to the section, lower opacity, gone below 1024px). The
- * hero is `relative isolate overflow-hidden`, so the vine cannot cross into
- * the next section, and `-z-10` inside that stacking context puts it above
- * the hero's background and below its content.
+ * A vine running the full height of every page in the gutters either side of
+ * the 1280px content column, from the top fade down to the bottom edge.
+ *
+ * A root flourish at the base was tried and removed — it read as a separate
+ * drawing rather than the same plant, largely because the tiling pattern
+ * starts at the top of the document, so the stem's horizontal position where
+ * it met the footer shifted with every page's height. The vine simply running
+ * off the bottom edge is cleaner and needs no such guesswork.
  *
  * ─────────────────────────────────────────────────────────────────────────
- * THREE THINGS THAT LOOK LIKE DETAILS AND ARE NOT
+ * FOUR THINGS THAT LOOK LIKE DETAILS AND ARE NOT
  * ─────────────────────────────────────────────────────────────────────────
  *
- * 1. THE STEM IS A SINE OVER EXACTLY TWO PERIODS PER TILE.
+ * 1. COLOUR IS `vine` (#7A9E7E), AND IT HAS TO BE.
+ *    The vine crosses cream, mint, the forest CTA band and the forest-deep
+ *    footer as it climbs. #7A9E7E is mid-value — darker than cream and mint,
+ *    lighter than both forests — so one colour reads on every band. Forest
+ *    disappears against the CTA section; a pale green disappears against the
+ *    hero. It is the old `sage`, kept under a decorative-only name when the
+ *    palette was unified (2026-11-11): never use `vine` for text or UI.
+ *
+ * 2. THE STEM IS A SINE OVER EXACTLY TWO PERIODS PER TILE.
  *    That makes x and dx/dy identical at the top and bottom of the tile, which
  *    is the only reason the repeat is invisible. Change the tile height or the
  *    period and the seam becomes a visible notch every 380px. Geometry was
  *    generated rather than hand-drawn for this reason.
  *
- * 2. NOTHING SITS WITHIN ~45px OF THE TILE BOUNDARY.
+ * 3. NOTHING SITS WITHIN ~45px OF THE TILE BOUNDARY.
  *    `<pattern>` clips its contents. A leaf crossing the boundary would be cut
  *    in half and repeat, which is precisely the artefact that gives tiling away.
  *
- * 3. IT IS DECORATION, AND `npm run verify` HOLDS IT THERE.
- *    aria-hidden, pointer-events-none (it can never swallow a click on a CTA),
- *    and no text content. Colour is forest at reduced opacity: the vine now
- *    sits on cream only, so the old mid-value sage compromise is not needed.
+ * 4. IT PAINTS OVER SECTION BACKGROUNDS, NOT BEHIND THEM.
+ *    Every section on this site has an opaque background, so there is no layer
+ *    "behind" the page to sit in. The vine is an overlay confined to the
+ *    gutter, and `pointer-events-none` guarantees it can never intercept a
+ *    click even where it overlaps.
  *
  * Static by design — a moving decoration would pull attention exactly where it
  * shouldn't, and there is nothing here to reconcile with prefers-reduced-motion.
@@ -33,10 +44,6 @@
 
 const TILE_W = 150;
 const TILE_H = 380;
-
-/** Dissolves under the navbar and again before the hero's bottom edge. */
-const FADE =
-  "linear-gradient(to bottom, transparent 0, black 180px, black calc(100% - 140px), transparent 100%)";
 
 /** Content column is max-w-7xl (1280px); the vine fills what's left, up to 150px. */
 const GUTTER = `clamp(0px, calc((100% - 1280px) / 2), ${TILE_W}px)`;
@@ -123,7 +130,7 @@ function VineColumn({ side }: { side: "left" | "right" }) {
 
   return (
     <div
-      className={`absolute inset-y-0 overflow-hidden text-forest ${
+      className={`absolute inset-y-0 overflow-hidden text-vine ${
         isLeft ? "left-0" : "right-0"
       }`}
       style={{
@@ -133,8 +140,8 @@ function VineColumn({ side }: { side: "left" | "right" }) {
           Both prefixes: the unprefixed property is widely supported now, the
           -webkit- one costs nothing and covers older Safari.
         */
-        WebkitMaskImage: FADE,
-        maskImage: FADE,
+        WebkitMaskImage: "linear-gradient(to bottom, transparent 0, black 200px)",
+        maskImage: "linear-gradient(to bottom, transparent 0, black 200px)",
       }}
     >
       {/*
@@ -187,16 +194,38 @@ function VineColumn({ side }: { side: "left" | "right" }) {
 }
 
 /**
- * Mounted by HomeHero, inside the hero section. Not in the DOM's visible
- * render below lg; between lg and xl the gutter is zero-width, so the vine
- * effectively appears from 1280px, where there is a gutter to hold it.
+ * Mounted once in app/layout.tsx as a child of <body>, which carries
+ * `relative` so `inset-0` resolves to the full document height.
+ *
+ * Hidden entirely below 1280px — the markup is not in the DOM on tablets or
+ * phones, where there is no gutter to put it in.
  */
-export default function HeroVines() {
+export default function SideVines() {
   return (
     <div
       aria-hidden="true"
-      data-decor="vines"
-      className="pointer-events-none absolute inset-0 -z-10 hidden select-none opacity-60 lg:block"
+      /*
+        z-20 is chosen, not arbitrary.
+
+        Several sections are `position: relative` with `z-index: auto` —
+        MissionPillars, CTASection, the Footer, and the /about and
+        /testimonials heroes. Positioned elements sharing an effective z-index
+        are painted in DOM order, and all of those come AFTER this component,
+        so at z-0 they covered the vine. The forest CTA band and the footer
+        hid it completely, which meant the roots never appeared at all.
+
+        Anything above 0 beats `z-index: auto`, and 20 keeps it below every
+        piece of fixed chrome, so the vine slides under them rather than
+        across them:
+
+          navbar backdrop  z-25   mobile drawer  z-40
+          navbar           z-50   promo banner   z-60   skip link  z-100
+
+        Do NOT raise this above 25. "In front of everything" would drag the
+        vine across the logo, the nav and the promo bar, and it would read as
+        a rendering fault rather than decoration.
+      */
+      className="pointer-events-none absolute inset-0 z-20 hidden select-none xl:block"
     >
       <VineColumn side="left" />
       <VineColumn side="right" />

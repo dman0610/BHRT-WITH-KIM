@@ -178,7 +178,7 @@ export default function QuizPage() {
                   key={faq.question}
                   className="group rounded-2xl bg-cream px-5 py-4 shadow-sm transition-shadow open:shadow-md"
                 >
-                  <summary className="flex cursor-pointer items-start justify-between gap-4 font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-4 py-1 font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
                     <h3 className="text-base leading-snug">{faq.question}</h3>
                     <span
                       aria-hidden="true"

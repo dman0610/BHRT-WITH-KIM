@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import EmailCaptureStep from "@/components/quiz/EmailCaptureStep";
 import CtaLink from "@/components/ui/CtaLink";
+import { OFFERINGS, usd } from "@/lib/site";
 import { ctaStyles } from "@/components/ui/cta";
 
 const STEP_BGS = ["bg-mint", "bg-mint", "bg-mint", "bg-mint", "bg-mint", "bg-mint", "bg-mint"];
@@ -232,14 +233,24 @@ export default function QuizStepper() {
 
         {/* CTA */}
         <div className="text-center space-y-4">
-          <p className="text-ink text-sm leading-relaxed max-w-md mx-auto italic">
+          <p className="text-ink text-base leading-relaxed max-w-md mx-auto italic">
             {msg.cta}
           </p>
           <CtaLink href="/book">{CTA_LABELS.primary}</CtaLink>
+          {/* For someone the results have already convinced (2026-11-28). */}
+          <p>
+            <Link
+              href={`/book/${OFFERINGS.newPatient.slug}`}
+              className="inline-flex min-h-12 items-center font-semibold text-forest underline underline-offset-4 hover:text-forest-deep"
+            >
+              Ready to start? Book the {OFFERINGS.newPatient.label},{" "}
+              {usd(OFFERINGS.newPatient.price ?? 0)}
+            </Link>
+          </p>
           <div>
             <button
               onClick={restart}
-              className="inline-flex items-center gap-2 text-sm text-ink hover:text-ink transition-colors mt-4"
+              className="inline-flex min-h-12 items-center gap-2 text-sm text-ink hover:text-forest transition-colors"
             >
               <RotateCcw className="size-4" />
               Retake Quiz

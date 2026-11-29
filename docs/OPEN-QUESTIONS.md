@@ -1,6 +1,6 @@
 # Open Questions
 
-Last updated: 2026-11-11 · Owner: Dallin
+Last updated: 2026-11-28 · Owner: Dallin
 
 Every unknown that affects what the site can say. **Nothing here gets guessed** —
 see the never-invent-a-fact rule in [00-BUSINESS-FACTS.md](00-BUSINESS-FACTS.md).
@@ -23,7 +23,9 @@ fact in `00-BUSINESS-FACTS.md` and `lib/site.ts`, then delete it here.
 >    Google address, Google may ask you to re-verify — that's normal and your
 >    reviews stay. Please also update your NPI record (nppes.cms.hhs.gov), which
 >    still lists Riverton, so all three match.
-> 4. **Healthie:** set the follow-up visit price to $150.
+> 4. **Healthie:** set the New Patient Package (offering 271095) to **$400** and
+>    the follow-up visit to **$150**, so checkout matches the website (pricing
+>    set by Dallin 2026-11-28).
 > 5. **Lab order:** your notes say the New Patient Package includes the lab
 >    order. Do you still give a lab order on the free call too, or only once
 >    someone starts the package?
@@ -77,7 +79,7 @@ Kept as a one-line index so nobody re-asks.
 - **Hours** — Mon–Fri 9–5, *reachability, not appointments* (2026-08-12)
 - **Insurance** — cash pay only (2026-08-12)
 - **Legal entity** — NAET with Kim LLC, deliberately unpublished (2026-08-12)
-- **Consult logistics** — 15-min free call, 60-min $200 visit, LabCorp, any compounding pharmacy, 3-month follow-ups (2026-08-10)
+- **Consult logistics** — 15-min free call, 60-min first visit (now inside the $400 package), LabCorp, any compounding pharmacy, 3-month follow-ups (2026-08-10)
 - **Pricing** — $200 per visit; $950 package (corrected from $1,500 on 2026-08-16); labs never priced
 - **Content review** — Kim reviewed all 23 pages carrying her byline: 5 articles and 10 symptom pages (her corrections 2026-08-12/15), plus the 3 guides and 5 city pages (confirmed by Dallin 2026-09-22)
 - **GBP ownership** — Kim controls the verified profile (2026-08-16)

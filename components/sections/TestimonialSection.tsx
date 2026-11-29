@@ -20,7 +20,7 @@ export default function TestimonialSection() {
   const single = reviews.length === 1;
 
   return (
-    <section className="bg-cream py-16 md:py-24">
+    <section className="bg-mint py-16 md:py-24">
       <div className={`mx-auto px-4 sm:px-6 lg:px-8 ${single ? "max-w-4xl" : "max-w-6xl"}`}>
         <div className="mb-10 text-center">
           <h2 className="text-3xl font-semibold text-forest sm:text-4xl">What patients say</h2>

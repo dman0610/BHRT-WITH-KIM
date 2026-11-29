@@ -631,6 +631,8 @@ section("Price consistency");
     [/\$950\b/, "$950 Comprehensive Package"],
     [/\$75\b/, "$75 coaching add-on"],
     [/\$200\b/, "$200 single visit"],
+    // The package was $300 from 2026-11-05 until Dallin set it to $400 on 2026-11-28.
+    [/\$300\b/, "$300 New Patient Package (now $400)"],
     [/comprehensive package/i, "the retired Comprehensive Package"],
     [/coaching add-on/i, "the retired coaching add-on"],
   ];
@@ -640,7 +642,7 @@ section("Price consistency");
     for (const [re, label] of RETIRED) {
       if (re.test(text)) fail(route, `retired price/offering in page text: ${label}`);
     }
-    if (/"price":\s*"(1500|950|200|75)"/.test(ld)) fail(route, "retired price in Offer schema");
+    if (/"price":\s*"(1500|950|300|200|75)"/.test(ld)) fail(route, "retired price in Offer schema");
   }
 
   const SRC_DIRS = ["app", "components", "lib"];
@@ -745,42 +747,37 @@ section("Entity facts on the page");
 }
 
 // ── 8b. decorative side vines ──────────────────────────────────────────────
-section("Decorative vines");
+section("Decorative side vines");
 {
-  /*
-    Since 2026-11-11 the vine lives inside the homepage hero only (it used to
-    climb every page). Three properties keep it safe and are easy to lose in a
-    refactor:
-      - aria-hidden, so it never reaches assistive technology
-      - pointer-events-none, so it can never swallow a click on a CTA
-      - the lg gate, so it is absent on phones and tablets
-    And it must sit inside the hero, so it cannot cross into other sections.
-  */
   const home = html.get("/index") ?? html.get("/");
-  let vineFailures = 0;
-  const vfail = (msg) => { vineFailures++; fail("/", msg); };
-  if (!home) vfail("homepage HTML not found");
-  else {
-    const tag = (home.match(/<div[^>]*data-decor="vines"[^>]*>/) || [])[0];
-    if (!tag) vfail("decorative vine wrapper missing");
+  if (!home) {
+    fail("/", "homepage HTML not found");
+  } else {
+    /*
+      The vine is purely decorative and sits in the gutter, painted OVER the
+      section backgrounds. Three properties keep that safe, and all three are
+      easy to lose in a refactor:
+        - aria-hidden, so it never reaches assistive technology
+        - pointer-events-none, so it can never swallow a click on a CTA
+        - the xl gate, so it is absent where there is no gutter to hold it
+    */
+    const wrapper = home.match(
+      /<div aria-hidden="true" class="([^"]*pointer-events-none[^"]*)"/
+    );
+    if (!wrapper) fail("/", "side-vine wrapper missing or no longer aria-hidden");
     else {
-      if (!/aria-hidden="true"/.test(tag)) vfail("vines are not aria-hidden");
-      const cls = (tag.match(/class="([^"]*)"/) || [])[1] || "";
-      if (!cls.includes("pointer-events-none")) vfail("vines are not pointer-events-none");
-      if (!/\bhidden\b/.test(cls) || !cls.includes("lg:block")) vfail("vines are not gated to lg and above");
-      const before = home.slice(0, home.indexOf(tag));
-      const sectionOpen = before.lastIndexOf("<section");
-      if (sectionOpen < 0 || before.lastIndexOf("</section>") > sectionOpen)
-        vfail("vines are not inside the hero section");
+      const cls = wrapper[1];
+      if (!cls.includes("pointer-events-none"))
+        fail("/", "side vines are not pointer-events-none");
+      if (!cls.includes("xl:block") || !cls.includes("hidden"))
+        fail("/", "side vines are not gated to xl and above");
     }
-    for (const route of pages) {
-      if (route !== "/index" && /data-decor="vines"/.test(html.get(route)))
-        fail(route, "decorative vines outside the homepage hero");
-    }
-    if (/vine|tendril|root flourish/i.test(prose(home)))
-      vfail("decorative vine is contributing text content");
+    // Decoration must contribute no words to the page.
+    const text = prose(home);
+    if (/vine|tendril|root flourish/i.test(text))
+      fail("/", "decorative vine is contributing text content");
   }
-  if (!vineFailures) console.log("  hero only, aria-hidden, pointer-events-none, lg-gated, no text contributed");
+  console.log("  aria-hidden, pointer-events-none, xl-gated, no text contributed");
 }
 
 // ── 9. sitemap ─────────────────────────────────────────────────────────────
@@ -1033,7 +1030,8 @@ section("Calls to action");
     for (const t of src.matchAll(/<([a-z]+)\b[^>]*class="[^"]*\bbg-gold(?!-)[^"]*"[^>]*>/g)) {
       golds++;
       const href = (t[0].match(/href="([^"]*)"/) || [])[1];
-      if (t[1] !== "a" || !href || !href.startsWith("/book"))
+      // "#booking" jumps to the Healthie calendar on the same booking page.
+      if (t[1] !== "a" || !href || !(href.startsWith("/book") || href === "#booking"))
         fail(route, `gold fill on something that is not a booking link: ${t[0].slice(0, 90)}`);
     }
   }

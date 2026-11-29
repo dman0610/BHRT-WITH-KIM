@@ -65,6 +65,8 @@
   --color-gold: #E3B341;        /* primary booking buttons ONLY */
   --color-gold-hover: #D4A22F;
   --color-on-gold: #1F3D2A;     /* text on gold */
+  /* Decorative only: the climbing side vines (SideVines.tsx). Never text or UI. */
+  --color-vine: #7A9E7E;
 
   /*
     Status colours. Not brand colours — they carry meaning, so they are kept

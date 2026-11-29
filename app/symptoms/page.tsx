@@ -132,7 +132,7 @@ export default function SymptomsIndexPage() {
                   key={faq.question}
                   className="group rounded-2xl bg-white px-5 py-4 shadow-sm open:shadow-md transition-shadow"
                 >
-                  <summary className="flex cursor-pointer items-start justify-between gap-4 font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-4 py-1 font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
                     <h3 className="text-base leading-snug">{faq.question}</h3>
                     <span
                       aria-hidden="true"

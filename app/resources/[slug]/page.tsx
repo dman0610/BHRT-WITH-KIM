@@ -89,7 +89,7 @@ export default async function ArticlePage({ params }: Props) {
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/resources"
-            className="inline-flex items-center gap-2 text-cream/90 hover:text-cream text-sm transition-colors mb-8"
+            className="flex w-fit min-h-12 items-center gap-2 text-cream/90 hover:text-cream text-sm font-semibold transition-colors mb-4"
           >
             <ArrowLeft className="size-4" />
             Back to Resources
@@ -127,9 +127,9 @@ export default async function ArticlePage({ params }: Props) {
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div
             className="
-              text-forest leading-relaxed
+              text-ink leading-relaxed
               [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-forest [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:first:mt-0
-              [&_p]:mb-5 [&_p]:text-base [&_p]:text-forest/90
+              [&_p]:mb-5 [&_p]:text-base [&_p]:text-ink
               [&_ul]:mb-5 [&_ul]:pl-6 [&_ul]:space-y-2
               [&_li]:text-ink/90 [&_li]:list-disc
               [&_strong]:text-ink [&_strong]:font-semibold
@@ -155,7 +155,7 @@ export default async function ArticlePage({ params }: Props) {
                       href={source.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-forest hover:text-forest underline underline-offset-2 inline-flex items-center gap-1"
+                      className="text-forest hover:text-forest-deep underline underline-offset-2 inline-flex min-h-11 items-center gap-1"
                     >
                       {source.title}
                       <ExternalLink className="size-3 shrink-0" />

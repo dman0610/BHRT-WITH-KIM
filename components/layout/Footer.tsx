@@ -65,7 +65,7 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-4">
           {/* Brand / Mission */}
           <div>
-            <Link href="/" className="font-heading text-2xl font-semibold text-cream">
+            <Link href="/" className="inline-flex min-h-12 items-center font-heading text-2xl font-semibold text-cream">
               BHRT with Kim
             </Link>
             <p className="mt-4 text-base leading-relaxed text-cream/90 max-w-xs">
@@ -206,14 +206,14 @@ export default function Footer() {
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-sm text-cream/90">
             <p>&copy; {new Date().getFullYear()} BHRT with Kim. All rights reserved.</p>
-            <nav aria-label="Legal" className="flex gap-4">
-              <Link href="/privacy" className="hover:text-gold transition-colors">
+            <nav aria-label="Legal" className="flex flex-wrap gap-x-5">
+              <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-gold transition-colors">
                 Privacy Policy
               </Link>
-              <Link href="/disclaimer" className="hover:text-gold transition-colors">
+              <Link href="/disclaimer" className="inline-flex min-h-11 items-center hover:text-gold transition-colors">
                 Medical Disclaimer
               </Link>
-              <Link href="/contact" className="hover:text-gold transition-colors">
+              <Link href="/contact" className="inline-flex min-h-11 items-center hover:text-gold transition-colors">
                 Contact
               </Link>
             </nav>

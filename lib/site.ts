@@ -13,7 +13,7 @@ const NPI = "1316718968";
 /** Healthie embed accent. Forest, to match the 2026-11 palette (was the retired #4A9625). */
 const BRAND_COLOR = "2D5A3D";
 
-/** "$300" — every price on the site is rendered through this. */
+/** "$400" — every price on the site is rendered through this. */
 export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 /**
@@ -56,6 +56,12 @@ export const OFFERINGS = {
       "Working out whether this is the right fit, with no obligation",
       "A lab order at no charge if testing is the sensible next step",
     ],
+    /** Short card bullets: the booking chooser and the nav. Same facts as `includes`. */
+    highlights: [
+      "Ask questions, with no obligation",
+      "See whether working together is a fit",
+      "A lab order at no charge if testing makes sense",
+    ],
     blurb:
       "A free 15-minute phone call to ask questions, see whether working together is a fit, and start a lab order if testing makes sense.",
     metaDescription:
@@ -66,7 +72,9 @@ export const OFFERINGS = {
     id: "271095" as string | null,
     slug: "new-patient-package",
     label: "New Patient Package",
-    price: 300 as number | null,
+    // Dallin, 2026-11-28: "$400 for the sign up first 2 visits, and then $150
+    // from then on." Was $300 (Kim, 2026-11-05). verify fails on a stray "$300".
+    price: 400 as number | null,
     /** Length of each of the package's two visits. */
     durationMinutes: 60 as number | null,
     /**
@@ -81,10 +89,17 @@ export const OFFERINGS = {
       "A second virtual visit of about 60 minutes, about 2½ months later, to review repeat labs and the plan, with prescription refills if a prescription is part of it",
       "Messaging between visits through the secure Healthie patient portal, at no extra charge",
     ],
+    /** Short card bullets: the booking chooser and the nav. Same facts as `includes`. */
+    highlights: [
+      "Lab order included",
+      "A 60-minute visit to review labs and agree a plan",
+      "A second 60-minute visit about 2½ months later",
+      "Portal messaging between visits",
+    ],
     blurb:
       "Your lab order and two 60-minute visits for one price: labs reviewed and a plan agreed, then a second visit about 2½ months later, with portal messaging in between.",
     metaDescription:
-      "The New Patient Package with Kim Yadon, FNP-C: a lab order and two 60-minute virtual visits about 2½ months apart, for $300, for women across Utah.",
+      "The New Patient Package with Kim Yadon, FNP-C: a lab order and two 60-minute virtual visits about 2½ months apart, for $400, for women across Utah.",
   },
   followUp: {
     id: "258962" as string | null,
@@ -98,6 +113,12 @@ export const OFFERINGS = {
       "Review of your lab results together, not sent without explanation",
       "Adjustments to your plan based on results and how you feel",
       "Typically every 3 months, or sooner if something needs attention",
+    ],
+    /** Short card bullets: the booking chooser and the nav. Same facts as `includes`. */
+    highlights: [
+      "Lab results reviewed together",
+      "Plan and any prescriptions adjusted",
+      "Typically every 3 months, or sooner if needed",
     ],
     blurb:
       "Ongoing visits once care has started, typically every 3 months. Booking about two weeks before a refill is due leaves time to review labs first.",

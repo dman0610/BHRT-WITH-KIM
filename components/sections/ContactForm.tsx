@@ -215,7 +215,7 @@ export default function ContactForm() {
               key={method}
               type="button"
               onClick={() => setForm({ ...form, contactMethod: method })}
-              className={`px-5 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${
+              className={`min-h-12 px-5 py-2 rounded-full text-sm font-semibold border transition-all duration-200 ${
                 form.contactMethod === method
                   ? "bg-forest text-cream border-forest"
                   : "bg-white text-ink border-cream hover:border-forest/30"

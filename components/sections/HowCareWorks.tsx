@@ -25,7 +25,7 @@ export default function HowCareWorks({
 
       <dl className="space-y-6">
         <div>
-          <dt className="font-medium text-ink mb-1">Lab work</dt>
+          <dt className="font-heading text-xl font-semibold text-forest mb-1">Lab work</dt>
           <dd className="text-ink leading-relaxed">
             Testing runs through {process.labProvider}, so you can use a
             location near you rather than travelling to an office.
@@ -34,22 +34,22 @@ export default function HowCareWorks({
                 <li key={step}>{step}</li>
               ))}
             </ol>
-            <span className="mt-3 block text-sm">
+            <span className="mt-3 block text-base">
               {SITE.labDisclosure}
             </span>
           </dd>
         </div>
 
         <div>
-          <dt className="font-medium text-ink mb-1">Prescriptions</dt>
+          <dt className="font-heading text-xl font-semibold text-forest mb-1">Prescriptions</dt>
           <dd className="text-ink leading-relaxed">
             If a prescription is part of your plan, it can be filled at{" "}
-            {process.pharmacy} — you aren&apos;t tied to a specific pharmacy.
+            {process.pharmacy}. You aren&apos;t tied to a specific pharmacy.
           </dd>
         </div>
 
         <div>
-          <dt className="font-medium text-ink mb-1">Follow-up</dt>
+          <dt className="font-heading text-xl font-semibold text-forest mb-1">Follow-up</dt>
           <dd className="text-ink leading-relaxed">
             Follow-up visits are typically {process.followUpCadence}.
           </dd>

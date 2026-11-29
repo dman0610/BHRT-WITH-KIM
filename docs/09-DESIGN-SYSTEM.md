@@ -1,6 +1,6 @@
 # 09 — Design System
 
-Last updated: 2026-11-11 · Owner: Dallin
+Last updated: 2026-11-28 · Owner: Dallin
 
 Documents what exists in [app/globals.css](../app/globals.css), plus the conversion patterns this project adds. **Tailwind CSS v4 with CSS-first config — there is no `tailwind.config.js`.** All tokens live in the `@theme inline` block.
 
@@ -254,7 +254,7 @@ The fix is not "make `isHome` work". It is that **any design where contrast depe
 
 ### Climbing side vines — added 2026-08-11
 
-⚠️ **Rescoped 2026-11-11:** hero only, clipped to the hero section, 60% opacity, `lg` and up. No longer on every page. The history below is kept for the geometry notes.
+**Restored sitewide 2026-11-28.** A 2026-11-11 redesign scoped the vines to the homepage hero, which left them invisible (the hero gutter is zero-width at most desktop sizes). Dallin asked for them back as they were: full page height, `xl` and up, in the gutters. Colour is the decorative-only `vine` token (`#7A9E7E`, the old sage), since `sage` was retired from the palette. verify checks aria-hidden, pointer-events-none and the xl gate.
 
 [components/ui/SideVines.tsx](../components/ui/SideVines.tsx). A vine running the full page height in the gutters either side of the 1280px content column, from a soft fade at the top down to the bottom edge. Desktop only (`xl` and up), decorative, `aria-hidden`, `pointer-events-none`.
 

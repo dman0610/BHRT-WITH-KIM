@@ -5,7 +5,7 @@ import CtaLink from "@/components/ui/CtaLink";
 
 export default function ServicePreview() {
   return (
-    <section className="bg-mint py-16 md:py-24">
+    <section className="bg-cream py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-3xl text-center">
           <h2 className="text-3xl font-semibold text-forest sm:text-4xl md:text-5xl">

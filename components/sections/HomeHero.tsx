@@ -3,9 +3,8 @@ import Link from "next/link";
 import { BadgeCheck, Phone, Receipt, Video } from "lucide-react";
 import Icon from "@/components/ui/Icon";
 import CtaLink from "@/components/ui/CtaLink";
-import HeroVines from "@/components/ui/SideVines";
 import { CTA_LABELS } from "@/lib/constants";
-import { OFFERINGS, SITE } from "@/lib/site";
+import { OFFERINGS, SITE, usd } from "@/lib/site";
 
 /*
   What women come to Kim about — a description of scope, not a list of results.
@@ -54,9 +53,7 @@ const PROOF = [
  */
 export default function HomeHero() {
   return (
-    <section className="relative isolate overflow-hidden bg-cream">
-      <HeroVines />
-
+    <section className="relative bg-cream">
       <div className="mx-auto max-w-7xl px-4 pt-22 pb-12 sm:px-6 lg:px-8 lg:pt-32 lg:pb-16">
         <div className="grid items-center gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:gap-14">
           <div>
@@ -83,8 +80,21 @@ export default function HomeHero() {
                 {CTA_LABELS.quiz}
               </CtaLink>
             </div>
+            {/*
+              The straight-to-booking door (2026-11-28): someone who has already
+              decided should not have to go through the free call to find it.
+            */}
+            <p className="mt-4">
+              <Link
+                href={`/book/${OFFERINGS.newPatient.slug}`}
+                className="inline-flex min-h-12 items-center text-base font-semibold text-forest underline underline-offset-4 hover:text-forest-deep"
+              >
+                Already decided? Book the {OFFERINGS.newPatient.label},{" "}
+                {usd(OFFERINGS.newPatient.price ?? 0)} &rarr;
+              </Link>
+            </p>
 
-            <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 sm:flex sm:flex-wrap sm:gap-x-6">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 sm:flex sm:flex-wrap sm:gap-x-6">
               {PROOF.map(({ label, icon: ProofIcon }) => (
                 <li key={label} className="flex items-center gap-2 text-base font-semibold text-ink">
                   <ProofIcon aria-hidden="true" className="size-5 shrink-0 text-forest" />

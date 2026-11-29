@@ -19,8 +19,9 @@ const fuPrice = usd(fu.price ?? 0);
 const labs = `${usd(COSTS.labs.low)} to ${usd(COSTS.labs.high)}`;
 
 /**
- * A first year at the usual cadence: the package (initial visit + 2½-month
- * follow-up), then follow-ups every three months — weeks 24, 36 and 48. Pure
+ * A first year at the usual cadence: the package (initial visit + a second
+ * visit about 2½ months later), then three follow-ups about three months
+ * apart, which fall inside the first twelve months. Pure
  * arithmetic on published figures, and stated as "typical", never promised.
  */
 const firstYear = usd((pkg.price ?? 0) + 3 * (fu.price ?? 0));

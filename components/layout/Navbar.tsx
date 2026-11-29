@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { CTA_LABELS, LEARN_LINKS, NAV_ITEMS } from "@/lib/constants";
+import { CTA_LABELS, NAV_ITEMS } from "@/lib/constants";
 import { SITE } from "@/lib/site";
 import CtaLink from "@/components/ui/CtaLink";
 import { ctaCompact } from "@/components/ui/cta";
@@ -41,9 +41,10 @@ function isActive(pathname: string, href: string) {
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [learnOpen, setLearnOpen] = useState(false);
-  const learnRef = useRef<HTMLDivElement>(null);
-  const learnButtonRef = useRef<HTMLButtonElement>(null);
+  /** Label of the open desktop menu, or null. One menu open at a time. */
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const menuRefs = useRef(new Map<string, HTMLDivElement>());
+  const menuButtonRefs = useRef(new Map<string, HTMLButtonElement>());
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   /* Decorative only (active underline). Wrong before hydration harms nobody. */
   const pathname = usePathname() ?? "";
@@ -72,17 +73,17 @@ export default function Navbar() {
     };
   }, [mobileOpen]);
 
-  // Learn menu: Escape returns focus to its button; a click outside closes it.
+  // Desktop menus: Escape returns focus to the menu's button; a click outside closes it.
   useEffect(() => {
-    if (!learnOpen) return;
+    if (!openMenu) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setLearnOpen(false);
-        learnButtonRef.current?.focus();
+        menuButtonRefs.current.get(openMenu)?.focus();
+        setOpenMenu(null);
       }
     };
     const onPointer = (e: PointerEvent) => {
-      if (!learnRef.current?.contains(e.target as Node)) setLearnOpen(false);
+      if (!menuRefs.current.get(openMenu)?.contains(e.target as Node)) setOpenMenu(null);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
@@ -90,9 +91,9 @@ export default function Navbar() {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
     };
-  }, [learnOpen]);
+  }, [openMenu]);
 
-  const learnActive = LEARN_LINKS.some((l) => isActive(pathname, l.href));
+  const menuId = (label: string) => `menu-${label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
   const underline =
     "after:absolute after:bottom-2 after:left-3 after:right-3 after:h-0.5 after:rounded-full after:bg-forest";
 
@@ -121,7 +122,7 @@ export default function Navbar() {
           <div className="flex h-16 items-center justify-between gap-2 lg:h-20">
             <Link
               href="/"
-              className="font-heading text-lg font-semibold tracking-wide text-forest min-[400px]:text-xl lg:text-2xl"
+              className="inline-flex min-h-12 items-center font-heading text-lg font-semibold tracking-wide text-forest min-[400px]:text-xl lg:text-2xl"
             >
               {SITE.name}
             </Link>
@@ -132,46 +133,54 @@ export default function Navbar() {
                 "children" in item ? (
                   <div
                     key={item.label}
-                    ref={learnRef}
+                    ref={(el) => {
+                      if (el) menuRefs.current.set(item.label, el);
+                    }}
                     className="relative"
                     onBlur={(e) => {
                       // Tabbing out of the menu closes it.
-                      if (!e.currentTarget.contains(e.relatedTarget as Node)) setLearnOpen(false);
+                      if (!e.currentTarget.contains(e.relatedTarget as Node))
+                        setOpenMenu((m) => (m === item.label ? null : m));
                     }}
                   >
                     <button
-                      ref={learnButtonRef}
+                      ref={(el) => {
+                        if (el) menuButtonRefs.current.set(item.label, el);
+                      }}
                       type="button"
-                      className={`${linkClass} gap-1 ${learnActive ? underline : ""}`}
-                      aria-expanded={learnOpen}
-                      aria-controls="learn-menu"
-                      onClick={() => setLearnOpen((o) => !o)}
+                      className={`${linkClass} gap-1 ${
+                        item.children.some((c) => isActive(pathname, c.href)) ? underline : ""
+                      }`}
+                      aria-expanded={openMenu === item.label}
+                      aria-controls={menuId(item.label)}
+                      onClick={() => setOpenMenu((m) => (m === item.label ? null : item.label))}
                     >
                       {item.label}
                       <ChevronDown
                         aria-hidden="true"
-                        className={`size-4 transition-transform ${learnOpen ? "rotate-180" : ""}`}
+                        className={`size-4 transition-transform ${openMenu === item.label ? "rotate-180" : ""}`}
                       />
                     </button>
                     {/*
                       Hidden with the `hidden` attribute, not unmounted, so the
-                      three links stay in the server-rendered HTML.
+                      links stay in the server-rendered HTML.
                     */}
                     <ul
-                      id="learn-menu"
-                      hidden={!learnOpen}
-                      className="absolute left-0 top-full mt-1 min-w-48 rounded-xl border border-forest/15 bg-white p-2 shadow-lg"
+                      id={menuId(item.label)}
+                      hidden={openMenu !== item.label}
+                      className="absolute left-0 top-full mt-1 min-w-64 rounded-xl border border-forest/15 bg-white p-2 shadow-lg"
                     >
                       {item.children.map((child) => (
                         <li key={child.href}>
                           <Link
                             href={child.href}
-                            onClick={() => setLearnOpen(false)}
-                            className={`flex min-h-12 items-center rounded-lg px-4 text-sm font-semibold transition-colors hover:bg-mint ${
+                            onClick={() => setOpenMenu(null)}
+                            className={`flex min-h-12 flex-col justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors hover:bg-mint ${
                               isActive(pathname, child.href) ? "text-forest" : "text-ink"
                             }`}
                           >
                             {child.label}
+                            {child.note && <span className="text-xs font-normal text-ink">{child.note}</span>}
                           </Link>
                         </li>
                       ))}
@@ -244,11 +253,12 @@ export default function Navbar() {
                         <Link
                           href={child.href}
                           onClick={() => setMobileOpen(false)}
-                          className={`flex min-h-12 items-center pl-3 text-lg font-semibold ${
+                          className={`flex min-h-12 flex-col justify-center py-1 pl-3 text-lg font-semibold ${
                             isActive(pathname, child.href) ? "text-forest" : "text-ink"
                           }`}
                         >
                           {child.label}
+                          {child.note && <span className="text-sm font-normal text-ink">{child.note}</span>}
                         </Link>
                       </li>
                     ))}
