@@ -1,3 +1,4 @@
+import BrandIntro from "@/components/layout/BrandIntro";
 import HomeHero from "@/components/sections/HomeHero";
 import TrustStrip from "@/components/sections/TrustStrip";
 import SymptomBar from "@/components/sections/SymptomBar";
@@ -25,6 +26,8 @@ import CTASection from "@/components/sections/CTASection";
 export default function Home() {
   return (
     <>
+      {/* Once per visit; decorative, aria-hidden, skippable. */}
+      <BrandIntro />
       <HomeHero />
       <TrustStrip />
       <SymptomBar />

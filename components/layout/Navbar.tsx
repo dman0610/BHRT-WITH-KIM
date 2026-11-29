@@ -124,7 +124,8 @@ export default function Navbar() {
               href="/"
               className="inline-flex min-h-12 items-center font-heading text-lg font-semibold tracking-wide text-forest min-[400px]:text-xl lg:text-2xl"
             >
-              {SITE.name}
+              {/* The homepage brand intro lands on this span (BrandIntro.tsx). */}
+              <span data-brand-logo>{SITE.name}</span>
             </Link>
 
             {/* Desktop */}

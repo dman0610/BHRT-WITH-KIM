@@ -242,6 +242,96 @@
   background-size: 256px;
 }
 
+/*
+  Brand intro (homepage, once per visit) — see components/layout/BrandIntro.tsx.
+  The whole timeline is CSS so it finishes without JavaScript; JS only adds the
+  flight into the logo slot (from 1.75s) and the skip-on-input.
+
+    0.15 → 0.85s  line draws left → right
+    0.95 → 1.55s  line erases left → right; each letter forms as the tail passes it
+    1.75 → 2.45s  the wordmark flies (JS) or fades (no JS); backdrop fades 1.95 → 2.45s
+    2.45s         navbar logo shown, overlay gone
+*/
+.brand-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  animation: bi-gone 0s linear 2.45s forwards;
+}
+.bi-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--color-cream);
+  /* Starts 0.2s after the flight, so the page appears as the wordmark nears the corner. */
+  animation: bi-fade 0.5s ease-in-out 1.95s forwards;
+}
+.bi-mark {
+  --bi-s: 2.2;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: max-content;
+  white-space: pre;
+  transform: translate(-50%, -50%) scale(var(--bi-s));
+  animation: bi-fade 0.45s ease-out 1.75s forwards;
+}
+@media (min-width: 768px) {
+  .bi-mark { --bi-s: 2.8; }
+}
+.bi-mark.bi-flying { animation: none; }
+.bi-line {
+  position: absolute;
+  left: -2%;
+  top: -10%;
+  width: 104%;
+  height: 120%;
+  overflow: visible;
+  pointer-events: none;
+}
+.bi-line path {
+  fill: none;
+  stroke: var(--color-vine);
+  /* User units of the 600×137 box, which maps to the wordmark at ~0.27 in both
+     axes, so this renders ~2.5px before the intro's scale-up. Not
+     vector-effect: non-scaling-stroke, which throws off the pathLength dashes. */
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* dash 1, gap 2: offset 1 → hidden, 0 → whole line, -1 → erased from the left */
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  animation: bi-line 1.4s linear 0.15s forwards;
+}
+/* The kerned word holds the box and takes over at 1.74s; the letters form on top of it. */
+.bi-word { display: block; opacity: 0; animation: bi-show 0s linear 1.74s forwards; }
+.bi-letters { position: absolute; left: 0; top: 0; animation: bi-fade 0s linear 1.74s forwards; }
+.bi-word::before, .bi-letter::before { content: attr(data-ch); }
+.bi-letter { opacity: 0; display: inline-block; animation: bi-letter 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+/* Hide the real logo until the wordmark lands in its place. */
+body:has(#brand-intro) [data-brand-logo] { animation: bi-logo 0s linear 2.45s both; }
+
+@keyframes bi-line {
+  0% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  50% { stroke-dashoffset: 0; animation-timing-function: linear; }
+  57.1% { stroke-dashoffset: 0; animation-timing-function: linear; }
+  100% { stroke-dashoffset: -1; }
+}
+@keyframes bi-letter {
+  from { opacity: 0; transform: translateY(4px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bi-fade { to { opacity: 0; } }
+@keyframes bi-show { to { opacity: 1; } }
+@keyframes bi-gone { to { visibility: hidden; pointer-events: none; } }
+@keyframes bi-logo { from { visibility: hidden; } to { visibility: visible; } }
+
+/* Reduced motion: no intro at all (the gate also skips it before paint). */
+@media (prefers-reduced-motion: reduce) {
+  .brand-intro { display: none; }
+  body:has(#brand-intro) [data-brand-logo] { animation: none; }
+}
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-on-scroll {
