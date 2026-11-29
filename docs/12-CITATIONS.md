@@ -201,6 +201,12 @@ perimenopause, postmenopause**.
 
 ## 2b. WorldLink Medical provider directory — the fix for "AI can't find her training"
 
+✅ **Live as of 2026-11-28:**
+<https://directory.worldlinkmedical.com/united-states/lehi/bhrt-providers/bhrt-with-kim>.
+It lists BHRT with Kim in Lehi with NPI 1316718968, the site phone, no street
+address, and a link to bhrtwithkim.com. The site links it from `/about#verify`,
+`/llms.txt` and `MedicalBusiness.sameAs`. The history below is kept for context.
+
 **Highest-value single listing available, $49.99/year.** Found 2026-11-05:
 WorldLink runs a public provider directory, and **nine WorldLink-trained Utah
 providers are listed — Kim is not**, including Rosa Clinic in South Jordan and
@@ -210,7 +216,7 @@ source and Kim has only her own site.
 
 - Eligibility: a prescriber who has completed Part I of WorldLink's BHRT series (Kim, May 2026)
 - Sign up: <https://directory.worldlinkmedical.com/join> → Provider Listing → checkout. Listings are reviewed before going live
-- Use the NAP block and description above. Website: `https://bhrtwithkim.com`. City: South Jordan, Utah
+- Use the NAP block and description above. Website: `https://bhrtwithkim.com`. City: Lehi, Utah (was South Jordan until 2026-11-11)
 - Never describe her as "WorldLink certified" — certification is a separate exam she has not taken
 
 ## 3. Apple Business Connect

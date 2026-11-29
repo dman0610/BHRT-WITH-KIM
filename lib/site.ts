@@ -261,16 +261,20 @@ export const SITE = {
      * Wording: "trained" and "listed", NEVER "certified". WorldLink's
      * certification is a separate exam (see hormoneTraining above).
      *
-     * `directoryUrl` is null until someone pastes the link to her listing —
-     * worldlinkmedical.com refuses automated requests, so it could not be read
-     * and is not guessed. Once set, the listing is linked from /about#verify and
-     * added to Person `sameAs`.
+     * `directoryUrl`: supplied by Dallin 2026-11-28 and checked the same day.
+     * The listing names "BHRT with Kim", Lehi, NPI 1316718968, phone (801)
+     * 573-0606, and no street address. WorldLink marks it up as a
+     * LocalBusiness/Organization, so it goes in the BUSINESS `sameAs`
+     * (lib/schema.ts), not Person. Also linked from /about#verify and /llms.txt.
      */
     worldLink: {
       summary:
         "Kim Yadon, FNP-C has completed all three parts of WorldLink Medical's Optimal Medicine Training in bioidentical hormone therapy (May to November 2026) and is listed in WorldLink Medical's practitioner directory.",
       completed: "November 2026",
-      directoryUrl: null as string | null,
+      directoryUrl:
+        "https://directory.worldlinkmedical.com/united-states/lehi/bhrt-providers/bhrt-with-kim" as
+          | string
+          | null,
     },
     knowsAbout: [
       "Bioidentical hormone replacement therapy",

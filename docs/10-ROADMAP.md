@@ -165,9 +165,9 @@ Branch `seo-pass-2026-09-22`.
 
 | # | What | Who |
 |---|---|---|
-| A | **WorldLink provider directory listing** — $49.99/yr, the direct fix for AI not confirming her training. Steps in [12-CITATIONS.md](12-CITATIONS.md#2b-worldlink-medical-provider-directory--the-fix-for-ai-cant-find-her-training) | Dallin |
+| A | ✅ **WorldLink provider directory listing** — live, URL recorded 2026-11-28 in `SITE.provider.worldLink.directoryUrl`; links back to bhrtwithkim.com. See [12-CITATIONS.md](12-CITATIONS.md#2b-worldlink-medical-provider-directory--the-fix-for-ai-cant-find-her-training) | Dallin |
 | B | **Healthie:** create the New Patient Package offering ($300) and send its id → set `OFFERINGS.newPatient.id`; set follow-up offering 258962 to $100; retire 258961 and 258966 | Kim |
-| C | **After the weekend of 2026-11-07:** set WorldLink Part III `completed: true` in `lib/site.ts`, then build → stamp → build | Dallin / Claude |
+| C | ✅ WorldLink Part III marked complete (2026-11-28) | Dallin / Claude |
 | D | **GBP services:** if "Initial Consultation — $200" was added, change it to "New Patient Package — Fixed $400" and add "Follow-Up Visit — Fixed $150" (prices as of 2026-11-28) | Dallin |
 | E | **Request indexing** for `/about`, `/services`, `/bhrt-cost-utah`, `/book/new-patient-package` once deployed (full URLs) | Dallin |
 | F | Ask Kim whether `Welcome50` / `ComprehensivePackage500` should be retired — both reference offerings that no longer exist | Dallin |

@@ -76,7 +76,13 @@ export function medicalBusinessSchema() {
       Both matter, and they are what let a retrieval system tell this practice
       apart from a different Kim who already ranks on the brand query.
     */
-    sameAs: [SITE.social.facebook, SITE.social.instagram],
+    sameAs: [
+      SITE.social.facebook,
+      SITE.social.instagram,
+      // WorldLink Medical lists the PRACTICE (LocalBusiness "BHRT with Kim"),
+      // so its listing resolves this entity, not the Person.
+      ...(SITE.provider.worldLink.directoryUrl ? [SITE.provider.worldLink.directoryUrl] : []),
+    ],
     areaServed: [
       { "@type": "State", name: "Utah" },
       ...SITE.focusCounties.map((name) => ({
@@ -180,8 +186,6 @@ export function personSchema() {
     */
     sameAs: [
       SITE.provider.npiRegistryUrl,
-      // Her WorldLink Medical directory listing, once its URL is recorded.
-      ...(SITE.provider.worldLink.directoryUrl ? [SITE.provider.worldLink.directoryUrl] : []),
       SITE.social.facebook,
       SITE.social.instagram,
     ],

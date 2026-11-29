@@ -100,10 +100,13 @@ row and trust strip, the top of `/about`, `/about#verify`, Meet Kim, and
 the homepage FAQ. Single source: `SITE.provider.worldLink`.
 
 - Wording is **"trained" / "listed"**, never "certified" (the exam is separate).
-- **The listing URL is not recorded yet.** worldlinkmedical.com refuses
-  automated requests, so it could not be read or verified. Paste it into
-  `SITE.provider.worldLink.directoryUrl`; that adds a "View the listing" link
-  on `/about#verify` and the URL to `Person.sameAs`.
+- **Listing URL** (Dallin, 2026-11-28; read and checked the same day):
+  <https://directory.worldlinkmedical.com/united-states/lehi/bhrt-providers/bhrt-with-kim>.
+  It lists the practice "BHRT with Kim", Lehi UT 84048, NPI 1316718968, phone
+  8015730606, credential NP, licensed in UT, **street address "N/A"** (consistent
+  with the address policy). Its schema is LocalBusiness/Organization, so the URL
+  is in the `MedicalBusiness` `sameAs`, not `Person`. Linked from
+  `/about#verify` ("View the listing") and `/llms.txt`.
 
 **Spelling:** the company is **WorldLink Medical** (capital L). The site had
 "Worldlink" in four places until 2026-11-05; `npm run verify` now fails on it.
