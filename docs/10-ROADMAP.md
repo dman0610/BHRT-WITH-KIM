@@ -87,7 +87,19 @@ the day *before* it, so it is not the cause.
 
 ---
 
-## Built 2026-11-28 — same branch, NOT deployed
+## Hero redesign — branch `hero-intro`, NOT deployed (2026-12-06)
+
+Waiting on Dallin's review of the Vercel preview. Restore point: tag
+`before-hero-intro` (= production `fd6b4f6`). Commits are one step each, so any
+one can be dropped.
+
+- **Brand intro** (`BrandIntro.tsx`): the wordmark draws in and flies to the logo, ~2.45s, once per visit, skippable, CSS-first
+- **Meadow** (`HeroMeadow.tsx`): paper-cut scene replaces Kim's headshot; proof row and symptom chips removed (repeats of the sections below)
+- **Meet Kim moved up** under the trust strip: her photo ~1,280px down a phone, was ~6,400px
+- **Time-of-day sky** (`hero-sky-script.ts`): six contrast-checked looks from the real sun over Lehi; preview with `/?sky=cycle`
+- ⚠️ **Before merging: confirm the license of the "Brusha" artwork** on its 21st.dev page. 21st.dev's terms leave ownership with each component's author and restrict redistribution; the source is in `hero-prompts/` (git-ignored)
+
+## Built 2026-11-28 — deployed 2026-11-28 (`fd6b4f6`)
 
 - **Booking everywhere:** a three-door chooser (free call · New Patient Package · follow-up) on the homepage, `/book` and the follow-up page; "Services & Pricing" nav menu lists both paid booking pages with prices; hero gains "Already decided? Book the New Patient Package"; footer links both
 - **`/book/new-patient-package` and `/book/follow-up` redesigned** as sales pages: price and book-now in the hero, what's included as a timeline, a start-to-finish cost table, three package FAQs (FAQPage), a before-you-book checklist for returning patients
@@ -95,10 +107,9 @@ the day *before* it, so it is not the cause.
 - **Side vines restored** sitewide (they had been scoped to the hero and effectively vanished)
 - **Site audit** of all 38 pages at 375 and 1280: no horizontal scroll, broken images, missing alt text, sub-14px text or console errors. Fixed: undersized tap targets (wordmark, footer legal links, FAQ rows, article links, related chips, contact toggles), article body text that the colour rename had made forest, the article back-link overlapping its badge, the contact page's outdated three steps
 
-## Built 2026-11-11 — on branch `redesign-conversion-pass`, NOT deployed
+## Built 2026-11-11 — deployed 2026-11-28 (`fd6b4f6`)
 
-Waiting on Dallin's review on localhost, and on Kim confirming no quoted Google
-review was incentivized (OPEN-QUESTIONS). Before merging: `npm run build && npm run verify`.
+Still owed by Kim: confirm no quoted Google review was incentivized (OPEN-QUESTIONS).
 
 - **Homepage rebuilt for conversion.** Hook first: at 375×812 the headline, subhead and gold booking button sit above the fold (button bottom 508px, was ~1,770px). Order: hero → trust strip → symptoms → how it works → Meet Kim → approach → Google reviews → FAQ accordion (+ FAQPage schema) → final CTA
 - **Seven-token palette, 18px body text, one CTA vocabulary** sitewide ([09-DESIGN-SYSTEM.md](09-DESIGN-SYSTEM.md)). Gold means "book"; verify enforces it
