@@ -14,7 +14,12 @@ export const RETIRE_CSS =
  * first homepage load of a tab session; on a repeat load, with reduced motion,
  * or if storage is blocked, it hides the overlay before it can paint. Plain
  * ES5 so it runs anywhere.
+ *
+ * When the intro plays it also sets `--intro-hold`, so the hero's meadow rises
+ * as the wordmark lands instead of behind the cream backdrop. Like the skip
+ * style, it goes in a <style> appended to <head> — never an attribute on
+ * <html>, which React would see as a hydration mismatch.
  */
 export const INTRO_GATE = `(function(){function r(){var s=document.createElement("style");s.textContent=${JSON.stringify(
   RETIRE_CSS,
-)};document.head.appendChild(s);window.__bhrtIntro="skip"}try{if(location.pathname!=="/")return;if(sessionStorage.getItem("bhrt-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches){r();return}sessionStorage.setItem("bhrt-intro","1");window.__bhrtIntro="play"}catch(e){r()}})();`;
+)};document.head.appendChild(s);window.__bhrtIntro="skip"}try{if(location.pathname!=="/")return;if(sessionStorage.getItem("bhrt-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches){r();return}sessionStorage.setItem("bhrt-intro","1");window.__bhrtIntro="play";var h=document.createElement("style");h.textContent=":root{--intro-hold:2.1s}";document.head.appendChild(h)}catch(e){r()}})();`;

@@ -332,6 +332,97 @@ body:has(#brand-intro) [data-brand-logo] { animation: bi-logo 0s linear 2.45s bo
   body:has(#brand-intro) [data-brand-logo] { animation: none; }
 }
 
+/*
+  Meadow — the homepage hero's artwork (components/sections/HeroMeadow.tsx).
+
+  Phones: the strip sits under the copy, drawn wider than the screen and
+  cropped, centred on the composition (~45.6% across). From 768px it is pinned
+  to the hero's bottom edge, at most 1680px wide, and the copy reserves room
+  above it (.hero-copy padding).
+
+  Motion: one staggered rise on load, after the brand intro (--intro-hold).
+  Idle loops run only from 768px (each moving piece re-runs the paper filter
+  every frame); the ripples are outside the filter and drift everywhere.
+  Reduced motion: nothing moves.
+*/
+.hero-meadow { container-type: inline-size; }
+.meadow {
+  position: relative;
+  pointer-events: none;
+  user-select: none;
+  aspect-ratio: 1424 / 457;
+  width: 240%;
+  margin-left: -59.5%;
+  /* The top of the cropped strip is mostly sky on phones; tuck it up under
+     the copy so the hero doesn't end in an empty band. */
+  margin-top: -16cqw;
+}
+@media (min-width: 480px) { .meadow { width: 190%; margin-left: -36.6%; margin-top: -12cqw; } }
+@media (min-width: 640px) { .meadow { width: 165%; margin-left: -25.2%; margin-top: -10cqw; } }
+@media (min-width: 768px) {
+  .meadow {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: min(100cqw, 1680px);
+    margin: 0;
+    translate: -50% 0;
+  }
+  /* Tablets: the copy runs nearly full width, so it clears the whole strip. */
+  .hero-copy { padding-bottom: calc(min(100cqw, 1680px) * 0.34); }
+}
+@media (min-width: 1024px) {
+  /* The copy column stays left of the tall right-hand pieces, and on the left
+     the artwork only starts ~34% down the strip, so less room is needed. */
+  .hero-copy { padding-bottom: calc(min(100cqw, 1680px) * 0.235); }
+}
+.meadow-piece { position: absolute; }
+.meadow-paper { filter: url(#lumora-paper); }
+.meadow-paper-wide { filter: url(#lumora-paper-wide); }
+
+/* The copy box reaches down over the artwork; only its real text and links
+   take the pointer, so it never swallows hovers meant for the plants. */
+.hero-copy { pointer-events: none; }
+.hero-copy :is(h1, p, a) { pointer-events: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .meadow-piece {
+    animation: mw-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--intro-hold, 0s) + 0.3s + var(--mw-in, 0s)) backwards;
+  }
+  .meadow-detail { --mw-rise: 18px; }
+  .mw-wave { animation: mw-wave var(--mw-wd, 6s) linear infinite; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  .mw-sway { animation: mw-sway var(--mw-d) ease-in-out var(--mw-dl) infinite alternate; }
+  .mw-float { animation: mw-float 2.6s ease-in-out infinite alternate; }
+  .mw-bird { animation: mw-bird 2.6s ease-in-out infinite alternate; }
+  .mw-wing { transform-box: fill-box; transform-origin: 9% 90%; animation: mw-wing 1.4s ease-in-out infinite alternate; }
+  .mw-tail { transform-box: fill-box; transform-origin: 0% 12%; animation: mw-tail 0.9s ease-in-out infinite alternate; }
+}
+.mw-paused :is(.mw-sway, .mw-float, .mw-bird, .mw-wing, .mw-tail, .mw-wave) { animation-play-state: paused; }
+
+/* Desktop hover, on the painted shapes only: a leaf sways, a flower or the sun
+   grows, the bird bobs. */
+@media (hover: hover) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .meadow :is(.mw-leaf, .mw-pop, .mw-bird-bob) * { pointer-events: visiblePainted; }
+  .mw-leaf { transform-box: fill-box; transform-origin: 50% 100%; }
+  .mw-leaf:hover { animation: mw-brush 1.1s ease-in-out; }
+  .mw-pop { transform-box: fill-box; transform-origin: 50% 50%; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .mw-pop:hover { transform: scale(1.1); }
+  .mw-pop-lg:hover { transform: scale(1.15); }
+  .mw-bird-bob:hover { animation: mw-bob 1.3s ease-in-out; }
+}
+
+@keyframes mw-rise { from { opacity: 0; translate: 0 var(--mw-rise, 40px); } }
+@keyframes mw-wave { to { transform: translateX(var(--mw-wx)); } }
+@keyframes mw-sway { from { transform: rotate(var(--mw-a)); } to { transform: rotate(calc(var(--mw-a) * -1)); } }
+@keyframes mw-float { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+@keyframes mw-bird { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+@keyframes mw-wing { from { transform: rotate(26deg); } to { transform: rotate(-18deg); } }
+@keyframes mw-tail { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes mw-brush { 25% { transform: rotate(6deg); } 50% { transform: rotate(-5deg); } 75% { transform: rotate(2deg); } }
+@keyframes mw-bob { 25% { transform: translateY(-12px); } 50% { transform: translateY(3px); } 75% { transform: translateY(-5px); } }
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-on-scroll {

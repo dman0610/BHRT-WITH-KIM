@@ -99,6 +99,10 @@ export default function BrandIntro() {
     let flight: Animation | undefined;
 
     const finish = () => {
+      // Skipped: the meadow need not wait for the intro any more.
+      const now = document.createElement("style");
+      now.textContent = ":root{--intro-hold:0s}";
+      document.head.appendChild(now);
       for (const a of root.getAnimations({ subtree: true })) a.finish();
       logo?.getAnimations().forEach((a) => a.finish());
       flight?.finish();
