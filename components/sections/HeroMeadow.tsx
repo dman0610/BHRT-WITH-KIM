@@ -15,43 +15,33 @@ import MeadowMotionGate from "@/components/sections/MeadowMotionGate";
  *     reads as the gold booking buttons.
  *   - Motion moved from the `motion` library to CSS (globals.css, "Meadow"),
  *     so this is a server component: no new dependency, no hydration, and the
- *     art is in the HTML on first paint.
+ *     art is in the HTML on first paint. The per-leaf sway became per-piece
+ *     sway (see MOTION).
  *
  * SKY. The sun is not a fixed piece: it rides an arc set by the hero's
  * time-of-day sky (hero-sky-script.ts) and sets behind the hills; a crescent
- * moon takes over at night, and the pieces dim through dusk (--meadow-b/-s).
+ * moon takes over at night. Sun and moon sit in their own layer BEHIND the
+ * land; the land dims through dusk as one group (a single GPU filter on
+ * .meadow-land), so the sun and moon stay bright.
  *
- * MOTION. One entrance: every piece rises into place, staggered, timed to land
- * after the brand intro (`--intro-hold`, set by brand-intro-gate.ts). Idle
- * loops — plants sway, the bird hovers, the star floats — run only from 768px
- * up, because each moving piece re-runs its paper-texture filter every frame,
- * which is cheap on a laptop and not on a phone. The water ripples sit outside
- * the filter and drift on every screen. Reduced motion: nothing moves.
- * MeadowMotionGate pauses the idle loops while the hero is off screen.
+ * MOTION — PERFORMANCE RULES (measured 2026-12-06, see globals.css "Meadow").
+ * Nothing moves inside an SVG at rest. Moving SVG shapes can't be handed to
+ * the compositor: the first version swayed ~50 leaves, grass clumps and
+ * ripples inside the SVGs, and every frame re-styled, repainted and
+ * re-textured them (46% of the main thread on desktop). Now:
+ *   - whole pieces sway/float/bob as their own HTML layer (`.meadow-move`,
+ *     transform only), so the textured drawing is rasterised once and the
+ *     GPU moves it: ~free.
+ *   - grass and the water ripples are still.
+ *   - the bird keeps its wing beat (the only in-SVG idle motion) and is drawn
+ *     without the paper filter, so that repaint is one small drawing.
+ *   - one staggered rise on load (translate + opacity), after the brand intro
+ *     (`--intro-hold`). Reduced motion: nothing moves. MeadowMotionGate pauses
+ *     the idle loops while the hero is off screen.
  *
  * Decorative only: aria-hidden, no text, pointer events only on the painted
  * shapes (desktop hover: a leaf sways, a flower grows, the bird bobs).
  */
-
-/** The pivot an SVG element's rotate/scale needs: its own box, at x/y (0–1). */
-const fillBox = (x: number, y: number) =>
-  ({ transformBox: "fill-box", transformOrigin: `${+(x * 100).toFixed(2)}% ${+(y * 100).toFixed(2)}%` }) as const;
-
-/** A leaf sways from its base. */
-const LEAF_BOX = fillBox(0.5, 1);
-
-/**
- * Idle sway as CSS variables for `.mw-sway`: lean `amp` degrees each way, each
- * plant on its own tempo, direction and start (from `seed`), so the garden
- * never moves in lockstep.
- */
-const sway = (amp: number, seed: number, box: ReturnType<typeof fillBox>) =>
-  ({
-    ...box,
-    "--mw-a": `${seed % 2 ? amp : -amp}deg`,
-    "--mw-d": `${1 + (seed % 5) * 0.35}s`,
-    "--mw-dl": `${(seed % 4) * 0.25}s`,
-  }) as CSSProperties;
 
 /* ─────────────────────── Artwork (from Brusha, recoloured) ─────────────────────── */
 
@@ -273,7 +263,7 @@ const LumoraGroundShapes = ({ layer, ...props }: LumoraGroundShapesProps) => {
             {CORNER_LEAVES.map((leaf, i) => (
               <g key={i} transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.angle})`}>
                 {/* idle: sways on its own tempo; hover: this leaf alone sways harder. Both pivot at its base. */}
-                <g className='mw-sway' style={sway(2.5, i + 3, LEAF_BOX)}>
+                <g>
                   <g className='mw-leaf'>
                     <path d={roundLeaf(leaf.len, leaf.half)} fill={leaf.fill} />
                     <g fill='none' stroke={leaf.vein} strokeWidth='2' strokeLinecap='round'>
@@ -342,8 +332,6 @@ const LumoraBlueWaves = (props: SVGProps< SVGSVGElement >) => {
                 <path
                   key={y}
                   d={wavePath(start + (i % 2) * (PERIOD / 2), y, cycles)}
-                  className='mw-wave'
-                  style={{ '--mw-wx': `${i % 2 ? PERIOD : -PERIOD}px`, '--mw-wd': `${5 + (i % 3) * 1.5}s` } as CSSProperties}
                 />
               ))}
             </g>
@@ -391,7 +379,7 @@ const LumoraBlueBird = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 190 168' aria-hidden {...props}>
       {/* idle: hovering flight, bobbing gently in place */}
-      <g className='mw-bird'>
+      <g>
         {/* hover: the bird bobs up and down once */}
         <g className='mw-bird-bob'>
           <g className='mw-tail'>
@@ -469,14 +457,14 @@ const LumoraCenterLeaves = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 160 207' aria-hidden {...props}>
       {/* idle: the whole clump sways softly from its base; each leaf leans on top */}
-      <g className='mw-sway' style={sway(2.5, 4, fillBox(0.45, 1))}>
+      <g>
         {LEAVES.map((leaf, i) => {
           const tone = TONES[leaf.tone]
 
           return (
             <g key={i} transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.angle})`}>
               {/* idle: sways on its own tempo; hover: this leaf alone sways harder. Both pivot at its base. */}
-              <g className='mw-sway' style={sway(4, i + 2, LEAF_BOX)}>
+              <g>
                 <g className='mw-leaf'>
                   <path d={leafPath(leaf.len, leaf.half)} fill={tone.fill} />
                   <path d={halfPath(leaf.len, leaf.half)} fill={tone.light} />
@@ -544,7 +532,7 @@ const LumoraGrass = (props: SVGProps< SVGSVGElement >) => {
         fill='#33603f'
       />
       {CLUMPS.map((clump, c) => (
-        <g key={c} className='mw-sway' style={sway(2.5, c + 20, fillBox(0.5, 1))}>
+        <g key={c}>
           {clump.map(b => (
             <path key={b.x} d={blade(b.x, b.h, b.lean, b.w)} fill={b.fill} />
           ))}
@@ -600,7 +588,7 @@ const LumoraLeftPlants = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 300 304' aria-hidden {...props}>
       {/* idle: the whole cluster sways softly from its base; each leaf leans on top */}
-      <g className='mw-sway' style={sway(2.5, 1, fillBox(0.4, 1))}>
+      <g>
         <g fill='none' stroke='#2d5a3d' strokeWidth='4' strokeLinecap='round'>
           <path d='M168 304 C 168 240, 172 180, 178 120' />
         </g>
@@ -612,7 +600,7 @@ const LumoraLeftPlants = (props: SVGProps< SVGSVGElement >) => {
             return (
               <g key={i} transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.angle})`}>
                 {/* idle: sways on its own tempo; hover: this leaf alone sways harder. Both pivot at its base. */}
-                <g className='mw-sway' style={sway(4, i, LEAF_BOX)}>
+                <g>
                   <g className='mw-leaf'>
                     <path d={leafPath(leaf.len, leaf.half)} fill={tone.fill} />
                     <path d={halfPath(leaf.len, leaf.half)} fill={tone.light} />
@@ -799,7 +787,7 @@ const LumoraMeadowFlowers = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='-240 0 1904 457' aria-hidden {...props}>
       {FLOWERS.map(f => (
-        <g key={f.id} className='mw-sway' style={sway(f.sway, f.seed, fillBox(0.5, 1))}>
+        <g key={f.id}>
           <path
             d={`M${f.x} ${f.y + 4} C ${f.x - 1} ${f.y + (GROUND - f.y) * 0.4}, ${f.x + 2} ${f.y + (GROUND - f.y) * 0.7}, ${f.x + 1} ${GROUND}`}
             fill='none'
@@ -955,7 +943,7 @@ const LumoraPinkFlower = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 142 160' aria-hidden {...props}>
       {/* idle: the whole plant sways on its own tempo from its base; hover still grows the head */}
-      <g className='mw-sway' style={sway(5, 6, fillBox(0.5, 1))}>
+      <g>
         <g fill='none' stroke='#2d5a3d' strokeWidth='4' strokeLinecap='round'>
           <path d='M70 110 C 70 130, 72 146, 74 160' />
         </g>
@@ -1028,7 +1016,7 @@ const LumoraRightPlant = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 150 452' aria-hidden {...props}>
       {/* idle: the whole stalk sways softly from its base, and each leaf leans on top of that */}
-      <g className='mw-sway' style={sway(2.5, 7, fillBox(0.65, 1))}>
+      <g>
         <g fill='none' stroke='#2d5a3d' strokeWidth='4.5' strokeLinecap='round'>
           <path d='M100 452 C 96 330, 90 200, 86 90' />
         </g>
@@ -1040,7 +1028,7 @@ const LumoraRightPlant = (props: SVGProps< SVGSVGElement >) => {
             return (
               <g key={i} transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.angle})`}>
                 {/* idle: sways on its own tempo; hover: this leaf alone sways harder. Both pivot at its base. */}
-                <g className='mw-sway' style={sway(4, i + 5, LEAF_BOX)}>
+                <g>
                   <g className='mw-leaf'>
                     <path d={leafPath(leaf.len, leaf.half)} fill={tone.fill} />
                     <path d={halfPath(leaf.len, leaf.half)} fill={tone.light} />
@@ -1109,7 +1097,7 @@ const LumoraSmallFlowers = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 190 61' aria-hidden {...props}>
       {/* small white daisy, under the daisies above it */}
-      <g className='mw-sway' style={sway(4, 8, fillBox(0.5, 1))}>
+      <g>
         <g fill='none' stroke='#33603f' strokeWidth='3' strokeLinecap='round'>
           <path d='M32 46 C 32 52, 33 57, 34 61' />
         </g>
@@ -1120,7 +1108,7 @@ const LumoraSmallFlowers = (props: SVGProps< SVGSVGElement >) => {
       </g>
 
       {/* small coral bloom, next to the coral flower */}
-      <g className='mw-sway' style={sway(4, 9, fillBox(0.5, 1))}>
+      <g>
         <g fill='none' stroke='#33603f' strokeWidth='3' strokeLinecap='round'>
           <path d='M154 44 C 155 51, 155 56, 156 61' />
         </g>
@@ -1146,7 +1134,7 @@ const LumoraStar = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 66 64' aria-hidden {...props}>
       {/* idle: floats up and down; hover: grows a little */}
-      <g className='mw-float'>
+      <g>
         <g className='mw-pop mw-pop-lg'>
           <path
             d='M33 2 L41.5 22.5 L63 24 L46.5 38.5 L52 61 L33 49 L13.5 61.5 L19.5 38.5 L3 24.5 L24.5 22 Z'
@@ -1209,7 +1197,7 @@ const LumoraWhiteFlowers = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 164 210' aria-hidden {...props}>
       {/* idle: the whole plant sways on its own tempo from its base; hover still grows the head */}
-      <g className='mw-sway' style={sway(3, 2, fillBox(0.5, 1))}>
+      <g>
         <g fill='none' stroke='#33603f' strokeWidth='4' strokeLinecap='round'>
           <path d='M107 70 C 104 120, 98 160, 94 210' />
           <path d='M37 128 C 40 160, 46 186, 50 210' />
@@ -1281,6 +1269,16 @@ const MeadowMoon = (props: SVGProps<SVGSVGElement>) => (
 /** Every piece sits in one 1424 × 457 frame; x / y / w in frame units. */
 const FRAME = { width: 1424, height: 457 };
 
+/**
+ * Idle motion for a whole piece, run by its `.meadow-move` layer (transform
+ * only). `amp` degrees each way for a sway, around `origin`; each piece has
+ * its own tempo and start so the meadow never moves in lockstep.
+ */
+type Motion =
+  | { kind: "sway"; amp: number; dur: number; delay: number; origin: string }
+  | { kind: "float" }
+  | { kind: "bob" };
+
 type Piece = {
   Svg: ComponentType<SVGProps<SVGSVGElement>>;
   x: number;
@@ -1291,11 +1289,20 @@ type Piece = {
   minor?: boolean;
   /** Reaches far past the frame (ground, grass): needs the wider filter region. */
   wide?: boolean;
-  /** Drawn outside the paper filter (continuously moving ripples). */
+  /** Drawn without the paper filter (the ripples; the bird, whose wing beats). */
   bare?: boolean;
   /** Lands last, after the artwork. */
   detail?: boolean;
+  motion?: Motion;
 };
+
+const sway = (amp: number, dur: number, delay: number, origin = "50% 100%"): Motion => ({
+  kind: "sway",
+  amp,
+  dur,
+  delay,
+  origin,
+});
 
 const GroundBack = (props: SVGProps<SVGSVGElement>) => <LumoraGroundShapes layer="back" {...props} />;
 const GroundFront = (props: SVGProps<SVGSVGElement>) => <LumoraGroundShapes layer="front" {...props} />;
@@ -1305,25 +1312,35 @@ const PIECES: Piece[] = [
   { Svg: GroundBack, x: 0, y: 0, w: 1424, wide: true },
   { Svg: LumoraBlueWaves, x: 0, y: 0, w: 1424, bare: true },
   { Svg: GroundFront, x: 0, y: 0, w: 1424, wide: true },
-  { Svg: LumoraStar, x: 1144, y: 56, w: 66, minor: true, detail: true },
-  { Svg: LumoraLeftPlants, x: 180, y: 156, w: 300 },
-  { Svg: LumoraCenterLeaves, x: 728, y: 250, w: 160 },
+  { Svg: LumoraStar, x: 1144, y: 56, w: 66, minor: true, detail: true, motion: { kind: "float" } },
+  { Svg: LumoraLeftPlants, x: 180, y: 156, w: 300, motion: sway(1.4, 3.2, -0.4, "40% 100%") },
+  { Svg: LumoraCenterLeaves, x: 728, y: 250, w: 160, motion: sway(2, 2.6, -1.1, "45% 100%") },
   { Svg: LumoraBirdTrail, x: 982, y: 110, w: 206, minor: true, detail: true },
-  { Svg: LumoraBlueBird, x: 866, y: 50, w: 190, detail: true },
+  { Svg: LumoraBlueBird, x: 866, y: 50, w: 190, detail: true, bare: true, motion: { kind: "bob" } },
   { Svg: LumoraGrass, x: 430, y: 310, w: 1710, wide: true },
-  { Svg: LumoraPinkFlower, x: 653, y: 318, w: 142 },
-  { Svg: LumoraWhiteFlowers, x: 766, y: 316, w: 164 },
-  { Svg: LumoraRightPlant, x: 1276, y: -4, w: 150 },
-  { Svg: LumoraLeftPlants, x: 1000, y: 146, w: 300, flip: true },
-  { Svg: LumoraWhiteFlowers, x: 1078, y: 258, w: 150 },
-  { Svg: LumoraPinkFlower, x: 1186, y: 302, w: 132 },
+  { Svg: LumoraPinkFlower, x: 653, y: 318, w: 142, motion: sway(2.6, 2.2, -0.7) },
+  { Svg: LumoraWhiteFlowers, x: 766, y: 316, w: 164, motion: sway(2.2, 2.9, -1.6) },
+  { Svg: LumoraRightPlant, x: 1276, y: -4, w: 150, motion: sway(1.2, 3.6, -2, "65% 100%") },
+  { Svg: LumoraLeftPlants, x: 1000, y: 146, w: 300, flip: true, motion: sway(1.4, 3.4, -1.3, "40% 100%") },
+  { Svg: LumoraWhiteFlowers, x: 1078, y: 258, w: 150, motion: sway(2.2, 2.5, -0.2) },
+  { Svg: LumoraPinkFlower, x: 1186, y: 302, w: 132, motion: sway(2.6, 2.4, -1.9) },
   { Svg: LumoraMeadowFlowers, x: -240, y: 0, w: 1904 },
-  { Svg: LumoraWhiteFlowers, x: 260, y: 252, w: 164 },
-  { Svg: LumoraSmallFlowers, x: 210, y: 396, w: 190 },
-  { Svg: LumoraPinkFlower, x: 402, y: 306, w: 142 },
+  { Svg: LumoraWhiteFlowers, x: 260, y: 252, w: 164, motion: sway(2.2, 2.7, -0.9) },
+  { Svg: LumoraSmallFlowers, x: 210, y: 396, w: 190, motion: sway(2.4, 2.1, -1.4) },
+  { Svg: LumoraPinkFlower, x: 402, y: 306, w: 142, motion: sway(2.6, 2.3, -0.5) },
 ];
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+
+const motionStyle = (m: Motion): CSSProperties =>
+  m.kind === "sway"
+    ? ({
+        "--mw-a": `${m.amp}deg`,
+        "--mw-d": `${m.dur}s`,
+        "--mw-dl": `${m.delay}s`,
+        transformOrigin: m.origin,
+      } as CSSProperties)
+    : {};
 
 export default function HeroMeadow() {
   let artwork = 0;
@@ -1332,45 +1349,59 @@ export default function HeroMeadow() {
   return (
     <div className="meadow" aria-hidden="true">
       <LumoraPaperTexture />
+
       {/*
-        The sun and the moon, drawn first so the sun sets behind the hills.
-        Position and visibility come from the hero sky (hero-sky-script.ts):
-        --sun-x runs sunrise → sunset along the arc, --sun-y is height, and
-        both fade on the registered-property transitions in globals.css.
+        Sun and moon, behind the land so the sun sets behind the hills, and
+        outside its dimming so they stay bright. Position and visibility come
+        from the hero sky (hero-sky-script.ts).
       */}
-      <div className="meadow-piece meadow-sun" style={{ "--mw-in": "0.30s" } as CSSProperties}>
-        <div className="meadow-paper">
-          <LumoraYellowCircle className="block h-auto w-full overflow-visible" />
+      <div className="meadow-celestial">
+        <div className="meadow-piece meadow-sun" style={{ "--mw-in": "0.30s" } as CSSProperties}>
+          <div className="meadow-paper">
+            <LumoraYellowCircle className="block h-auto w-full overflow-visible" />
+          </div>
+        </div>
+        <div className="meadow-piece meadow-moon" style={{ "--mw-in": "0.30s" } as CSSProperties}>
+          <div className="meadow-paper">
+            <MeadowMoon className="block h-auto w-full overflow-visible" />
+          </div>
         </div>
       </div>
-      <div className="meadow-piece meadow-moon" style={{ "--mw-in": "0.30s" } as CSSProperties}>
-        <div className="meadow-paper">
-          <MeadowMoon className="block h-auto w-full overflow-visible" />
-        </div>
-      </div>
-      {PIECES.map((p, i) => {
-        // Artwork rises in paint order; the small details land last.
-        const delay = p.detail ? 0.32 + detail++ * 0.06 : artwork++ * 0.02;
-        return (
-          <div
-            key={i}
-            className={`meadow-piece${p.minor ? " hidden sm:block" : ""}${p.detail ? " meadow-detail" : ""}`}
-            style={
-              {
-                left: pct(p.x, FRAME.width),
-                top: pct(p.y, FRAME.height),
-                width: pct(p.w, FRAME.width),
-                transform: p.flip ? "scaleX(-1)" : undefined,
-                "--mw-in": `${delay.toFixed(2)}s`,
-              } as CSSProperties
-            }
-          >
-            <div className={p.bare ? "meadow-bare" : p.wide ? "meadow-paper meadow-paper-wide" : "meadow-paper"}>
+
+      <div className="meadow-land">
+        {PIECES.map((p, i) => {
+          // Artwork rises in paint order; the small details land last.
+          const delay = p.detail ? 0.32 + detail++ * 0.06 : artwork++ * 0.02;
+          const art = (
+            <div className={p.bare ? undefined : p.wide ? "meadow-paper meadow-paper-wide" : "meadow-paper"}>
               <p.Svg className="block h-auto w-full overflow-visible" />
             </div>
-          </div>
-        );
-      })}
+          );
+          return (
+            <div
+              key={i}
+              className={`meadow-piece${p.minor ? " hidden sm:block" : ""}${p.detail ? " meadow-detail" : ""}`}
+              style={
+                {
+                  left: pct(p.x, FRAME.width),
+                  top: pct(p.y, FRAME.height),
+                  width: pct(p.w, FRAME.width),
+                  transform: p.flip ? "scaleX(-1)" : undefined,
+                  "--mw-in": `${delay.toFixed(2)}s`,
+                } as CSSProperties
+              }
+            >
+              {p.motion ? (
+                <div className={`meadow-move mw-${p.motion.kind}`} style={motionStyle(p.motion)}>
+                  {art}
+                </div>
+              ) : (
+                art
+              )}
+            </div>
+          );
+        })}
+      </div>
       <MeadowMotionGate />
     </div>
   );

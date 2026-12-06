@@ -81,13 +81,14 @@ return{a:a,x:Math.max(.06,Math.min(.88,(H+H0)/(2*H0))),y:a<=0?1:Math.max(0,1-a/n
 }
 function phase(s){return s.a>=8?"day":s.a>=-4?(s.m?"sunrise":"sunset"):s.a>=-10?(s.m?"dawn":"dusk"):"night"}
 function css(k,s){var p=P[k],y=s.y;
-var v="--sky-t:"+p.t+";--sky-m:"+p.m+";--sky-b:"+p.b+";--meadow-b:"+p.mb+";--meadow-s:"+p.ms+";--sky-night:"+p.n+";--sun-x:"+s.x.toFixed(3)+";--sun-y:"+y.toFixed(3)+";--sun-o:"+(s.a>-2?1:0);
+var v="--sky-t:"+p.t+";--sky-m:"+p.m+";--sky-b:"+p.b+";--sky-night:"+p.n+";--sun-x:"+s.x.toFixed(2)+";--sun-y:"+y.toFixed(2)+";--sun-o:"+(s.a>-2?1:0);
+if(p.mb<1)v+=";--meadow-filter:brightness("+p.mb+") saturate("+p.ms+")";
 if(p.d)v+=";--hero-head:#f5f2ed;--hero-kicker:#e8ede9;--hero-body:#ece8e1;--hero-link:#f5f2ed;--hero-link-h:#ffffff;--hero-2nd:#f5f2ed;--hero-ring:#f5f2ed";
 return".hero-meadow{"+v+"}";}
 window.__bhrtSky=function(force,date){
 var k,s;if(force&&P[force]){k=force;s=FAKE[force]}else{s=sun(date||new Date());k=phase(s)}
 var e=document.getElementById("bhrt-sky");if(!e){e=document.createElement("style");e.id="bhrt-sky";document.head.appendChild(e)}
-e.textContent=css(k,s);return k};
+var c=css(k,s);if(e.textContent!==c)e.textContent=c;return k};
 window.__bhrtSkyPhases=["night","dawn","sunrise","day","sunset","dusk"];
 window.__bhrtSkySun=sun;
 try{var q=location.pathname==="/"?(location.search.match(/[?&]sky=([a-z]+)/)||[])[1]:null;window.__bhrtSky(q)}catch(e){}
