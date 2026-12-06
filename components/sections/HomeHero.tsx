@@ -92,7 +92,8 @@ export default function HomeHero() {
               className="hero-link inline-flex min-h-12 items-center text-base font-semibold underline underline-offset-4"
             >
               Already decided? Book the {OFFERINGS.newPatient.label}:{" "}
-              {usd(OFFERINGS.newPatient.price ?? 0)} for your first two visits &rarr;
+              {usd(OFFERINGS.newPatient.price ?? 0)}
+              {" for your first two visits "}&rarr;
             </Link>
           </p>
           {/*
