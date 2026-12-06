@@ -77,8 +77,9 @@ export default function HomeFaq() {
     },
   ];
 
+  // Mint since 2026-12-06: it follows the cream ServicePreview on the homepage.
   return (
-    <section className="bg-cream py-16 md:py-24">
+    <section className="bg-mint py-16 md:py-24">
       <JsonLd
         schema={faqSchema(items.map((i) => ({ question: i.question, answer: i.paragraphs.join(" ") })))}
       />

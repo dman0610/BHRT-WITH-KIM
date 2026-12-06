@@ -14,10 +14,16 @@ import CTASection from "@/components/sections/CTASection";
  * Homepage, rebuilt 2026-11-11 for conversion: the ask comes first, then the
  * reasons. Sections alternate cream and mint, ending on the forest CTA band.
  *
- * The visitor's path (2026-11-28): the hook and a direct booking door → proof
- * → "is this me?" (symptoms) → how it works → choose where to start, with
- * every price → who Kim is → her approach → what patients say → questions →
+ * The visitor's path (2026-12-06): the hook and a direct booking door → proof
+ * and who Kim is → "is this me?" (symptoms) → how it works → choose where to
+ * start, with every price → what patients say → her approach → questions →
  * one last ask.
+ *
+ * Meet Kim moved up when her headshot left the hero: hers is the only face on
+ * the page, and for a one-provider practice it belongs near the top, not
+ * ~6,400px down a phone. It follows the mint trust strip as one mint block;
+ * testimonials moved up beside the prices and HomeFaq went mint to keep the
+ * cream/mint alternation below.
  *
  * Every section is server-rendered and none fades in on scroll — content that
  * starts at opacity 0 and waits for JavaScript is invisible to a visitor whose
@@ -30,12 +36,12 @@ export default function Home() {
       <BrandIntro />
       <HomeHero />
       <TrustStrip />
+      <MeetKim />
       <SymptomBar />
       <HowItWorks />
       <BookingOptions />
-      <MeetKim />
-      <ServicePreview />
       <TestimonialSection />
+      <ServicePreview />
       <HomeFaq />
       <CTASection />
     </>
