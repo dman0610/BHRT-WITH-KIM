@@ -341,25 +341,24 @@ body:has(#brand-intro) [data-brand-logo] { animation: bi-logo 0s linear 2.45s bo
   above it (.hero-copy padding).
 
   ─────────────────────────────────────────────────────────────────────────
-  PERFORMANCE: ONLY TRANSFORM AND OPACITY MOVE, AND ONLY ON HTML LAYERS.
+  PERFORMANCE: THE MEADOW IS STILL, AND IT IS PAINTED ONCE.
   ─────────────────────────────────────────────────────────────────────────
-  Measured 2026-12-06 (Chrome, main-thread time while the hero idles): the
-  first version animated ~50 shapes inside the SVGs — leaves, grass clumps,
-  ripples — and each frame re-styled, repainted and re-ran the paper-texture
-  filter for them: 46% busy on desktop, 42% on a 4×-throttled phone. SVG
-  motion cannot be handed to the compositor; an HTML layer's transform can.
-  So:
-    - .meadow-move: one layer per moving piece, `will-change: transform`.
-      The textured drawing inside is rasterised once; the GPU moves it.
-    - No idle motion inside any SVG except the bird's wing and tail, and the
-      bird is drawn without the paper filter, so that repaint is tiny.
-    - Idle motion runs from 768px up. Phones: the rise on load, then still.
-  Result: desktop 46% → 8% busy; 4×-throttled phone 42% → 7%.
-    - Grass and ripples are still. Dusk dimming is one `filter` on the whole
-      land (transitioned, so the compositor animates it), not a filter chain
-      on every piece.
-  Don't add an idle animation to an element inside an <svg>; give the whole
-  piece a motion in PIECES instead. Reduced motion: nothing moves.
+  Each piece carries an SVG paper-texture filter (feTurbulence), which is
+  expensive to paint — Safari especially. Two earlier versions lagged:
+    1. ~50 shapes swaying/drifting inside the SVGs repainted and re-filtered
+       every frame (46% of the main thread on desktop);
+    2. once moved to GPU layers, the per-minute sun update still slid the sun
+       for 4s behind the land, in the same paint layer, so the textured land
+       was repainted every frame of it, every minute.
+  So (Dallin, 2026-12-06: "freeze everything in place"):
+    - no idle motion at all; one staggered rise on load (translate + opacity)
+    - .meadow-land and .meadow-celestial are separate GPU layers: the land is
+      rasterised once with its texture and nothing behind or in front of it
+      makes it repaint
+    - the sun snaps to its new spot (it moves a fraction of a percent a
+      minute); only its rise and set fade
+  Don't add idle animation to the meadow, and don't let anything move in the
+  same layer as the land.
 */
 .hero-meadow { container-type: inline-size; }
 .meadow {
@@ -393,17 +392,22 @@ body:has(#brand-intro) [data-brand-logo] { animation: bi-logo 0s linear 2.45s bo
      the artwork only starts ~34% down the strip, so less room is needed. */
   .hero-copy { padding-bottom: calc(min(100cqw, 1680px) * 0.235); }
 }
+@media (min-width: 1024px) and (max-width: 1199px) {
+  /* Narrow desktops: the bird (~61% across, ~3.5% of the width below the
+     strip's top) sits level with the end of the package link. Reserve enough
+     that the copy ends above it. */
+  .hero-copy { padding-bottom: calc(min(100cqw, 1680px) * 0.29); }
+}
 .meadow-celestial, .meadow-land { position: absolute; inset: 0; }
+/* Own GPU layers: the textured land paints once and is never repainted by the
+   sun, the sky or scrolling. */
+.meadow-celestial, .meadow-land { will-change: transform; }
 /* Dusk and night: the whole land dims as one compositor filter. The sky
    script sets --meadow-filter; daylight leaves it unset (no filter at all). */
 .meadow-land { filter: var(--meadow-filter, none); transition: filter 4s ease-in-out; }
 .meadow-piece { position: absolute; }
 .meadow-paper { filter: url(#lumora-paper); }
 .meadow-paper-wide { filter: url(#lumora-paper-wide); }
-/* Own GPU layer for each moving piece — only where pieces move (768px+). */
-@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
-  .meadow-move { will-change: transform; }
-}
 
 /*
   Sky — the hero's time-of-day look (components/sections/hero-sky-script.ts
@@ -433,8 +437,7 @@ body:has(#brand-intro) [data-brand-logo] { animation: bi-logo 0s linear 2.45s bo
   background: linear-gradient(180deg, var(--sky-t) 0%, var(--sky-m) 70%, var(--sky-b) 100%);
   transition:
     --sky-t 4s ease-in-out, --sky-m 4s ease-in-out, --sky-b 4s ease-in-out,
-    --sky-night 4s ease-in-out, --sun-x 4s ease-in-out, --sun-y 4s ease-in-out,
-    --sun-o 2.5s ease-in-out,
+    --sky-night 4s ease-in-out, --sun-o 2.5s ease-in-out,
     --hero-head 2s ease, --hero-kicker 2s ease, --hero-body 2s ease, --hero-link 2s ease,
     --hero-link-h 2s ease, --hero-2nd 2s ease, --hero-ring 2s ease;
 }
@@ -473,13 +476,9 @@ body:has(#brand-intro) [data-brand-logo] { animation: bi-logo 0s linear 2.45s bo
      sun climbs above the strip into the empty sky, clear of the bird. */
   .meadow-sun { --sun-l0: 42; --sun-span: 51; --sun-t0: -24; --sun-tspan: 82; }
 }
-/* Stars are still: a twinkle would be one more thing painting every frame. */
+/* Stars are still, like the rest of the meadow. */
 .hero-stars { opacity: var(--sky-night); }
 
-/* The copy box reaches down over the artwork; only its real text and links
-   take the pointer, so it never swallows hovers meant for the plants. */
-.hero-copy { pointer-events: none; }
-.hero-copy :is(h1, p, a) { pointer-events: auto; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* One rise on load (translate + opacity: compositor only). */
@@ -488,40 +487,8 @@ body:has(#brand-intro) [data-brand-logo] { animation: bi-logo 0s linear 2.45s bo
   }
   .meadow-detail { --mw-rise: 18px; }
 }
-/* Idle motion, whole pieces as layers — tablets and up only. On a 4×-throttled
-   phone even this cost ~11% of the main thread each (sway; wing + tail), so
-   phones get the rise, the sky and a still meadow. */
-@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
-  .mw-sway { animation: mw-sway var(--mw-d) ease-in-out var(--mw-dl) infinite alternate; }
-  .mw-float { animation: mw-float 2.6s ease-in-out infinite alternate; }
-  .mw-bob { animation: mw-bob-idle 2.6s ease-in-out infinite alternate; }
-  /* The one in-SVG idle motion: the bird's wing and tail (bird drawn unfiltered). */
-  .mw-wing { transform-box: fill-box; transform-origin: 9% 90%; animation: mw-wing 1.4s ease-in-out infinite alternate; }
-  .mw-tail { transform-box: fill-box; transform-origin: 0% 12%; animation: mw-tail 0.9s ease-in-out infinite alternate; }
-}
-/* Off screen (MeadowMotionGate): everything idle stops. */
-.mw-paused :is(.meadow-move, .mw-wing, .mw-tail) { animation-play-state: paused; }
-
-/* Desktop hover, on the painted shapes only: a leaf sways, a flower or the sun
-   grows, the bird bobs. These repaint one piece, briefly, under the mouse. */
-@media (hover: hover) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .meadow :is(.mw-leaf, .mw-pop, .mw-bird-bob) * { pointer-events: visiblePainted; }
-  .mw-leaf { transform-box: fill-box; transform-origin: 50% 100%; }
-  .mw-leaf:hover { animation: mw-brush 1.1s ease-in-out; }
-  .mw-pop { transform-box: fill-box; transform-origin: 50% 50%; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-  .mw-pop:hover { transform: scale(1.1); }
-  .mw-pop-lg:hover { transform: scale(1.15); }
-  .mw-bird-bob:hover { animation: mw-bob 1.3s ease-in-out; }
-}
 
 @keyframes mw-rise { from { opacity: 0; translate: 0 var(--mw-rise, 40px); } }
-@keyframes mw-sway { from { transform: rotate(var(--mw-a)); } to { transform: rotate(calc(var(--mw-a) * -1)); } }
-@keyframes mw-float { from { transform: translateY(-6%); } to { transform: translateY(6%); } }
-@keyframes mw-bob-idle { from { transform: translateY(-3%); } to { transform: translateY(3%); } }
-@keyframes mw-wing { from { transform: rotate(26deg); } to { transform: rotate(-18deg); } }
-@keyframes mw-tail { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
-@keyframes mw-brush { 25% { transform: rotate(6deg); } 50% { transform: rotate(-5deg); } 75% { transform: rotate(2deg); } }
-@keyframes mw-bob { 25% { transform: translateY(-12px); } 50% { transform: translateY(3px); } 75% { transform: translateY(-5px); } }
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {

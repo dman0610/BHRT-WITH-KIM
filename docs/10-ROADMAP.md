@@ -87,17 +87,16 @@ the day *before* it, so it is not the cause.
 
 ---
 
-## Hero redesign — branch `hero-intro`, NOT deployed (2026-12-06)
+## Hero redesign — deployed 2026-12-06 (branch `hero-intro` merged to `main`)
 
-Waiting on Dallin's review of the Vercel preview. Restore point: tag
-`before-hero-intro` (= production `fd6b4f6`). Commits are one step each, so any
-one can be dropped.
+Restore point: tag `before-hero-intro` (the site before this work).
 
 - **Brand intro** (`BrandIntro.tsx`): the wordmark draws in and flies to the logo, ~2.45s, once per visit, skippable, CSS-first
-- **Meadow** (`HeroMeadow.tsx`): paper-cut scene replaces Kim's headshot; proof row and symptom chips removed (repeats of the sections below)
+- **Meadow** (`HeroMeadow.tsx`): paper-cut scene replaces Kim's headshot; **still** — the only motion is a one-time rise on load (idle sway lagged; Dallin: "freeze everything"). Proof row and symptom chips removed (repeats of the sections below)
+- **Package link** now reads "$400 for your first two visits"
 - **Meet Kim moved up** under the trust strip: her photo ~1,280px down a phone, was ~6,400px
 - **Time-of-day sky** (`hero-sky-script.ts`): six contrast-checked looks from the real sun over Lehi; preview with `/?sky=cycle`
-- ⚠️ **Before merging: confirm the license of the "Brusha" artwork** on its 21st.dev page. 21st.dev's terms leave ownership with each component's author and restrict redistribution; the source is in `hero-prompts/` (git-ignored)
+- ⚠️ **Open: confirm the license of the "Brusha" artwork** on its 21st.dev page. 21st.dev's terms leave ownership with each component's author and restrict redistribution; the source is in `hero-prompts/` (git-ignored). Dallin chose to deploy first and resolve this after
 
 ## Built 2026-11-28 — deployed 2026-11-28 (`fd6b4f6`)
 

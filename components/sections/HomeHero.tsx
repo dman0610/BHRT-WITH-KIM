@@ -82,14 +82,17 @@ export default function HomeHero() {
           {/*
             The straight-to-booking door (2026-11-28): someone who has already
             decided should not have to go through the free call to find it.
+            "for your first two visits" (Dallin, 2026-12-06), so $400 reads as
+            the package, not the price of one visit — same wording as the
+            booking chooser's "your first two visits".
           */}
           <p className="mt-3">
             <Link
               href={`/book/${OFFERINGS.newPatient.slug}`}
               className="hero-link inline-flex min-h-12 items-center text-base font-semibold underline underline-offset-4"
             >
-              Already decided? Book the {OFFERINGS.newPatient.label},{" "}
-              {usd(OFFERINGS.newPatient.price ?? 0)} &rarr;
+              Already decided? Book the {OFFERINGS.newPatient.label}:{" "}
+              {usd(OFFERINGS.newPatient.price ?? 0)} for your first two visits &rarr;
             </Link>
           </p>
           {/*
