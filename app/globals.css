@@ -377,8 +377,84 @@ body:has(#brand-intro) [data-brand-logo] { animation: bi-logo 0s linear 2.45s bo
   .hero-copy { padding-bottom: calc(min(100cqw, 1680px) * 0.235); }
 }
 .meadow-piece { position: absolute; }
-.meadow-paper { filter: url(#lumora-paper); }
-.meadow-paper-wide { filter: url(#lumora-paper-wide); }
+/* Paper texture per piece, then the sky's dimming (1 = full daylight). */
+.meadow-paper { filter: url(#lumora-paper) brightness(var(--meadow-b)) saturate(var(--meadow-s)); }
+.meadow-paper-wide { filter: url(#lumora-paper-wide) brightness(var(--meadow-b)) saturate(var(--meadow-s)); }
+.meadow-bare { filter: brightness(var(--meadow-b)) saturate(var(--meadow-s)); }
+
+/*
+  Sky — the hero's time-of-day look (components/sections/hero-sky-script.ts
+  chooses it; HeroSkyClock keeps it current). Every value is a registered
+  property, so a change of look fades over a few seconds instead of snapping:
+  that fade is the night → day → night transition. The initial values are the
+  day look with the normal forest/ink text, which is also what a visitor
+  without JavaScript gets.
+*/
+@property --sky-t { syntax: "<color>"; inherits: true; initial-value: #d7e6ea; }
+@property --sky-m { syntax: "<color>"; inherits: true; initial-value: #eaf0ec; }
+@property --sky-b { syntax: "<color>"; inherits: true; initial-value: #f5f2ed; }
+@property --sky-night { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --meadow-b { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --meadow-s { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --sun-x { syntax: "<number>"; inherits: true; initial-value: 0.84; }
+@property --sun-y { syntax: "<number>"; inherits: true; initial-value: 0.32; }
+@property --sun-o { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --hero-head { syntax: "<color>"; inherits: true; initial-value: #2d5a3d; }
+@property --hero-kicker { syntax: "<color>"; inherits: true; initial-value: #2d5a3d; }
+@property --hero-body { syntax: "<color>"; inherits: true; initial-value: #3b3228; }
+@property --hero-link { syntax: "<color>"; inherits: true; initial-value: #2d5a3d; }
+@property --hero-link-h { syntax: "<color>"; inherits: true; initial-value: #1e3a29; }
+@property --hero-2nd { syntax: "<color>"; inherits: true; initial-value: #2d5a3d; }
+@property --hero-ring { syntax: "<color>"; inherits: true; initial-value: #2d5a3d; }
+
+.hero-meadow {
+  background: linear-gradient(180deg, var(--sky-t) 0%, var(--sky-m) 70%, var(--sky-b) 100%);
+  transition:
+    --sky-t 4s ease-in-out, --sky-m 4s ease-in-out, --sky-b 4s ease-in-out,
+    --sky-night 4s ease-in-out, --meadow-b 4s ease-in-out, --meadow-s 4s ease-in-out,
+    --sun-x 4s ease-in-out, --sun-y 4s ease-in-out, --sun-o 2.5s ease-in-out,
+    --hero-head 2s ease, --hero-kicker 2s ease, --hero-body 2s ease, --hero-link 2s ease,
+    --hero-link-h 2s ease, --hero-2nd 2s ease, --hero-ring 2s ease;
+}
+/* Hero text follows the look: forest/ink by day, cream at dawn, dusk and night. */
+.hero-head { color: var(--hero-head); }
+.hero-kicker { color: var(--hero-kicker); }
+.hero-body { color: var(--hero-body); }
+.hero-link { color: var(--hero-link); }
+.hero-link:hover { color: var(--hero-link-h); }
+.hero-2nd { border-color: var(--hero-2nd); color: var(--hero-2nd); }
+.hero-2nd:hover { border-color: var(--color-forest); background-color: var(--color-forest); color: var(--color-cream); }
+.hero-copy :focus-visible { outline-color: var(--hero-ring); }
+
+/* The sun rides an arc right of the copy (phones: inside the cropped strip)
+   and sets behind the hills; the moon and stars show at dawn, dusk and night. */
+.meadow-sun {
+  /* left: from l0 across span (% of the strip); top: from t0 (noon) down to
+     t0 + tspan (the horizon, behind the hills). */
+  --sun-l0: 28;
+  --sun-span: 30;
+  --sun-t0: 12;
+  --sun-tspan: 46;
+  width: 7.3%;
+  left: calc((var(--sun-l0) + var(--sun-x) * var(--sun-span)) * 1%);
+  top: calc((var(--sun-t0) + var(--sun-y) * var(--sun-tspan)) * 1%);
+  opacity: var(--sun-o);
+}
+.meadow-moon { width: 5.9%; left: 50%; top: 6%; opacity: var(--sky-night); }
+@media (min-width: 768px) {
+  /* Desktop: the noon sun climbs above the strip into the empty sky right of
+     the copy, clear of the bird. */
+  .meadow-sun { --sun-l0: 42; --sun-span: 51; --sun-t0: -24; --sun-tspan: 82; }
+  .meadow-moon { left: 82%; top: 4%; }
+}
+.meadow-sun .meadow-paper, .meadow-moon .meadow-paper { filter: url(#lumora-paper); }
+.hero-stars { opacity: var(--sky-night); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stars circle { animation: sky-twinkle 3.2s ease-in-out infinite alternate; }
+  .hero-stars circle:nth-child(3n) { animation-delay: -1.1s; }
+  .hero-stars circle:nth-child(3n + 1) { animation-delay: -2.3s; }
+}
+@keyframes sky-twinkle { from { opacity: 1; } to { opacity: 0.35; } }
 
 /* The copy box reaches down over the artwork; only its real text and links
    take the pointer, so it never swallows hovers meant for the plants. */

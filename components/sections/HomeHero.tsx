@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CtaLink from "@/components/ui/CtaLink";
 import HeroMeadow from "@/components/sections/HeroMeadow";
+import HeroSkyClock from "@/components/sections/HeroSkyClock";
 import { CTA_LABELS } from "@/lib/constants";
 import { OFFERINGS, SITE, usd } from "@/lib/site";
 
@@ -24,12 +25,30 @@ import { OFFERINGS, SITE, usd } from "@/lib/site";
  * geography — the terms the page ranks for — stay in the heading. The space
  * between the spans keeps the text content from running the two together.
  *
- * Text never animates and never sits on the artwork: the copy has the cream
- * sky to itself, and .hero-copy reserves room above the meadow (globals.css).
+ * Text never animates and never sits on the artwork: the copy has the sky to
+ * itself, and .hero-copy reserves room above the meadow (globals.css).
+ *
+ * The sky follows the real time of day over Lehi (hero-sky-script.ts): six
+ * fixed looks, each contrast-checked. In the dark ones (dawn, dusk, night)
+ * the text classes below (hero-head, hero-body, …) switch to cream. Without
+ * JavaScript it is the day look with the usual forest/ink text.
  */
+
+/** A few stars for the dark looks, right of the copy (desktop only). */
+const STARS = [
+  [62, 14, 1.6], [71, 8, 1.2], [79, 19, 1.8], [88, 10, 1.3], [94, 24, 1.5],
+  [67, 30, 1.1], [84, 33, 1.4], [91, 41, 1.1], [58, 22, 1.2], [75, 44, 1.3],
+] as const;
+
 export default function HomeHero() {
   return (
-    <section className="hero-meadow relative isolate overflow-hidden bg-cream">
+    <section className="hero-meadow relative isolate overflow-hidden">
+      <svg aria-hidden="true" className="hero-stars pointer-events-none absolute inset-0 hidden size-full md:block">
+        {STARS.map(([x, y, r]) => (
+          <circle key={`${x}-${y}`} cx={`${x}%`} cy={`${y}%`} r={r * 1.4} fill="#f5f2ed" />
+        ))}
+      </svg>
+      <HeroSkyClock />
       <div className="hero-copy relative z-10 mx-auto max-w-7xl px-4 pt-22 pb-8 sm:px-6 lg:px-8 lg:pt-28">
         <div className="max-w-xl lg:max-w-2xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white px-3.5 py-1.5 text-sm font-semibold text-forest shadow-sm">
@@ -38,15 +57,15 @@ export default function HomeHero() {
           </p>
 
           <h1 className="mt-5">
-            <span className="eyebrow block font-sans text-forest">
+            <span className="hero-kicker eyebrow block font-sans">
               Bioidentical Hormone Therapy in Utah
             </span>{" "}
-            <span className="mt-3 block text-[2.5rem] leading-[1.08] font-semibold text-forest sm:text-5xl lg:text-6xl">
+            <span className="hero-head mt-3 block text-[2.5rem] leading-[1.08] font-semibold sm:text-5xl lg:text-6xl">
               Your body isn&apos;t broken. It&apos;s asking for support.
             </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink">
+          <p className="hero-body mt-5 max-w-xl text-lg leading-relaxed">
             Hot flashes, 3 a.m. wake-ups, brain fog. {SITE.provider.fullName},
             helps women in perimenopause and menopause find out what&apos;s
             actually going on, by virtual visit from anywhere in{" "}
@@ -56,7 +75,7 @@ export default function HomeHero() {
           {/* The sticky mobile bar appears once these scroll out of view. */}
           <div data-sticky-cta-start className="mt-7 flex flex-col gap-3 sm:flex-row">
             <CtaLink href={SITE.booking.path}>{CTA_LABELS.primary}</CtaLink>
-            <CtaLink href="/quiz" variant="secondary">
+            <CtaLink href="/quiz" variant="secondary" className="hero-2nd">
               {CTA_LABELS.quiz}
             </CtaLink>
           </div>
@@ -67,7 +86,7 @@ export default function HomeHero() {
           <p className="mt-3">
             <Link
               href={`/book/${OFFERINGS.newPatient.slug}`}
-              className="inline-flex min-h-12 items-center text-base font-semibold text-forest underline underline-offset-4 hover:text-forest-deep"
+              className="hero-link inline-flex min-h-12 items-center text-base font-semibold underline underline-offset-4"
             >
               Already decided? Book the {OFFERINGS.newPatient.label},{" "}
               {usd(OFFERINGS.newPatient.price ?? 0)} &rarr;

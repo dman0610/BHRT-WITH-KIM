@@ -8,6 +8,7 @@ import Analytics from "@/components/analytics/Analytics";
 import StickyCta from "@/components/layout/StickyCta";
 import SideVines from "@/components/ui/SideVines";
 import { INTRO_GATE } from "@/components/layout/brand-intro-gate";
+import { SKY_SCRIPT } from "@/components/sections/hero-sky-script";
 import { isPromoActive } from "@/lib/promo";
 import { SITE } from "@/lib/site";
 import { medicalBusinessSchema, personSchema, webSiteSchema } from "@/lib/schema";
@@ -111,10 +112,12 @@ export default function RootLayout({
       <body className="relative min-h-full flex flex-col">
         {/*
           Decides, before anything paints, whether the homepage brand intro
-          plays (first homepage load of the visit) or is hidden. Inline and
-          parser-blocking on purpose; see BrandIntro.tsx.
+          plays (first homepage load of the visit) or is hidden, and which
+          time-of-day sky the homepage hero shows. Inline and parser-blocking
+          on purpose, so neither flashes; see BrandIntro.tsx and
+          hero-sky-script.ts.
         */}
-        <script dangerouslySetInnerHTML={{ __html: INTRO_GATE }} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_GATE + SKY_SCRIPT }} />
         {/* Decorative, desktop-only, pointer-events-none. See SideVines.tsx. */}
         <SideVines />
 

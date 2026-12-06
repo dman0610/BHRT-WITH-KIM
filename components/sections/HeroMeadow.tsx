@@ -17,6 +17,10 @@ import MeadowMotionGate from "@/components/sections/MeadowMotionGate";
  *     so this is a server component: no new dependency, no hydration, and the
  *     art is in the HTML on first paint.
  *
+ * SKY. The sun is not a fixed piece: it rides an arc set by the hero's
+ * time-of-day sky (hero-sky-script.ts) and sets behind the hills; a crescent
+ * moon takes over at night, and the pieces dim through dusk (--meadow-b/-s).
+ *
  * MOTION. One entrance: every piece rises into place, staggered, timed to land
  * after the brand intro (`--intro-hold`, set by brand-intro-gate.ts). Idle
  * loops — plants sway, the bird hovers, the star floats — run only from 768px
@@ -1253,6 +1257,25 @@ const LumoraYellowCircle = (props: SVGProps< SVGSVGElement >) => {
 
   return { LumoraYellowCircle }
 })()
+/**
+ * Crescent moon for the night looks: the sun's own hand-cut disc (same path as
+ * LumoraYellowCircle), in pale cream, masked by an offset circle — not a new
+ * drawing.
+ */
+const MeadowMoon = (props: SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 104 104" aria-hidden {...props}>
+    <mask id="meadow-moon-cut">
+      <rect width="104" height="104" fill="#fff" />
+      <circle cx="74" cy="34" r="44" fill="#000" />
+    </mask>
+    <path
+      d="M52 3 C 80 2, 102 24, 101 53 C 100 80, 78 102, 50 101 C 23 100, 2 78, 3 51 C 4 24, 25 4, 52 3 Z"
+      fill="#f3ead2"
+      mask="url(#meadow-moon-cut)"
+    />
+  </svg>
+);
+
 /* ─────────────────────────────── Composition ─────────────────────────────── */
 
 /** Every piece sits in one 1424 × 457 frame; x / y / w in frame units. */
@@ -1282,7 +1305,6 @@ const PIECES: Piece[] = [
   { Svg: GroundBack, x: 0, y: 0, w: 1424, wide: true },
   { Svg: LumoraBlueWaves, x: 0, y: 0, w: 1424, bare: true },
   { Svg: GroundFront, x: 0, y: 0, w: 1424, wide: true },
-  { Svg: LumoraYellowCircle, x: 1206, y: 96, w: 104 },
   { Svg: LumoraStar, x: 1144, y: 56, w: 66, minor: true, detail: true },
   { Svg: LumoraLeftPlants, x: 180, y: 156, w: 300 },
   { Svg: LumoraCenterLeaves, x: 728, y: 250, w: 160 },
@@ -1310,6 +1332,22 @@ export default function HeroMeadow() {
   return (
     <div className="meadow" aria-hidden="true">
       <LumoraPaperTexture />
+      {/*
+        The sun and the moon, drawn first so the sun sets behind the hills.
+        Position and visibility come from the hero sky (hero-sky-script.ts):
+        --sun-x runs sunrise → sunset along the arc, --sun-y is height, and
+        both fade on the registered-property transitions in globals.css.
+      */}
+      <div className="meadow-piece meadow-sun" style={{ "--mw-in": "0.30s" } as CSSProperties}>
+        <div className="meadow-paper">
+          <LumoraYellowCircle className="block h-auto w-full overflow-visible" />
+        </div>
+      </div>
+      <div className="meadow-piece meadow-moon" style={{ "--mw-in": "0.30s" } as CSSProperties}>
+        <div className="meadow-paper">
+          <MeadowMoon className="block h-auto w-full overflow-visible" />
+        </div>
+      </div>
       {PIECES.map((p, i) => {
         // Artwork rises in paint order; the small details land last.
         const delay = p.detail ? 0.32 + detail++ * 0.06 : artwork++ * 0.02;
@@ -1327,7 +1365,7 @@ export default function HeroMeadow() {
               } as CSSProperties
             }
           >
-            <div className={p.bare ? undefined : p.wide ? "meadow-paper meadow-paper-wide" : "meadow-paper"}>
+            <div className={p.bare ? "meadow-bare" : p.wide ? "meadow-paper meadow-paper-wide" : "meadow-paper"}>
               <p.Svg className="block h-auto w-full overflow-visible" />
             </div>
           </div>
