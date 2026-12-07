@@ -96,7 +96,7 @@ Restore point: tag `before-hero-intro` (the site before this work).
 - **Package link** now reads "$400 for your first two visits"
 - **Meet Kim moved up** under the trust strip: her photo ~1,280px down a phone, was ~6,400px
 - **Time-of-day sky** (`hero-sky-script.ts`): six contrast-checked looks from the real sun over Lehi; preview with `/?sky=cycle`
-- **Meadow baked to images** (branch `perf-baked-meadow`, built 2026-12-06, **awaiting Dallin's go-ahead to deploy**): the inline SVG made the site slow even standing still — homepage HTML 221→403KB, +430ms phone main thread, a noise texture drawn on every device. Now AVIF/WebP rendered by `npm run bake:meadow` from `components/sections/meadow/meadow-art.tsx` (edit the art there, re-bake, commit). Pixel-compared to the SVG at 5 widths: mean difference < 2/255, same grain. Phone drawing 305→24ms, HTML back to 230KB
+- **Meadow baked to images** (deployed 2026-12-07): the inline SVG made the site slow even standing still — homepage HTML 221→403KB, +430ms phone main thread, a noise texture drawn on every device. Now AVIF/WebP rendered by `npm run bake:meadow` from `components/sections/meadow/meadow-art.tsx` (edit the art there, re-bake, commit). Pixel-compared to the SVG at 5 widths: mean difference < 2/255, same grain. Phone drawing 305→24ms, HTML back to 230KB
 - ⚠️ **Open: confirm the license of the "Brusha" artwork** on its 21st.dev page. 21st.dev's terms leave ownership with each component's author and restrict redistribution; the source is in `hero-prompts/` (git-ignored). Dallin chose to deploy first and resolve this after
 
 ## Built 2026-11-28 — deployed 2026-11-28 (`fd6b4f6`)
