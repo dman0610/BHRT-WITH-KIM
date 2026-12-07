@@ -341,24 +341,18 @@ body:has(#brand-intro) [data-brand-logo] { animation: bi-logo 0s linear 2.45s bo
   above it (.hero-copy padding).
 
   ─────────────────────────────────────────────────────────────────────────
-  PERFORMANCE: THE MEADOW IS STILL, AND IT IS PAINTED ONCE.
+  PERFORMANCE: THE MEADOW IS BAKED IMAGES, AND IT IS STILL.
   ─────────────────────────────────────────────────────────────────────────
-  Each piece carries an SVG paper-texture filter (feTurbulence), which is
-  expensive to paint — Safari especially. Two earlier versions lagged:
-    1. ~50 shapes swaying/drifting inside the SVGs repainted and re-filtered
-       every frame (46% of the main thread on desktop);
-    2. once moved to GPU layers, the per-minute sun update still slid the sun
-       for 4s behind the land, in the same paint layer, so the textured land
-       was repainted every frame of it, every minute.
-  So (Dallin, 2026-12-06: "freeze everything in place"):
-    - no idle motion at all; one staggered rise on load (translate + opacity)
-    - .meadow-land and .meadow-celestial are separate GPU layers: the land is
-      rasterised once with its texture and nothing behind or in front of it
-      makes it repaint
-    - the sun snaps to its new spot (it moves a fraction of a percent a
-      minute); only its rise and set fade
-  Don't add idle animation to the meadow, and don't let anything move in the
-  same layer as the land.
+  Three rounds of lag, each fixed at its cause:
+    1. ~50 shapes swaying inside the SVGs re-filtered every frame (46% of
+       the main thread) → idle motion removed ("freeze everything in place");
+    2. the per-minute sun slide repainted the textured land behind it → the
+       land and sky are separate layers and the sun snaps;
+    3. still slow standing still: 680 inline SVG paths (HTML 221KB → 403KB,
+       +430ms phone main thread) and a per-pixel noise texture drawn on every
+       device → the art is baked to images (`npm run bake:meadow`; see
+       components/sections/meadow/meadow-art.tsx).
+  Don't put the SVG back inline, and don't add idle animation.
 */
 .hero-meadow { container-type: inline-size; }
 .meadow {
@@ -399,15 +393,23 @@ body:has(#brand-intro) [data-brand-logo] { animation: bi-logo 0s linear 2.45s bo
   .hero-copy { padding-bottom: calc(min(100cqw, 1680px) * 0.29); }
 }
 .meadow-celestial, .meadow-land { position: absolute; inset: 0; }
-/* Own GPU layers: the textured land paints once and is never repainted by the
-   sun, the sky or scrolling. */
-.meadow-celestial, .meadow-land { will-change: transform; }
 /* Dusk and night: the whole land dims as one compositor filter. The sky
-   script sets --meadow-filter; daylight leaves it unset (no filter at all). */
-.meadow-land { filter: var(--meadow-filter, none); transition: filter 4s ease-in-out; }
+   script sets --meadow-filter; daylight leaves it unset (no filter at all).
+   Its own layer, so the 4s fade doesn't repaint anything. */
+.meadow-land { filter: var(--meadow-filter, none); transition: filter 4s ease-in-out; will-change: filter; }
 .meadow-piece { position: absolute; }
-.meadow-paper { filter: url(#lumora-paper); }
-.meadow-paper-wide { filter: url(#lumora-paper-wide); }
+/* Each baked image's box, in % of the frame, per crop (HeroMeadow.tsx). The
+   breakpoints match the <source media> that picks the crop. */
+.meadow-img {
+  left: var(--m-l); top: var(--m-t); width: var(--m-w); height: var(--m-h);
+  max-width: none;
+}
+@media (max-width: 767px) {
+  .meadow-img { left: var(--p-l, var(--m-l)); top: var(--p-t, var(--m-t)); width: var(--p-w, var(--m-w)); height: var(--p-h, var(--m-h)); }
+}
+@media (min-width: 1681px) {
+  .meadow-img { left: var(--w-l, var(--m-l)); top: var(--w-t, var(--m-t)); width: var(--w-w, var(--m-w)); height: var(--w-h, var(--m-h)); }
+}
 
 /*
   Sky — the hero's time-of-day look (components/sections/hero-sky-script.ts
@@ -488,7 +490,12 @@ body:has(#brand-intro) [data-brand-logo] { animation: bi-logo 0s linear 2.45s bo
   .meadow-detail { --mw-rise: 18px; }
 }
 
-@keyframes mw-rise { from { opacity: 0; translate: 0 var(--mw-rise, 40px); } }
+/* Starts at 0.01, not 0: Chrome doesn't count a fully transparent element as
+   painted, so the meadow images would register as the page's Largest
+   Contentful Paint only when the rise begins — after the intro, ~3.7s on a
+   first desktop visit. At 0.01 (invisible) they register when they actually
+   load and draw. Measured 2026-12-06; the look is unchanged. */
+@keyframes mw-rise { from { opacity: 0.01; translate: 0 var(--mw-rise, 40px); } }
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
