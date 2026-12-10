@@ -27,8 +27,8 @@ import { ctaCompact } from "@/components/ui/cta";
  * backdrop has exactly one state: ink on cream, 11.24:1, identical with
  * JavaScript off. `npm run verify` asserts it ("Nav contrast").
  *
- * Layout (2026-11-11): five items, a Learn menu, and a gold booking button.
- * Below lg the bar shows the wordmark, a compact gold "Book free call" and the
+ * Layout (2026-11-11): five items, a Learn menu, and a booking button (pale sage, the booking colour).
+ * Below lg the bar shows the wordmark, a compact "Book free call" and the
  * menu button — the booking action is never more than one tap away on a phone,
  * which it was not when the header showed only a hamburger.
  */

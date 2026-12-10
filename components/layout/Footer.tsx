@@ -56,8 +56,8 @@ export default function Footer() {
       {/*
         forest-deep with cream text (11.11:1; cream/90 is 9.36:1). `surface-dark`
         turns the focus ring cream; the sticky mobile bar hides while this is
-        on screen. Link hover is gold, which passes here (6.38:1) and is the
-        one dark surface where it may be used as a text colour.
+        on screen. Link hover is white with an underline (12.41:1); it was
+        gold until the booking colour changed on 2026-12-10.
       */}
       <BotanicalAccent />
 
@@ -82,7 +82,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-11 items-center text-base text-cream/90 hover:text-gold transition-colors"
+                    className="inline-flex min-h-11 items-center text-base text-cream/90 hover:text-white hover:underline underline-offset-4 transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -99,7 +99,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-11 items-center text-base text-cream/90 hover:text-gold transition-colors"
+                    className="inline-flex min-h-11 items-center text-base text-cream/90 hover:text-white hover:underline underline-offset-4 transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -115,7 +115,7 @@ export default function Footer() {
               <p>
                 <a
                   href={`mailto:${SITE.contact.email}`}
-                  className="underline-offset-4 transition-colors hover:text-gold hover:underline"
+                  className="underline-offset-4 transition-colors hover:text-white hover:underline"
                 >
                   {SITE.contact.email}
                 </a>
@@ -123,7 +123,7 @@ export default function Footer() {
               <p>
                 <a
                   href={`tel:${SITE.contact.phoneE164}`}
-                  className="underline-offset-4 transition-colors hover:text-gold hover:underline"
+                  className="underline-offset-4 transition-colors hover:text-white hover:underline"
                 >
                   {SITE.contact.phone}
                 </a>
@@ -165,7 +165,7 @@ export default function Footer() {
               <li key={area.slug}>
                 <Link
                   href={`/${area.slug}`}
-                  className="inline-flex min-h-11 items-center text-base text-cream/90 hover:text-gold transition-colors"
+                  className="inline-flex min-h-11 items-center text-base text-cream/90 hover:text-white hover:underline underline-offset-4 transition-colors"
                 >
                   {area.city}
                 </Link>
@@ -174,7 +174,7 @@ export default function Footer() {
             <li>
               <Link
                 href="/service-areas"
-                className="inline-flex min-h-11 items-center text-base text-cream/90 underline underline-offset-4 hover:text-gold transition-colors"
+                className="inline-flex min-h-11 items-center text-base text-cream/90 underline underline-offset-4 hover:text-white transition-colors"
               >
                 All service areas
               </Link>
@@ -197,7 +197,7 @@ export default function Footer() {
             your own health.{" "}
             <Link
               href="/disclaimer"
-              className="underline underline-offset-2 hover:text-gold transition-colors"
+              className="underline underline-offset-2 hover:text-white transition-colors"
             >
               Read the full disclaimer
             </Link>
@@ -207,13 +207,13 @@ export default function Footer() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-sm text-cream/90">
             <p>&copy; {new Date().getFullYear()} BHRT with Kim. All rights reserved.</p>
             <nav aria-label="Legal" className="flex flex-wrap gap-x-5">
-              <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-gold transition-colors">
+              <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4 transition-colors">
                 Privacy Policy
               </Link>
-              <Link href="/disclaimer" className="inline-flex min-h-11 items-center hover:text-gold transition-colors">
+              <Link href="/disclaimer" className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4 transition-colors">
                 Medical Disclaimer
               </Link>
-              <Link href="/contact" className="inline-flex min-h-11 items-center hover:text-gold transition-colors">
+              <Link href="/contact" className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4 transition-colors">
                 Contact
               </Link>
             </nav>

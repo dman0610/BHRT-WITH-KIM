@@ -41,30 +41,30 @@
     yellow that appeared on one button. None of them consistently meant
     "click here". Now exactly one does:
 
-      gold  — primary BOOKING buttons, and nothing else. If it is gold, it books.
+      book  — primary BOOKING buttons, and nothing else. If it is the pale
+              sage of "book", it books. (Gold until 2026-12-10; Dallin
+              didn't like the yellow.)
 
     Measured (WCAG 2.x relative luminance; scripts/verify.mjs re-checks these):
       ink on cream 11.24 · ink on mint 10.59 · ink on white 12.55
       forest on cream 7.12 · forest on mint 6.71 · forest on white 7.95
-      on-gold on gold 6.13 · on-gold on gold-hover 5.12
+      on-book on book 9.69 · on-book on book-hover 8.54
       cream on forest 7.12 · cream on forest-deep 11.11
 
-    Do NOT use gold as a text colour on forest: 4.09:1, which fails body
-    text. On forest-deep it passes (6.38:1), which is why the footer link
-    hover is gold and nothing on a forest band is.
-
-    The gold fill itself is 1.74:1 against cream. That is permitted — the
-    label (6.13:1 against the fill) is what identifies the button, WCAG
-    1.4.11 — but it is why primary buttons carry a thin on-gold border.
+    The book fill is pale: 1.15:1 against cream, 1.08:1 against mint. That
+    is permitted — the label (9.69:1 against the fill) is what identifies
+    the button, WCAG 1.4.11 — but it is why primary buttons carry a forest
+    border at half strength: the border, not the fill, draws the shape on
+    light surfaces. On forest bands the fill stands out by itself (6.21:1).
   */
   --color-cream: #F5F2ED;       /* main background, ~60% of the page */
   --color-mint: #E8EDE9;        /* alternate section background — alternate cream and mint only */
   --color-forest: #2D5A3D;      /* structure: headings, accents, bands, outlines, focus ring */
   --color-forest-deep: #1E3A29; /* footer */
   --color-ink: #3B3228;         /* body text */
-  --color-gold: #E3B341;        /* primary booking buttons ONLY */
-  --color-gold-hover: #D4A22F;
-  --color-on-gold: #1F3D2A;     /* text on gold */
+  --color-book: #DCE6DD;        /* primary booking buttons ONLY (pale sage) */
+  --color-book-hover: #CBDACD;
+  --color-on-book: #1E3A29;     /* text on book */
   /* Decorative only: the climbing side vines (SideVines.tsx). Never text or UI. */
   --color-vine: #7A9E7E;
 
@@ -187,7 +187,7 @@
 
   /*
     One focus ring for every interactive element: forest, 3px, offset so it
-    reads against a gold or white fill as well as the page. On forest and
+    reads against a pale or white fill as well as the page. On forest and
     forest-deep surfaces (`.surface-dark`) it switches to cream, because
     forest on forest is invisible. 7.12:1 and 11.11:1 respectively.
   */

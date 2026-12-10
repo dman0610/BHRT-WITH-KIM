@@ -19,28 +19,31 @@ nothing that consistently meant "click here".
 | `forest` | `#2D5A3D` | Structure: headings, accents, bands, outlines, focus ring |
 | `forest-deep` | `#1E3A29` | Footer |
 | `ink` | `#3B3228` | Body text |
-| `gold` | `#E3B341` (hover `#D4A22F`) | **Primary booking buttons only.** Verify fails on gold anywhere else |
-| `on-gold` | `#1F3D2A` | Text on gold |
+| `book` | `#DCE6DD` pale sage (hover `#CBDACD`) | **Primary booking buttons only.** Verify fails on it anywhere else. Was `gold` `#E3B341` until 2026-12-10 (Dallin: the yellow "isn't my favorite") |
+| `on-book` | `#1E3A29` | Text on book |
 
 Status colours stay separate: `error` `#A63D3D`, and `success-on-dark` /
 `error-on-dark` for the footer form. White is the card surface.
 
 **Retired:** `moss`, `sage`, `stone`→cream, `mist`→mint, `bark`→ink,
-`clay`, `clay-text`→ink, `lavender`, `peach`, `bloom`, `sunlight`→gold.
+`clay`, `clay-text`→ink, `lavender`, `peach`, `bloom`, `sunlight`, and `gold` / `gold-hover` / `on-gold`
+(→`book`, 2026-12-10).
 Verify fails if any comes back as a class.
 
 **Measured** (verify re-checks every pair): ink on cream 11.24, on mint 10.59,
-on white 12.55 · forest on cream 7.12, on mint 6.71 · on-gold on gold 6.13, on
-gold-hover 5.12 · cream on forest 7.12, on forest-deep 11.11 · gold on
-forest-deep 6.38 (footer hover). **Never gold text on forest: 4.09:1.** The gold
-fill is 1.74:1 against cream — allowed, since the label identifies the button
-(WCAG 1.4.11), and why primary buttons carry a thin on-gold border.
+on white 12.55 · forest on cream 7.12, on mint 6.71 · on-book on book 9.69, on
+book-hover 8.54 · cream on forest 7.12, on forest-deep 11.11 · book on forest
+6.21 (the CTA band and the package card). The book fill is only 1.15:1 against
+cream and 1.08:1 against mint — allowed, since the label identifies the button
+(WCAG 1.4.11), and why primary buttons carry a `forest/50` border: on light
+surfaces the border draws the button. Footer links hover to white + underline
+(they hovered gold before).
 
 ### Buttons — `components/ui/cta.ts`, `CtaLink`
 
 | Variant | Use |
 |---|---|
-| `primary` | Gold. Anything that books |
+| `primary` | Pale sage (`book`), forest edge. Anything that books |
 | `secondary` | Forest outline on light surfaces |
 | `secondaryOnDark` | Cream outline on forest / forest-deep |
 | `solid` | Forest fill: form submits, quiz steps — actions that do not book |
@@ -56,8 +59,8 @@ call" (footer), "Take the symptom quiz" (secondary).
 **The one exception: the homepage hero (2026-12-10).** Its booking button is
 `.hero-btn`: forest, squared, tracked caps, from Kim's mock. It turns cream in
 the dark time-of-day looks, where forest would vanish into the navy. The
-label is still `CTA_LABELS.primary`. Gold still means "book" everywhere else,
-and verify still fails on gold that does not book.
+label is still `CTA_LABELS.primary`. Everywhere else the booking colour means
+"book", and verify fails on it anywhere that does not book.
 
 ### History — the palette before 2026-11-11
 

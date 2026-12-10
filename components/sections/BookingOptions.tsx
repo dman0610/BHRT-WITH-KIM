@@ -12,8 +12,8 @@ import { OFFERINGS, SITE, usd, type OfferingKey } from "@/lib/site";
  * obvious way to book what she wanted.
  *
  * Three doors, sorted by where the visitor is:
- *   new and unsure        → free 15-minute call (gold)
- *   new and ready         → New Patient Package (gold, the emphasised card)
+ *   new and unsure        → free 15-minute call (booking button)
+ *   new and ready         → New Patient Package (booking button, the emphasised card)
  *   already a patient     → follow-up visit (outline, it serves fewer people)
  *
  * Every figure and bullet reads from OFFERINGS in lib/site.ts.

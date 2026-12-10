@@ -985,9 +985,9 @@ section("Colour token contrast");
   const PAIRS = [
     ["ink", "cream"], ["ink", "mint"], ["ink", WHITE],
     ["forest", "cream"], ["forest", "mint"], ["forest", WHITE],
-    ["on-gold", "gold"], ["on-gold", "gold-hover"],
+    ["on-book", "book"], ["on-book", "book-hover"],
     ["cream", "forest"], ["cream", "forest-deep"],
-    ["gold", "forest-deep"], // footer link hover — never on plain forest (4.09:1)
+    ["book", "forest"], // booking button on the forest CTA band and package card
     ["success-on-dark", "forest-deep"], ["error-on-dark", "forest-deep"],
     ["error", WHITE], ["error", "cream"],
   ];
@@ -1001,7 +1001,7 @@ section("Colour token contrast");
   }
 
   /* Retired colours must not come back through a class name. */
-  const RETIRED = /class="[^"]*\b(?:text|bg|border|ring|from|to|via|fill|stroke)-(moss|sage|stone|mist|bark|clay|clay-text|lavender|peach|bloom|sunlight)\b/;
+  const RETIRED = /class="[^"]*\b(?:text|bg|border|ring|from|to|via|fill|stroke)-(moss|sage|stone|mist|bark|clay|clay-text|lavender|peach|bloom|sunlight|gold|gold-hover|on-gold)\b/;
   for (const route of pages) {
     const m = html.get(route).match(RETIRED);
     if (m) fail(route, `uses retired colour token "${m[1]}"`);
@@ -1017,25 +1017,26 @@ section("Calls to action");
     had drifted in, so the old ones are asserted gone from every page —
     header and footer included, which is why this reads the raw HTML.
 
-    And gold means "book": any element filled gold must be a link into /book.
+    And the booking colour means "book": any element filled with it must be
+    a link into /book.
   */
   const OLD = /\bBook (?:Free Consult|Your Free Consultation|a Free Consultation|a Free Call|the free call|the Free Call)\b|\bTake the Free Quiz\b|\bmature women\b/i;
   const visible = (src) =>
     src.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-  let golds = 0;
+  let books = 0;
   for (const route of pages) {
     const src = html.get(route);
     const m = visible(src).match(OLD);
     if (m) fail(route, `retired CTA wording "${m[0]}"`);
-    for (const t of src.matchAll(/<([a-z]+)\b[^>]*class="[^"]*\bbg-gold(?!-)[^"]*"[^>]*>/g)) {
-      golds++;
+    for (const t of src.matchAll(/<([a-z]+)\b[^>]*class="[^"]*\bbg-book(?!-)[^"]*"[^>]*>/g)) {
+      books++;
       const href = (t[0].match(/href="([^"]*)"/) || [])[1];
       // "#booking" jumps to the Healthie calendar on the same booking page.
       if (t[1] !== "a" || !href || !(href.startsWith("/book") || href === "#booking"))
-        fail(route, `gold fill on something that is not a booking link: ${t[0].slice(0, 90)}`);
+        fail(route, `booking-colour fill on something that is not a booking link: ${t[0].slice(0, 90)}`);
     }
   }
-  console.log(`  no retired CTA labels; ${golds} gold elements, all booking links`);
+  console.log(`  no retired CTA labels; ${books} booking-colour elements, all booking links`);
 }
 
 section("Package timing");

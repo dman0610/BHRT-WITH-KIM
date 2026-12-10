@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 
 /**
  * Closing call to action, shared by the homepage, /services, /testimonials
- * and every article. Forest band: gold booking button, cream-outline quiz
+ * and every article. Forest band: booking button, cream-outline quiz
  * button. `surface-dark` switches the focus ring to cream; the sticky mobile
  * bar hides while this section is on screen.
  */
