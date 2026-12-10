@@ -53,6 +53,12 @@ forest, 3px, offset 3px; cream inside `.surface-dark`. `CtaLink` replaced the
 15-minute call" (body), "Book free call" (header, sticky bar), "Book your free
 call" (footer), "Take the symptom quiz" (secondary).
 
+**The one exception: the homepage hero (2026-12-10).** Its booking button is
+`.hero-btn`: forest, squared, tracked caps, from Kim's mock. It turns cream in
+the dark time-of-day looks, where forest would vanish into the navy. The
+label is still `CTA_LABELS.primary`. Gold still means "book" everywhere else,
+and verify still fails on gold that does not book.
+
 ### History — the palette before 2026-11-11
 
 ---
@@ -269,6 +275,8 @@ Three things about it are load-bearing and will look like arbitrary details to w
 It also **paints over section backgrounds rather than behind them** — every section here is opaque, so there is no layer behind the page to occupy. It stays in the gutter, and `pointer-events-none` guarantees it can never intercept a click where it overlaps. `npm run verify` asserts the aria-hidden, pointer-events and breakpoint gate.
 
 **Its `z-20` is load-bearing.** Several sections are `position: relative` with `z-index: auto` — `MissionPillars`, `CTASection`, the `Footer`, and the `/about` and `/testimonials` heroes. Positioned elements sharing an effective z-index paint in DOM order, and all of those come after `SideVines`, so at `z-0` they covered it. The forest CTA band and the footer hid it outright, which meant the roots never rendered at all.
+
+The homepage hero is the exception on purpose: `.hero-room` is `z-index: 21`, so the vine passes behind the photo instead of across it (2026-12-10).
 
 Anything above 0 beats `z-index: auto`; 20 was chosen to stay below every fixed layer, so the vine slides under the chrome rather than across it:
 

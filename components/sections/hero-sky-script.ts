@@ -41,17 +41,17 @@
 /*
  * Contrast of the hero text over each look's background, at the top stop /
  * the bottom stop, WCAG 2.x, computed 2026-12-10 with the formula
- * scripts/verify.mjs uses. Light looks keep
- * the forest/ink text; dark looks switch it to cream. Recompute if a colour
+ * scripts/verify.mjs uses. Light looks: forest-deep headline, forest kicker,
+ * ink body. Dark looks switch all three to cream. Recompute if a colour
  * changes.
  *
  *            headline       kicker         body           button label
  *   night    15.50 / 13.40  14.61 / 12.63  14.17 / 12.25  11.11 (forest-deep on cream)
  *   dawn     10.96 /  7.32  10.33 /  6.90  10.02 /  6.69  11.11
  *   dusk     11.55 /  8.25  10.88 /  7.78  10.56 /  7.54  11.11
- *   sunrise   6.88 /  5.98   6.88 /  5.98  10.87 /  9.44   7.12 (cream on forest)
- *   day       6.90 /  6.15   6.90 /  6.15  10.89 /  9.72   7.12
- *   sunset    6.57 /  5.42   6.57 /  5.42  10.37 /  8.55   7.12
+ *   sunrise  10.74 /  9.33   6.88 /  5.98  10.87 /  9.44   7.12 (cream on forest)
+ *   day      10.76 /  9.60   6.90 /  6.15  10.89 /  9.72   7.12
+ *   sunset   10.25 /  8.45   6.57 /  5.42  10.37 /  8.55   7.12
  *
  * Checked against Lehi's real times: 2026-12-06 sunrise 7:37, sunset 5:01,
  * noon altitude 27°; 2026-06-21 sunrise 5:58, sunset 9:02, 73°.

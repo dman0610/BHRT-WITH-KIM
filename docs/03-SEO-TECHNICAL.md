@@ -269,7 +269,7 @@ Priority: root default, then `/quiz` (the ad landing page, so it's the most-shar
 Audience is mobile-first, so **mobile LCP under 2.5s is a conversion metric**, not a technical nicety.
 
 - `next/image` everywhere with explicit `width`/`height` to prevent layout shift
-- `priority` on the LCP image only — currently `kim-hero.jpg` on `/` and `kim-portrait.jpg` on `/about`
+- High fetch priority on the LCP image only — `hero/hero-rest.jpg` on `/` (`fetchPriority="high"`; Next 16 deprecated `priority`). `kim-portrait.jpg` on `/about` sits below the fold and is deliberately not prioritised
 - Fonts already use `display: "swap"` via `next/font/google` — correct, leave alone
 - Verify on a real device viewport, not a desktop browser resized
 

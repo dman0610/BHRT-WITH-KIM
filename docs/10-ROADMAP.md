@@ -87,6 +87,17 @@ the day *before* it, so it is not the cause.
 
 ---
 
+## Photo hero — built 2026-12-10 on branch `photo-hero`, NOT deployed
+
+Restore point: tag `before-photo-hero` (the live baked-meadow hero).
+
+- **Kim's mock, simplified:** "Feel like yourself again." beside a photo of a woman resting; one forest button (the free call) and the package link. Quiz button and "Now accepting new patients" pill removed from the hero
+- **Copy:** her subhead ("Hormones can help you sleep better, have more energy…") is an efficacy promise, so it was replaced with facts: who the care is for, Kim Yadon, FNP-C, virtual across Utah. The H1 keeps the "Bioidentical Hormone Therapy in Utah" kicker
+- **Photo** (`public/hero/hero-rest.jpg`): cropped from the mock (544px of clean image) and upscaled 4× with EDSR super-resolution. ⚠️ **Replace it with the original image when Kim or ChatGPT can supply it** (same file name; no code change)
+- **Time of day kept**, re-read as the light in the room: background + a multiply tint on the photo, cream text and button in the dark looks. Text contrast measured against rendered pixels at 390–1920px in all six looks: worst 4.84:1
+- **Meadow removed** (component, art source, 80 images, `bake:meadow`). The Brusha license question below is moot once this ships
+- **Performance, measured against the live meadow on the same machine:** homepage HTML 235→220KB; hero image ~40KB on a phone, 36KB desktop, 71KB retina (meadow ~98/75KB); desktop LCP 850→660–740ms first visit; phone (4× CPU, no GPU) scroll main thread 16.4→16.0%, raster on load 20→17ms, image decode 287→129ms. Idle: 0% on both. The only motion is a one-time 1.8s settle of the photo after the intro
+
 ## Hero redesign — deployed 2026-12-06 (branch `hero-intro` merged to `main`)
 
 Restore point: tag `before-hero-intro` (the site before this work).

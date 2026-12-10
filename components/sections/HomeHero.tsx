@@ -40,7 +40,7 @@ import restPhoto from "@/public/hero/hero-rest.jpg";
    declared here so it is preloaded on "/" and nowhere else. */
 const serifItalic = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: "500",
+  weight: "600",
   style: "italic",
   display: "swap",
 });
@@ -68,13 +68,13 @@ export default function HomeHero() {
             <span className="hero-kicker eyebrow block font-sans">
               Bioidentical Hormone Therapy in Utah
             </span>{" "}
-            <span className="hero-head mt-4 block text-[3rem] leading-[1.02] font-semibold tracking-[-0.01em] sm:text-[4rem] lg:text-[4.75rem] xl:text-[5.25rem]">
+            <span className="hero-head mt-4 block text-[3rem] leading-[1.02] font-semibold tracking-[-0.01em] sm:text-[4rem] lg:text-[5rem] xl:text-[6rem]">
               <span className="block">Feel like</span>{" "}
               <span className="block">yourself again.</span>
             </span>
           </h1>
 
-          <p className={`hero-body mt-6 max-w-md text-[1.375rem] leading-snug sm:text-2xl lg:text-[1.75rem] xl:max-w-lg ${serifItalic.className}`}>
+          <p className={`hero-body mt-6 max-w-md text-[1.375rem] leading-snug sm:text-2xl lg:text-[1.75rem] xl:max-w-lg xl:text-[1.875rem] ${serifItalic.className}`}>
             Hormone care for women in perimenopause and menopause, with{" "}
             {SITE.provider.fullName}. Virtual visits from anywhere in{" "}
             {SITE.contact.state}.
