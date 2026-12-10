@@ -1,101 +1,103 @@
+import Image from "next/image";
 import Link from "next/link";
-import CtaLink from "@/components/ui/CtaLink";
-import HeroMeadow from "@/components/sections/HeroMeadow";
+import { Cormorant_Garamond } from "next/font/google";
 import HeroSkyClock from "@/components/sections/HeroSkyClock";
 import { CTA_LABELS } from "@/lib/constants";
 import { OFFERINGS, SITE, usd } from "@/lib/site";
+import restPhoto from "@/public/hero/hero-rest.jpg";
 
 /**
- * Homepage hero, rebuilt 2026-12-06 around the meadow (HeroMeadow.tsx).
+ * Homepage hero, rebuilt 2026-12-10 from Kim's mock ("Feel like yourself
+ * again." beside a photo of a woman resting), simplified to one message and
+ * one action.
  *
- * Kim's headshot left the hero: it was a crop of the same photo Meet Kim
- * shows, so the page opened and later repeated the same face. Her photo now
- * appears once, in Meet Kim, which sits directly under the trust strip.
+ * WHAT IT SAYS. The H1 keeps the kicker, so the treatment and the geography
+ * (the terms the page ranks for, 02-KEYWORD-MAP) stay in the heading, then
+ * Kim's line. Her mock's subhead ("Hormones can help you sleep better, have
+ * more energy…") is an efficacy promise the content standards rule out, so
+ * the subhead states facts instead: who the care is for, who provides it,
+ * how. The headline is aspirational, like the quiz's "You Deserve to Feel Like
+ * Yourself Again" (05-CONTENT-STANDARDS keeps that one deliberately).
  *
- * Also removed as repeats of what sits directly below:
- *   - the four-item proof row — the trust strip under the hero carries the
- *     same checkable facts (FNP-C, licensed statewide, WorldLink, pricing)
- *   - the five symptom chips — "Recognize any of these?" lists the symptoms
- * That takes the hero from 12 tap targets to 3: book, quiz, package.
+ * TWO ACTIONS. The free call (the front door), and the package link for
+ * someone who has already decided (Dallin, 2026-12-06: "for your first two
+ * visits"). The quiz button left: the CTA band at the foot of the page has it.
  *
- * Four type styles, no more: the tracked-caps kicker, the Cormorant display
- * line, the 20px subhead, and one 18px semibold label style.
+ * THE PHOTO is decorative (empty alt). It is the only image above the fold,
+ * so it loads first (fetchPriority). On phones it sits above the copy; from
+ * 1024px it fills the right of the hero and fades into the background, which
+ * is why the fade is a mask, not an overlay: it fades into whatever colour
+ * the time of day has made the background.
  *
- * The H1 holds both the kicker and the display line, so the treatment and the
- * geography — the terms the page ranks for — stay in the heading. The space
- * between the spans keeps the text content from running the two together.
- *
- * Text never animates and never sits on the artwork: the copy has the sky to
- * itself, and .hero-copy reserves room above the meadow (globals.css).
- *
- * The sky follows the real time of day over Lehi (hero-sky-script.ts): six
- * fixed looks, each contrast-checked. In the dark ones (dawn, dusk, night)
- * the text classes below (hero-head, hero-body, …) switch to cream. Without
- * JavaScript it is the day look with the usual forest/ink text.
+ * TIME OF DAY. hero-sky-script.ts picks one of six looks from where the sun
+ * is over Lehi. Here it is the light in the room: warm cream by day, peach at
+ * sunrise and sunset, blue-grey at dawn and dusk, moonlit navy at night. The
+ * photo is tinted to match (.hero-photo-tint, a multiply layer) and the text
+ * turns cream in the dark looks. Without JavaScript it is the day look.
  */
 
-/** A few stars for the dark looks, right of the copy (desktop only). */
-const STARS = [
-  [62, 14, 1.6], [71, 8, 1.2], [79, 19, 1.8], [88, 10, 1.3], [94, 24, 1.5],
-  [67, 30, 1.1], [84, 33, 1.4], [91, 41, 1.1], [58, 22, 1.2], [75, 44, 1.3],
-] as const;
+/* Kim's mock sets the subhead in an italic serif. One weight, homepage only:
+   declared here so it is preloaded on "/" and nowhere else. */
+const serifItalic = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: "500",
+  style: "italic",
+  display: "swap",
+});
 
 export default function HomeHero() {
   return (
-    <section className="hero-meadow relative isolate overflow-hidden">
-      <svg aria-hidden="true" className="hero-stars pointer-events-none absolute inset-0 hidden size-full md:block">
-        {STARS.map(([x, y, r]) => (
-          <circle key={`${x}-${y}`} cx={`${x}%`} cy={`${y}%`} r={r * 1.4} fill="#f5f2ed" />
-        ))}
-      </svg>
+    <section className="hero-room relative isolate overflow-hidden">
       <HeroSkyClock />
-      <div className="hero-copy relative z-10 mx-auto max-w-7xl px-4 pt-22 pb-8 sm:px-6 lg:px-8 lg:pt-28">
-        <div className="max-w-xl lg:max-w-2xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white px-3.5 py-1.5 text-sm font-semibold text-forest shadow-sm">
-            <span aria-hidden="true" className="size-2 rounded-full bg-forest" />
-            Now accepting new patients
-          </p>
 
-          <h1 className="mt-5">
+      <div className="hero-photo" aria-hidden="true">
+        <Image
+          src={restPhoto}
+          alt=""
+          fetchPriority="high"
+          loading="eager"
+          sizes="(min-width: 1024px) 62vw, 100vw"
+          className="hero-photo-img"
+        />
+        <div className="hero-photo-tint" />
+      </div>
+
+      <div className="hero-copy relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-xl">
+          <h1>
             <span className="hero-kicker eyebrow block font-sans">
               Bioidentical Hormone Therapy in Utah
             </span>{" "}
-            <span className="hero-head mt-3 block text-[2.5rem] leading-[1.08] font-semibold sm:text-5xl lg:text-6xl">
-              Your body isn&apos;t broken. It&apos;s asking for support.
+            <span className="hero-head mt-4 block text-[3rem] leading-[1.02] font-semibold tracking-[-0.01em] sm:text-[4rem] lg:text-[4.75rem] xl:text-[5.25rem]">
+              <span className="block">Feel like</span>{" "}
+              <span className="block">yourself again.</span>
             </span>
           </h1>
 
-          <p className="hero-body mt-5 max-w-xl text-lg leading-relaxed">
-            Hot flashes, 3 a.m. wake-ups, brain fog. {SITE.provider.fullName},
-            helps women in perimenopause and menopause find out what&apos;s
-            actually going on, by virtual visit from anywhere in{" "}
+          <p className={`hero-body mt-6 max-w-md text-[1.375rem] leading-snug sm:text-2xl lg:text-[1.75rem] xl:max-w-lg ${serifItalic.className}`}>
+            Hormone care for women in perimenopause and menopause, with{" "}
+            {SITE.provider.fullName}. Virtual visits from anywhere in{" "}
             {SITE.contact.state}.
           </p>
 
           {/* The sticky mobile bar appears once these scroll out of view. */}
-          <div data-sticky-cta-start className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <CtaLink href={SITE.booking.path}>{CTA_LABELS.primary}</CtaLink>
-            <CtaLink href="/quiz" variant="secondary" className="hero-2nd">
-              {CTA_LABELS.quiz}
-            </CtaLink>
-          </div>
-          {/*
-            The straight-to-booking door (2026-11-28): someone who has already
-            decided should not have to go through the free call to find it.
-            "for your first two visits" (Dallin, 2026-12-06), so $400 reads as
-            the package, not the price of one visit — same wording as the
-            booking chooser's "your first two visits".
-          */}
-          <p className="mt-3">
+          <div data-sticky-cta-start className="mt-8 flex flex-col items-start gap-3">
+            <Link href={SITE.booking.path} className="hero-btn">
+              {CTA_LABELS.primary}
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
             <Link
               href={`/book/${OFFERINGS.newPatient.slug}`}
-              className="hero-link inline-flex min-h-12 items-center text-base font-semibold underline underline-offset-4"
+              className="hero-link inline-flex min-h-12 max-w-[24rem] items-center py-1 text-[1rem] leading-snug font-semibold underline underline-offset-4 xl:max-w-none"
             >
-              Already decided? Book the {OFFERINGS.newPatient.label}:{" "}
-              {usd(OFFERINGS.newPatient.price ?? 0)}
-              {" for your first two visits "}&rarr;
+              {/* One text run, so it wraps as a sentence. Kept to 24rem below
+                  1280px: wider, it runs onto the photo (measured 1.5:1). */}
+              <span>
+                {`Already decided? Book the ${OFFERINGS.newPatient.label}: ${usd(OFFERINGS.newPatient.price ?? 0)} for your first two visits`}{" "}
+                &rarr;
+              </span>
             </Link>
-          </p>
+          </div>
           {/*
             Google rating slot. Add only once the number is real and current,
             read from the Google Business Profile, and never as Review or
@@ -103,8 +105,6 @@ export default function HomeHero() {
           */}
         </div>
       </div>
-
-      <HeroMeadow />
     </section>
   );
 }

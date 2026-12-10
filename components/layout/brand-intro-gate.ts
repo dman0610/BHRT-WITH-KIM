@@ -15,8 +15,8 @@ export const RETIRE_CSS =
  * or if storage is blocked, it hides the overlay before it can paint. Plain
  * ES5 so it runs anywhere.
  *
- * When the intro plays it also sets `--intro-hold`, so the hero's meadow rises
- * as the wordmark lands instead of behind the cream backdrop. Like the skip
+ * When the intro plays it also sets `--intro-hold`, so the hero photo's settle
+ * starts as the wordmark lands instead of behind the cream backdrop. Like the skip
  * style, it goes in a <style> appended to <head> — never an attribute on
  * <html>, which React would see as a hydration mismatch.
  */

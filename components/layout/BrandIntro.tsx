@@ -99,7 +99,7 @@ export default function BrandIntro() {
     let flight: Animation | undefined;
 
     const finish = () => {
-      // Skipped: the meadow need not wait for the intro any more.
+      // Skipped: the hero photo need not wait for the intro any more.
       const now = document.createElement("style");
       now.textContent = ":root{--intro-hold:0s}";
       document.head.appendChild(now);

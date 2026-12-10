@@ -8,8 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "verify": "node scripts/verify.mjs",
-    "stamp": "node scripts/stamp-content.mjs",
-    "bake:meadow": "node scripts/bake-meadow.mjs"
+    "stamp": "node scripts/stamp-content.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.3.0",

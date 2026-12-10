@@ -333,169 +333,142 @@ body:has(#brand-intro) [data-brand-logo] { animation: bi-logo 0s linear 2.45s bo
 }
 
 /*
-  Meadow — the homepage hero's artwork (components/sections/HeroMeadow.tsx).
+  Hero — the homepage's first screen (components/sections/HomeHero.tsx).
 
-  Phones: the strip sits under the copy, drawn wider than the screen and
-  cropped, centred on the composition (~45.6% across). From 768px it is pinned
-  to the hero's bottom edge, at most 1680px wide, and the copy reserves room
-  above it (.hero-copy padding).
+  Phones and tablets: the photo on top, fading into the background at its
+  foot, then the copy. From 1024px: copy left, the photo filling the right
+  ~60% and fading into the background on its left, as in Kim's mock.
 
-  ─────────────────────────────────────────────────────────────────────────
-  PERFORMANCE: THE MEADOW IS BAKED IMAGES, AND IT IS STILL.
-  ─────────────────────────────────────────────────────────────────────────
-  Three rounds of lag, each fixed at its cause:
-    1. ~50 shapes swaying inside the SVGs re-filtered every frame (46% of
-       the main thread) → idle motion removed ("freeze everything in place");
-    2. the per-minute sun slide repainted the textured land behind it → the
-       land and sky are separate layers and the sun snaps;
-    3. still slow standing still: 680 inline SVG paths (HTML 221KB → 403KB,
-       +430ms phone main thread) and a per-pixel noise texture drawn on every
-       device → the art is baked to images (`npm run bake:meadow`; see
-       components/sections/meadow/meadow-art.tsx).
-  Don't put the SVG back inline, and don't add idle animation.
+  The fades are masks, not overlays: the background changes with the time of
+  day, and a mask fades into whatever it is.
+
+  PERFORMANCE. One image, still. The only motion is a one-time settle of the
+  photo after the brand intro (transform only, on its own layer). Don't add
+  idle animation: three rounds of lag on the previous hero (the meadow) were
+  all motion or per-pixel effects that every device had to keep redrawing.
 */
-.hero-meadow { container-type: inline-size; }
-.meadow {
+.hero-room {
+  display: flex;
+  flex-direction: column;
+  /* Clears the fixed navbar (h-16, lg:h-20). */
+  padding-top: 4rem;
+  /* Above the side vines (z-20, SideVines.tsx), so they pass behind the photo. */
+  z-index: 21;
+  background: linear-gradient(180deg, var(--sky-t) 0%, var(--sky-b) 100%);
+  transition:
+    --sky-t 4s ease-in-out, --sky-b 4s ease-in-out, --scene-tint 4s ease-in-out,
+    --hero-head 2s ease, --hero-kicker 2s ease, --hero-body 2s ease, --hero-link 2s ease,
+    --hero-link-h 2s ease, --hero-btn-bg 2s ease, --hero-btn-bg-h 2s ease,
+    --hero-btn-fg 2s ease, --hero-ring 2s ease;
+}
+.hero-photo {
   position: relative;
   pointer-events: none;
   user-select: none;
-  aspect-ratio: 1424 / 457;
-  width: 240%;
-  margin-left: -59.5%;
-  /* The top of the cropped strip is mostly sky on phones; tuck it up under
-     the copy so the hero doesn't end in an empty band — but only into the
-     strip's empty top ~10%, so the bird and moon stay clear of the text. */
-  margin-top: -8cqw;
+  aspect-ratio: 4 / 3;
+  max-height: 52svh;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
 }
-@media (min-width: 480px) { .meadow { width: 190%; margin-left: -36.6%; margin-top: -6cqw; } }
-@media (min-width: 640px) { .meadow { width: 165%; margin-left: -25.2%; margin-top: -5cqw; } }
-@media (min-width: 768px) {
-  .meadow {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: min(100cqw, 1680px);
-    margin: 0;
-    translate: -50% 0;
-  }
-  /* Tablets: the copy runs nearly full width, so it clears the whole strip. */
-  .hero-copy { padding-bottom: calc(min(100cqw, 1680px) * 0.34); }
+.hero-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 72% 45%;
+}
+/* The light in the room: multiplied over the photo. White by day = no change. */
+.hero-photo-tint {
+  position: absolute;
+  inset: 0;
+  background: var(--scene-tint);
+  mix-blend-mode: multiply;
+}
+/* The copy starts where the photo has faded out, never over it. */
+.hero-copy { margin-top: -0.5rem; padding-bottom: 3.5rem; }
+@media (min-width: 640px) {
+  .hero-photo { aspect-ratio: 16 / 9; max-height: 58svh; }
+  .hero-copy { margin-top: -0.75rem; padding-bottom: 4.5rem; }
 }
 @media (min-width: 1024px) {
-  /* The copy column stays left of the tall right-hand pieces, and on the left
-     the artwork only starts ~34% down the strip, so less room is needed. */
-  .hero-copy { padding-bottom: calc(min(100cqw, 1680px) * 0.235); }
-}
-@media (min-width: 1024px) and (max-width: 1199px) {
-  /* Narrow desktops: the bird (~61% across, ~3.5% of the width below the
-     strip's top) sits level with the end of the package link. Reserve enough
-     that the copy ends above it. */
-  .hero-copy { padding-bottom: calc(min(100cqw, 1680px) * 0.29); }
-}
-.meadow-celestial, .meadow-land { position: absolute; inset: 0; }
-/* Dusk and night: the whole land dims as one compositor filter. The sky
-   script sets --meadow-filter; daylight leaves it unset (no filter at all).
-   Its own layer, so the 4s fade doesn't repaint anything. */
-.meadow-land { filter: var(--meadow-filter, none); transition: filter 4s ease-in-out; will-change: filter; }
-.meadow-piece { position: absolute; }
-/* Each baked image's box, in % of the frame, per crop (HeroMeadow.tsx). The
-   breakpoints match the <source media> that picks the crop. */
-.meadow-img {
-  left: var(--m-l); top: var(--m-t); width: var(--m-w); height: var(--m-h);
-  max-width: none;
-}
-@media (max-width: 767px) {
-  .meadow-img { left: var(--p-l, var(--m-l)); top: var(--p-t, var(--m-t)); width: var(--p-w, var(--m-w)); height: var(--p-h, var(--m-h)); }
-}
-@media (min-width: 1681px) {
-  .meadow-img { left: var(--w-l, var(--m-l)); top: var(--w-t, var(--m-t)); width: var(--w-w, var(--m-w)); height: var(--w-h, var(--m-h)); }
+  .hero-room {
+    justify-content: center;
+    padding-top: 5rem;
+    min-height: calc(5rem + clamp(540px, 42vw, 760px));
+  }
+  .hero-photo {
+    position: absolute;
+    top: 5rem;
+    right: 0;
+    bottom: 0;
+    width: min(62%, 1240px);
+    max-height: none;
+    aspect-ratio: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 42%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 42%);
+  }
+  .hero-photo-img { object-position: 78% 40%; }
+  .hero-copy { margin-top: 0; padding-block: 4rem; }
 }
 
+/* The button: forest by day, cream in the dark looks (the sky script swaps
+   the colours). Kim's mock: squared, tracked caps, an arrow. */
+.hero-btn {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 4px;
+  padding: 0.85rem 1.6rem;
+  background: var(--hero-btn-bg);
+  color: var(--hero-btn-fg);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  box-shadow: 0 1px 2px rgb(30 58 41 / 0.15);
+  transition: background-color 0.2s ease;
+}
+.hero-btn:hover { background: var(--hero-btn-bg-h); }
+
 /*
-  Sky — the hero's time-of-day look (components/sections/hero-sky-script.ts
-  chooses it; HeroSkyClock keeps it current). Registered properties, so a
-  change of look fades over a few seconds instead of snapping: that fade is
-  the night → day → night transition. It repaints the sky while it runs, but
-  only when the look changes (about four times a day). The initial values are
-  the day look with the normal forest/ink text, which is also what a visitor
-  without JavaScript gets.
+  Time of day — chosen by components/sections/hero-sky-script.ts, kept
+  current by HeroSkyClock. Registered properties, so a change of look fades
+  over a few seconds instead of snapping: that fade is the night → day →
+  night transition, about four times a day. The initial values are the day
+  look, which is also what a visitor without JavaScript gets.
 */
-@property --sky-t { syntax: "<color>"; inherits: true; initial-value: #d7e6ea; }
-@property --sky-m { syntax: "<color>"; inherits: true; initial-value: #eaf0ec; }
-@property --sky-b { syntax: "<color>"; inherits: true; initial-value: #f5f2ed; }
-@property --sky-night { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --sun-x { syntax: "<number>"; inherits: true; initial-value: 0.84; }
-@property --sun-y { syntax: "<number>"; inherits: true; initial-value: 0.32; }
-@property --sun-o { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --sky-t { syntax: "<color>"; inherits: true; initial-value: #f4eee6; }
+@property --sky-b { syntax: "<color>"; inherits: true; initial-value: #ebe1d4; }
+@property --scene-tint { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
 @property --hero-head { syntax: "<color>"; inherits: true; initial-value: #2d5a3d; }
 @property --hero-kicker { syntax: "<color>"; inherits: true; initial-value: #2d5a3d; }
 @property --hero-body { syntax: "<color>"; inherits: true; initial-value: #3b3228; }
 @property --hero-link { syntax: "<color>"; inherits: true; initial-value: #2d5a3d; }
 @property --hero-link-h { syntax: "<color>"; inherits: true; initial-value: #1e3a29; }
-@property --hero-2nd { syntax: "<color>"; inherits: true; initial-value: #2d5a3d; }
+@property --hero-btn-bg { syntax: "<color>"; inherits: true; initial-value: #2d5a3d; }
+@property --hero-btn-bg-h { syntax: "<color>"; inherits: true; initial-value: #1e3a29; }
+@property --hero-btn-fg { syntax: "<color>"; inherits: true; initial-value: #f5f2ed; }
 @property --hero-ring { syntax: "<color>"; inherits: true; initial-value: #2d5a3d; }
 
-.hero-meadow {
-  background: linear-gradient(180deg, var(--sky-t) 0%, var(--sky-m) 70%, var(--sky-b) 100%);
-  transition:
-    --sky-t 4s ease-in-out, --sky-m 4s ease-in-out, --sky-b 4s ease-in-out,
-    --sky-night 4s ease-in-out, --sun-o 2.5s ease-in-out,
-    --hero-head 2s ease, --hero-kicker 2s ease, --hero-body 2s ease, --hero-link 2s ease,
-    --hero-link-h 2s ease, --hero-2nd 2s ease, --hero-ring 2s ease;
-}
-/* Hero text follows the look: forest/ink by day, cream at dawn, dusk and night. */
 .hero-head { color: var(--hero-head); }
 .hero-kicker { color: var(--hero-kicker); }
 .hero-body { color: var(--hero-body); }
 .hero-link { color: var(--hero-link); }
 .hero-link:hover { color: var(--hero-link-h); }
-.hero-2nd { border-color: var(--hero-2nd); color: var(--hero-2nd); }
-.hero-2nd:hover { border-color: var(--color-forest); background-color: var(--color-forest); color: var(--color-cream); }
 .hero-copy :focus-visible { outline-color: var(--hero-ring); }
 
-/* The sun rides an arc right of the copy (phones: inside the cropped strip)
-   and sets behind the hills; the moon and stars show at dawn, dusk and night. */
-.meadow-sun {
-  /* left: from l0 across span (% of the strip); top: from t0 (noon) down to
-     t0 + tspan (the horizon, behind the hills). */
-  --sun-l0: 28;
-  --sun-span: 30;
-  --sun-t0: 12;
-  --sun-tspan: 46;
-  width: 7.3%;
-  left: calc((var(--sun-l0) + var(--sun-x) * var(--sun-span)) * 1%);
-  top: calc((var(--sun-t0) + var(--sun-y) * var(--sun-tspan)) * 1%);
-  opacity: var(--sun-o);
-}
-.meadow-moon { width: 5.9%; left: 54%; top: 16%; opacity: var(--sky-night); }
-/* Phones and tablets keep the arc above (phones: the copy sits right above
-   the strip) and left of the bird; tablets just move the moon. */
-@media (min-width: 768px) {
-  .meadow-moon { left: 82%; top: 4%; }
-}
-@media (min-width: 1024px) {
-  /* Desktop: the copy keeps left, so the arc runs right of it and the noon
-     sun climbs above the strip into the empty sky, clear of the bird. */
-  .meadow-sun { --sun-l0: 42; --sun-span: 51; --sun-t0: -24; --sun-tspan: 82; }
-}
-/* Stars are still, like the rest of the meadow. */
-.hero-stars { opacity: var(--sky-night); }
-
-
 @media (prefers-reduced-motion: no-preference) {
-  /* One rise on load (translate + opacity: compositor only). */
-  .meadow-piece {
-    animation: mw-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--intro-hold, 0s) + 0.3s + var(--mw-in, 0s)) backwards;
+  /* One settle on load, as the brand intro hands over (transform only). */
+  .hero-photo-img, .hero-photo-tint {
+    animation: hero-settle 1.8s cubic-bezier(0.22, 1, 0.36, 1) var(--intro-hold, 0s) backwards;
   }
-  .meadow-detail { --mw-rise: 18px; }
 }
-
-/* Starts at 0.01, not 0: Chrome doesn't count a fully transparent element as
-   painted, so the meadow images would register as the page's Largest
-   Contentful Paint only when the rise begins — after the intro, ~3.7s on a
-   first desktop visit. At 0.01 (invisible) they register when they actually
-   load and draw. Measured 2026-12-06; the look is unchanged. */
-@keyframes mw-rise { from { opacity: 0.01; translate: 0 var(--mw-rise, 40px); } }
+@keyframes hero-settle { from { scale: 1.04; } }
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
