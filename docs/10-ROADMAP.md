@@ -87,7 +87,7 @@ the day *before* it, so it is not the cause.
 
 ---
 
-## SEO / AI-search pass — built 2026-12-10 on branch `seo-overhaul`, NOT deployed
+## SEO / AI-search pass — deployed 2026-12-10 (branch `seo-overhaul` merged to `main`, restore tag `before-seo-overhaul`)
 
 Full record: [14-SEO-GEO-AUDIT.md](14-SEO-GEO-AUDIT.md). Nothing visible changed (76 screenshots, 0 pixels different).
 
