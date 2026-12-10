@@ -100,6 +100,20 @@ export default function Navbar() {
     };
   }, [openMenu]);
 
+  /*
+    Home from the homepage: a same-URL link does not scroll, so tapping Home
+    (or the wordmark) halfway down the page only closed the menu. Scroll back
+    to the top of the hero instead. Other pages navigate normally and Next
+    starts the homepage at the top.
+  */
+  const goHome = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    setMobileOpen(false);
+    if (window.location.pathname !== "/") return;
+    e.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  };
+
   const menuId = (label: string) => `menu-${label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
   const underline =
     "after:absolute after:bottom-2 after:left-3 after:right-3 after:h-0.5 after:rounded-full after:bg-forest";
@@ -129,6 +143,7 @@ export default function Navbar() {
           <div className="flex h-16 items-center justify-between gap-2 lg:h-20">
             <Link
               href="/"
+              onClick={goHome}
               className="inline-flex min-h-12 items-center font-heading text-lg font-semibold tracking-wide text-forest min-[400px]:text-xl lg:text-2xl"
             >
               {/* The homepage brand intro lands on this span (BrandIntro.tsx). */}
@@ -255,7 +270,7 @@ export default function Navbar() {
           <div className="flex flex-col px-6 pt-20 pb-10">
             <Link
               href="/"
-              onClick={() => setMobileOpen(false)}
+              onClick={goHome}
               className={`flex min-h-14 items-center border-b border-ink/10 text-lg font-semibold ${
                 pathname === "/" ? "text-forest" : "text-ink"
               }`}
