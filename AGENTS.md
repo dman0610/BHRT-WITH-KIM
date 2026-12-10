@@ -62,6 +62,7 @@ Nothing invisible to users, nothing served differently to crawlers, no keyword s
 | [archive/](docs/archive/) | History only: the August build log, the launch runbook, the original spec. Not current guidance |
 | [12-CITATIONS.md](docs/12-CITATIONS.md) | Off-site listings, directories, reviews — the link-authority gap |
 | [13-INDEXING.md](docs/13-INDEXING.md) | **Any question about why a page isn't indexed, crawl behaviour, `sitemap.ts`, or host/redirect rules. Read before theorising — it records what was already ruled out, with measurements.** |
+| [14-SEO-GEO-AUDIT.md](docs/14-SEO-GEO-AUDIT.md) | **Before any SEO or "AI search" pass.** What Google says (read 2026-12-10), the measured baseline, and which outside recommendations were rejected and why |
 | [OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) | Hitting an unknown |
 
 ## Stack

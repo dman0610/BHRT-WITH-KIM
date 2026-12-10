@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
@@ -9,12 +10,12 @@ import { SeedMotif } from "@/components/ui/BotanicalDecor";
 import CtaLink from "@/components/ui/CtaLink";
 import { CTA_LABELS, PRACTICE } from "@/lib/constants";
 
-export const metadata: Metadata = {
-  title: "Meet Kim Yadon, FNP-C",
+export const metadata: Metadata = pageMetadata({
+  title: "Kim Yadon, FNP-C, Hormone Nurse Practitioner",
   description:
     "Kim Yadon, FNP-C: board-certified family nurse practitioner (MSN), CDCES, with BHRT training through WorldLink Medical. Virtual hormone care across Utah.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 /** Completed training only — an unfinished course is not published. */
 const training = SITE.provider.hormoneTraining.filter((t) => t.completed);

@@ -29,6 +29,12 @@ fact in `00-BUSINESS-FACTS.md` and `lib/site.ts`, then delete it here.
 > 5. **Lab order:** your notes say the New Patient Package includes the lab
 >    order. Do you still give a lab order on the free call too, or only once
 >    someone starts the package?
+> 6. **Payment methods** *(2026-12-10)*: which do you take (card, HSA/FSA,
+>    anything else)? The site's search data used to say "cash, credit card";
+>    that was never confirmed, so it was removed until you say.
+> 7. **Three service blurbs** *(2026-12-10)*: Detox Support, Natural Remedies
+>    and Sleep Optimization each have a line that reads as a health claim.
+>    Suggested rewrites are in docs/14-SEO-GEO-AUDIT.md. OK to change them?
 
 **Earlier questions:**
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock, ExternalLink } from "lucide-react";
@@ -31,14 +32,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = ARTICLES[slug];
   if (!article) return {};
-  return {
+  return pageMetadata({
     // The short form — full headlines run to 70 chars, which produced an
     // 86-char title tag that Google truncated mid-phrase. The full headline
     // still renders as the page h1.
     title: article.titleSegment,
     description: article.metaDescription,
-    alternates: { canonical: `/resources/${slug}` },
-  };
+    path: `/resources/${slug}`,
+    type: "article",
+  });
 }
 
 export default async function ArticlePage({ params }: Props) {

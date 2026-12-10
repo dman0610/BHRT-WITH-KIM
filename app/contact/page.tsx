@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import ContactForm from "@/components/sections/ContactForm";
 import { OFFERINGS, SITE, usd } from "@/lib/site";
@@ -9,12 +10,12 @@ import { breadcrumbSchema, typedPageSchema } from "@/lib/schema";
 import CtaLink from "@/components/ui/CtaLink";
 import { CTA_LABELS } from "@/lib/constants";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact & Book a Virtual Visit",
   description:
     "Contact Kim Yadon, FNP-C about bioidentical hormone therapy in Utah, or book a free 15-minute phone consultation. All visits are virtual, statewide.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

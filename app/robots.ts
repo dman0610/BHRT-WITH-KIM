@@ -13,10 +13,15 @@ import { SITE } from "@/lib/site";
  * cited by AI assistants, that is the point. See docs/04-AI-VISIBILITY.md.
  */
 const AI_CRAWLERS = [
-  "GPTBot",
+  // Search and user-fetch agents: these put the site into AI answers with a link.
   "OAI-SearchBot",
   "ChatGPT-User",
+  "Claude-SearchBot",
+  "Claude-User",
   "PerplexityBot",
+  "Applebot",
+  // Training crawlers: allowed on purpose (see above). A business decision.
+  "GPTBot",
   "ClaudeBot",
   "Claude-Web",
   "Google-Extended",

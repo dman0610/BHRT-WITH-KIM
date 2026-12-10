@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { FAQ_CATEGORIES, FAQ_ITEMS } from "@/lib/faq";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
@@ -8,12 +9,12 @@ import { OFFERINGS } from "@/lib/site";
 import CtaLink from "@/components/ui/CtaLink";
 import { CTA_LABELS } from "@/lib/constants";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "BHRT Questions Answered",
   description:
     "Common questions about bioidentical hormone therapy in Utah — what it is, what it costs, how lab work happens, and what a consultation involves.",
-  alternates: { canonical: "/faq" },
-};
+  path: "/faq",
+});
 
 export default function FaqPage() {
   return (

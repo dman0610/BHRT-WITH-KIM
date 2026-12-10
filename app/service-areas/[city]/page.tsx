@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { notFound } from "next/navigation";
 import { SERVICE_AREA_PAGES, getServiceArea, areaSlug } from "@/lib/content";
 import { localServiceSchema } from "@/lib/schema";
@@ -13,11 +14,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = getServiceArea((await params).city);
   if (!page) return {};
-  return {
+  return pageMetadata({
     title: page.titleSegment,
     description: page.description,
-    alternates: { canonical: `/${page.slug}` },
-  };
+    path: `/${page.slug}`,
+  });
 }
 
 export default async function ServiceAreaPage({ params }: Props) {

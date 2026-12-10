@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import QuizStepper from "@/components/quiz/QuizStepper";
 import ScrollAnimator from "@/components/layout/ScrollAnimator";
@@ -7,12 +8,12 @@ import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, faqSchema, medicalWebPageSchema } from "@/lib/schema";
 import { OFFERINGS, SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Free Hormone Symptom Quiz",
   description:
     "A free 2-minute educational assessment covering sleep, energy, mood, and physical symptoms commonly reported during perimenopause. Not a diagnosis.",
-  alternates: { canonical: "/quiz" },
-};
+  path: "/quiz",
+});
 
 /**
  * FAQ for the assessment itself.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { SITE, OFFERINGS, usd } from "@/lib/site";
 import BookingEmbed from "@/components/sections/BookingEmbed";
@@ -8,12 +9,12 @@ import ScrollAnimator from "@/components/layout/ScrollAnimator";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Book a Free 15-Minute Consultation",
   // Sourced from lib/site.ts so the booking pages can't drift apart.
   description: OFFERINGS.freeConsult.metaDescription,
-  alternates: { canonical: "/book" },
-};
+  path: "/book",
+});
 
 export default function BookPage() {
   return (

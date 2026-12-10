@@ -33,7 +33,7 @@ const meds = COSTS.medications.items
 export const bhrtCostUtah: ContentPage = {
   slug: "bhrt-cost-utah",
   titleSegment: "What BHRT Costs in Utah",
-  description: `What BHRT costs with Kim Yadon, FNP-C in Utah: a free call, a ${pkgPrice} New Patient Package for two visits, ${fuPrice} follow-ups, labs and medications.`,
+  description: `Online BHRT costs in Utah with Kim Yadon, FNP-C: a free call, a ${pkgPrice} New Patient Package for two telehealth visits, ${fuPrice} follow-ups, labs and medications.`,
   h1: "What Does Bioidentical Hormone Therapy Cost in Utah?",
   intro: `At BHRT with Kim, care starts with a free ${free.durationMinutes}-minute phone call. The ${pkg.label} is ${pkgPrice} and covers the first two visits, and each follow-up after that is ${fuPrice}. Lab work, which typically runs ${labs}, and any medications are billed separately by the lab and the pharmacy.`,
 

@@ -35,10 +35,10 @@ const sourceSans = Source_Sans_3({
   display: "swap",
 });
 
-const HOME_TITLE = "Bioidentical Hormone Therapy in Utah | BHRT with Kim";
+const HOME_TITLE = "Online Bioidentical Hormone Therapy in Utah | BHRT with Kim";
 const HOME_DESCRIPTION =
-  "Kim Yadon, FNP-C provides bioidentical hormone replacement therapy by " +
-  "virtual visit to women across Utah. Free phone consultation. Pricing published.";
+  "Kim Yadon, FNP-C provides bioidentical hormone therapy online to women " +
+  "across Utah, by telehealth visit from home. Free 15-minute call. Prices published.";
 
 /**
  * Separate from `metadata` — Next requires viewport and themeColor in their
@@ -101,7 +101,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-US"
       className={`${cormorant.variable} ${sourceSans.variable} h-full antialiased`}
     >
       {/*

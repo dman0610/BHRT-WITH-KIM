@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { TESTIMONIALS } from "@/lib/constants";
 import TestimonialCard from "@/components/sections/TestimonialCard";
 import CTASection from "@/components/sections/CTASection";
@@ -7,14 +8,14 @@ import { FernCurl } from "@/components/ui/BotanicalDecor";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Client Experiences",
   // "Real stories of transformation" removed — an implied transformation claim.
   // See docs/05-CONTENT-STANDARDS.md.
   description:
     "What women have said about working with Kim Yadon, FNP-C on hormone health in Utah, in their own words. Virtual bioidentical hormone therapy statewide.",
-  alternates: { canonical: "/testimonials" },
-};
+  path: "/testimonials",
+});
 
 export default function TestimonialsPage() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { notFound } from "next/navigation";
 import { SYMPTOM_PAGES, getSymptomPage, symptomSlug } from "@/lib/content";
 import ContentPageLayout from "@/components/sections/ContentPageLayout";
@@ -12,11 +13,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = getSymptomPage((await params).slug);
   if (!page) return {};
-  return {
+  return pageMetadata({
     title: page.titleSegment,
     description: page.description,
-    alternates: { canonical: `/${page.slug}` },
-  };
+    path: `/${page.slug}`,
+  });
 }
 
 export default async function SymptomPage({ params }: Props) {

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ARTICLES } from "@/lib/articles";
 import ArticleGrid, { type ArticleSummary } from "@/components/blog/ArticleGrid";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, typedPageSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Hormone Health Resources",
   description:
     "Researched articles on hormone health, nutrition, sleep, and perimenopause from BHRT with Kim, with sources cited from PubMed, NAMS, and NIH.",
-  alternates: { canonical: "/resources" },
-};
+  path: "/resources",
+});
 
 const ALL_POSTS: ArticleSummary[] = Object.entries(ARTICLES).map(
   ([slug, data]) => ({

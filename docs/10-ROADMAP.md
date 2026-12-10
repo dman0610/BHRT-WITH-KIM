@@ -87,6 +87,17 @@ the day *before* it, so it is not the cause.
 
 ---
 
+## SEO / AI-search pass — built 2026-12-10 on branch `seo-overhaul`, NOT deployed
+
+Full record: [14-SEO-GEO-AUDIT.md](14-SEO-GEO-AUDIT.md). Nothing visible changed (76 screenshots, 0 pixels different).
+
+- **Every page shared the homepage's Open Graph tags** (og:url "/" on all 38). `lib/page-metadata.ts` now gives each page its own; use it for any new page
+- Titles/descriptions gained "online" / "telehealth" on `/`, `/services`, `/about`, `/bhrt-cost-utah`
+- Schema phone in E.164; unverified `paymentAccepted` removed (asked Kim); robots.txt names Claude-SearchBot, Claude-User, Applebot; `lang="en-US"`
+- Phone menu: Home scrolls to the top of the hero on the homepage
+- Measured and left alone: canonicals, H1s, JSON-LD, click depth, honest sitemap dates, city pages (distinct, not doorways)
+
+
 ## Photo hero — deployed 2026-12-10 (branch `photo-hero` merged to `main`)
 
 Restore point: tag `before-photo-hero` (the live baked-meadow hero).

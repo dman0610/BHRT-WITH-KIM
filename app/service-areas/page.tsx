@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { SERVICE_AREA_PAGES } from "@/lib/content";
 import { SITE, OFFERINGS } from "@/lib/site";
@@ -8,12 +9,12 @@ import ScrollAnimator from "@/components/layout/ScrollAnimator";
 import CtaLink from "@/components/ui/CtaLink";
 import { CTA_LABELS } from "@/lib/constants";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Utah Service Areas",
   description:
     "Kim Yadon, FNP-C provides bioidentical hormone therapy by virtual visit to women throughout Utah, including Salt Lake County and Utah County cities.",
-  alternates: { canonical: "/service-areas" },
-};
+  path: "/service-areas",
+});
 
 /**
  * Hub for the service-area pages, and the breadcrumb parent each one points at.

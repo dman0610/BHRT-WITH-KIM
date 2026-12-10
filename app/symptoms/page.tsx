@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { SYMPTOM_PAGES, groupedSymptomPages } from "@/lib/content";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
@@ -8,12 +9,12 @@ import { OFFERINGS, usd } from "@/lib/site";
 import CtaLink from "@/components/ui/CtaLink";
 import { CTA_LABELS } from "@/lib/constants";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Perimenopause Symptoms Explained",
   description:
     "Plain-language explanations of common perimenopause and menopause symptoms, what hormones have to do with each, and when evaluation is worth considering.",
-  alternates: { canonical: "/symptoms" },
-};
+  path: "/symptoms",
+});
 
 /**
  * Hub-level FAQ.

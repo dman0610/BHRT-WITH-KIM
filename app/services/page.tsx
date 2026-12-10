@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import CTASection from "@/components/sections/CTASection";
 import ScrollAnimator from "@/components/layout/ScrollAnimator";
@@ -10,12 +11,12 @@ import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import { PROMO, isPromoActive } from "@/lib/promo";
 import CtaLink from "@/components/ui/CtaLink";
 
-export const metadata: Metadata = {
-  title: "BHRT Services & Pricing",
+export const metadata: Metadata = pageMetadata({
+  title: "Online BHRT Services & Pricing",
   description:
-    `BHRT pricing with Kim Yadon, FNP-C: a free 15-minute call, a ${usd(OFFERINGS.newPatient.price ?? 0)} New Patient Package covering two visits, and ${usd(OFFERINGS.followUp.price ?? 0)} follow-ups. Virtual care across Utah.`,
-  alternates: { canonical: "/services" },
-};
+    `BHRT pricing with Kim Yadon, FNP-C: a free 15-minute call, a ${usd(OFFERINGS.newPatient.price ?? 0)} New Patient Package covering two visits, and ${usd(OFFERINGS.followUp.price ?? 0)} follow-ups. Telehealth across Utah.`,
+  path: "/services",
+});
 
 const INCLUDED_BADGE = "✓";
 

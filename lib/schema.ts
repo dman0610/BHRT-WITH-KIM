@@ -36,7 +36,8 @@ export function medicalBusinessSchema() {
     name: SITE.name,
     url: SITE.url,
     description: SITE.entityStatement,
-    telephone: SITE.contact.phone,
+    /* International format, as Google's LocalBusiness guidelines recommend. */
+    telephone: SITE.contact.phoneE164,
     email: SITE.contact.email,
     image: `${SITE.url}/kim-portrait.jpg`,
     medicalSpecialty: "Endocrine",
@@ -66,7 +67,11 @@ export function medicalBusinessSchema() {
       opens: SITE.contact.hours.opens,
       closes: SITE.contact.hours.closes,
     },
-    paymentAccepted: "Cash, credit card",
+    /*
+      paymentAccepted ("Cash, credit card") removed 2026-12-10: the business
+      facts record "cash pay, no insurance" but never which payment methods
+      are taken. Asked in OPEN-QUESTIONS; restore only with Kim's answer.
+    */
     /*
       The practice's own confirmed profiles. Distinct from the Person's
       `sameAs`: this resolves the BUSINESS entity — website, Google Business

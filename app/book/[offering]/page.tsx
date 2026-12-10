@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -39,11 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!key) return {};
 
   const { label, metaDescription, slug } = OFFERINGS[key];
-  return {
+  return pageMetadata({
     title: `Book ${label}`,
     description: metaDescription,
-    alternates: { canonical: `/book/${slug}` },
-  };
+    path: `/book/${slug}`,
+  });
 }
 
 /**
