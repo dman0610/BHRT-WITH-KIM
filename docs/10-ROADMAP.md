@@ -87,7 +87,7 @@ the day *before* it, so it is not the cause.
 
 ---
 
-## Photo hero — built 2026-12-10 on branch `photo-hero`, NOT deployed
+## Photo hero — deployed 2026-12-10 (branch `photo-hero` merged to `main`)
 
 Restore point: tag `before-photo-hero` (the live baked-meadow hero).
 
@@ -96,6 +96,7 @@ Restore point: tag `before-photo-hero` (the live baked-meadow hero).
 - **Photo** (`public/hero/hero-rest.jpg`): cropped from the mock (544px of clean image) and upscaled 4× with EDSR super-resolution. ⚠️ **Replace it with the original image when Kim or ChatGPT can supply it** (same file name; no code change)
 - **Time of day kept**, re-read as the light in the room: background + a multiply tint on the photo, cream text and button in the dark looks. Text contrast measured against rendered pixels at 390–1920px in all six looks: worst 4.84:1
 - **Booking colour: gold → pale sage, sitewide** (Dallin, 2026-12-10). Token renamed `gold` → `book` (`#DCE6DD`, forest/50 border, forest-deep text 9.69:1); verify now fails on any `gold` class. Footer link hover went from gold to white + underline
+- **Phone menu** (`Navbar.tsx`): full-screen sheet; the header keeps its cream bar while open (the wordmark and Book button used to float over the dimmed page); header "Book free call" hides while the sheet is open, since the sheet ends with the full booking button; **Home** is the first item (a visitor couldn't find the homepage). The menu link "Services & pricing" is now "All services & prices" so it doesn't repeat its group label
 - **Meadow removed** (component, art source, 80 images, `bake:meadow`). The Brusha license question below is moot once this ships
 - **Performance, measured against the live meadow on the same machine:** homepage HTML 235→220KB; hero image ~40KB on a phone, 36KB desktop, 71KB retina (meadow ~98/75KB); desktop LCP 850→660–740ms first visit; phone (4× CPU, no GPU) scroll main thread 16.4→16.0%, raster on load 20→17ms, image decode 287→129ms. Idle: 0% on both. The only motion is a one-time 1.8s settle of the photo after the intro
 
@@ -109,7 +110,7 @@ Restore point: tag `before-hero-intro` (the site before this work).
 - **Meet Kim moved up** under the trust strip: her photo ~1,280px down a phone, was ~6,400px
 - **Time-of-day sky** (`hero-sky-script.ts`): six contrast-checked looks from the real sun over Lehi; preview with `/?sky=cycle`
 - **Meadow baked to images** (deployed 2026-12-07): the inline SVG made the site slow even standing still — homepage HTML 221→403KB, +430ms phone main thread, a noise texture drawn on every device. Now AVIF/WebP rendered by `npm run bake:meadow` from `components/sections/meadow/meadow-art.tsx` (edit the art there, re-bake, commit). Pixel-compared to the SVG at 5 widths: mean difference < 2/255, same grain. Phone drawing 305→24ms, HTML back to 230KB
-- ⚠️ **Open: confirm the license of the "Brusha" artwork** on its 21st.dev page. 21st.dev's terms leave ownership with each component's author and restrict redistribution; the source is in `hero-prompts/` (git-ignored). Dallin chose to deploy first and resolve this after
+- ~~Open: confirm the license of the "Brusha" artwork~~ moot: the meadow was removed 2026-12-10. on its 21st.dev page. 21st.dev's terms leave ownership with each component's author and restrict redistribution; the source is in `hero-prompts/` (git-ignored). Dallin chose to deploy first and resolve this after
 
 ## Built 2026-11-28 — deployed 2026-11-28 (`fd6b4f6`)
 

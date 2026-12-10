@@ -47,7 +47,7 @@ export const LEARN_LINKS: readonly NavLink[] = [
  * /services. Prices come from lib/site.ts.
  */
 export const BOOKING_LINKS: readonly NavLink[] = [
-  { label: "Services & pricing", href: "/services", note: "Everything Kim offers, and every price" },
+  { label: "All services & prices", href: "/services", note: "Everything Kim offers, and every price" },
   {
     label: OFFERINGS.newPatient.label,
     href: `/book/${OFFERINGS.newPatient.slug}`,

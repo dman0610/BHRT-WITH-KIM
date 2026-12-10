@@ -31,6 +31,13 @@ import { ctaCompact } from "@/components/ui/cta";
  * Below lg the bar shows the wordmark, a compact "Book free call" and the
  * menu button — the booking action is never more than one tap away on a phone,
  * which it was not when the header showed only a hamburger.
+ *
+ * Phone menu (2026-12-10): a full-screen sheet under the header. While it is
+ * open the header's cream backdrop rises above the dimming layer, so the
+ * wordmark and close button sit on cream instead of floating over the page,
+ * and the header's "Book free call" hides because the sheet ends with the
+ * full booking button. The sheet opens with a Home link: a visitor could not
+ * find her way back to the homepage, not knowing the wordmark is a link.
  */
 const linkClass = "nav-link text-ink relative inline-flex min-h-12 items-center px-3 text-sm font-semibold transition-colors hover:text-forest";
 
@@ -109,7 +116,7 @@ export default function Navbar() {
       {/* Always rendered, always opaque. Scroll only deepens the shadow. */}
       <div
         aria-hidden="true"
-        className={`fixed top-0 left-0 right-0 z-[25] h-16 lg:h-20 bg-cream/95 backdrop-blur-sm transition-shadow duration-300 ${
+        className={`fixed top-0 left-0 right-0 ${mobileOpen ? "z-[45]" : "z-[25]"} h-16 lg:h-20 bg-cream/95 backdrop-blur-sm transition-shadow duration-300 ${
           scrolled ? "shadow-md" : "shadow-sm"
         }`}
       />
@@ -204,7 +211,10 @@ export default function Navbar() {
 
             {/* Below lg: compact booking button + menu */}
             <div className="flex items-center gap-1.5 lg:hidden">
-              <CtaLink href={SITE.booking.path} className={`${ctaCompact} px-3.5 min-[400px]:px-4`}>
+              <CtaLink
+                href={SITE.booking.path}
+                className={`${ctaCompact} px-3.5 transition-opacity min-[400px]:px-4 ${mobileOpen ? "invisible opacity-0" : ""}`}
+              >
                 {CTA_LABELS.short}
               </CtaLink>
               <button
@@ -238,11 +248,20 @@ export default function Navbar() {
         <nav
           id="mobile-menu"
           aria-label="Mobile navigation"
-          className={`absolute top-0 right-0 h-full w-80 max-w-[85vw] overflow-y-auto bg-cream shadow-2xl transition-transform duration-300 ease-out ${
+          className={`absolute top-0 right-0 h-full w-full overflow-y-auto bg-cream transition-transform duration-300 ease-out ${
             mobileOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
           <div className="flex flex-col px-6 pt-20 pb-10">
+            <Link
+              href="/"
+              onClick={() => setMobileOpen(false)}
+              className={`flex min-h-14 items-center border-b border-ink/10 text-lg font-semibold ${
+                pathname === "/" ? "text-forest" : "text-ink"
+              }`}
+            >
+              Home
+            </Link>
             {NAV_ITEMS.map((item) =>
               "children" in item ? (
                 <div key={item.label} className="border-b border-ink/10 py-3">
